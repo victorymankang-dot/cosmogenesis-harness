@@ -142,7 +142,7 @@ editor_gates:
     status: pending
 
 research_briefs:
-  - { id: BR-01, phase: PHASE-1, week: 1, title: "1부 리서치팩: 고대 신화 코드·태양계 등기·결어긋남 닻", dependsOn: [WU-01], status: todo }
+  - { id: BR-01, phase: PHASE-1, week: 1, title: "1부 리서치팩: 고대 신화 코드·태양계 등기·결어긋남 닻", dependsOn: [WU-01], status: completed }
   - { id: BR-02, phase: PHASE-2A, week: 2, title: "2부 리서치팩: 암흑의 숲 폐허·규소/중력파 외계 인지", dependsOn: [GATE-1], status: todo }
   - { id: BR-03, phase: PHASE-2B, week: 3, title: "3부 리서치팩: 블랙홀 시간 환율·성간 금융 물리", dependsOn: [WU-24], status: todo }
   - { id: BR-04, phase: PHASE-2C, week: 4, title: "4부 리서치팩: 미결어긋남 경계·다중 창세 물리 상수", dependsOn: [WU-25], status: todo }
