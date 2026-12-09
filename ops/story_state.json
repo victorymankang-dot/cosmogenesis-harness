@@ -1,0 +1,50 @@
+{
+  "project": "코스모제네시스 프로토콜: 결어긋남의 영토",
+  "schema_version": "0.2.1",
+  "active_phase": "PHASE-1",
+  "current_part": 0,
+  "last_merged_wu": null,
+  "canonical_terminology": {
+    "decoherence": "결어긋남"
+  },
+  "anchor_characters": [
+    {
+      "id": "CHAR-01",
+      "name": "서지안",
+      "role": "신화고고학자 겸 우주 등기 법무관",
+      "status": "active",
+      "location": "SOL-001"
+    },
+    {
+      "id": "CHAR-02",
+      "name": "노에시스",
+      "role": "사유형 비국소 AI",
+      "status": "active",
+      "location": "SOL-001"
+    },
+    {
+      "id": "CHAR-03",
+      "name": "감사관 42-델타",
+      "role": "범은하 인과 등기소 파견관",
+      "status": "active",
+      "location": "GAL-REG-HUB"
+    },
+    {
+      "id": "CHAR-04",
+      "name": "카엘",
+      "role": "시간 난민 출신 변방 개척자",
+      "status": "introduced_part3",
+      "location": "RIM-UNASSIGNED"
+    }
+  ],
+  "registered_systems": [
+    {
+      "system_id": "SOL-001",
+      "name": "태양계 (Sol)",
+      "status": "lease_expiring",
+      "time_dilation_factor": 1.0,
+      "resonance_index": 1.0
+    }
+  ],
+  "completed_module_summaries": []
+}

@@ -1,0 +1,398 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cosmogenesis-harness.local/contracts/world_delta.schema.json",
+  "title": "Cosmogenesis World Delta Contract Schema",
+  "description": "출판 하네스(각 모듈 말미 범은하 인과 등기소 공보)와 게이미피케이션 하네스 간 단일 진실 공급원 계약 스키마",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "source_metadata",
+    "systems_delta",
+    "planets_delta",
+    "civilization_relations",
+    "character_state_updates",
+    "invariants_check"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0",
+      "description": "계약 스키마 고정 버전"
+    },
+    "source_metadata": {
+      "type": "object",
+      "required": [
+        "wu_id",
+        "part",
+        "module_code",
+        "timeline_year_earth",
+        "timeline_year_local",
+        "gazette_notice_id",
+        "gazette_satire_text"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "wu_id": {
+          "type": "string",
+          "pattern": "^WU-(0[1-9]|[12][0-9]|30)$",
+          "description": "작업 단위 식별자 (WU-01 ~ WU-30)"
+        },
+        "part": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5,
+          "description": "소설 부 번호 (1~5부)"
+        },
+        "module_code": {
+          "type": "string",
+          "pattern": "^[1-5]-[1-4]$",
+          "description": "부-모듈 코드 (예: 1-1)"
+        },
+        "timeline_year_earth": {
+          "type": "number",
+          "description": "지구 기준 표준 연도 (CE)"
+        },
+        "timeline_year_local": {
+          "type": "number",
+          "description": "해당 사건 발생 성계의 고유 시간 누적 연도"
+        },
+        "gazette_notice_id": {
+          "type": "string",
+          "pattern": "^GAZ-P[1-5]-M0[1-4]-[0-9]{4}$",
+          "description": "범은하 인과 등기소 공보 고유 문서 번호"
+        },
+        "gazette_satire_text": {
+          "type": "string",
+          "minLength": 20,
+          "description": "소설 본문 말미에 수록되는 히치하이커식 관료 풍자 공보 원문"
+        }
+      }
+    },
+    "systems_delta": {
+      "type": "array",
+      "description": "항성계 신규 등기 및 물리·경제 파라미터 변동 내역",
+      "items": {
+        "type": "object",
+        "required": [
+          "system_id",
+          "name",
+          "action",
+          "time_dilation_factor",
+          "decoherence_stability",
+          "resonance_index",
+          "entropy_levy_per_cycle",
+          "applied_myth_protocol"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "system_id": {
+            "type": "string",
+            "pattern": "^[A-Z]{3,8}-[0-9]{3}$",
+            "description": "항성계 표준 ID (예: SOL-001, PRX-002, ARK-014)"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "register",
+              "update",
+              "lockdown",
+              "collapse_warning",
+              "genesis_boot",
+              "dissolve"
+            ]
+          },
+          "coordinates_ly": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 3,
+            "maxItems": 3,
+            "description": "은하 중심 기준 3차원 직교 좌표 (광년)"
+          },
+          "time_dilation_factor": {
+            "type": "number",
+            "minimum": 0.01,
+            "maximum": 10000.0,
+            "description": "표준 은하 시간 대비 국소 시간 지연 배율"
+          },
+          "decoherence_stability": {
+            "type": "number",
+            "minimum": 0.0,
+            "maximum": 1.0,
+            "description": "결어긋남 안정도 (0.0=미결어긋남 혼돈, 1.0=완전 고정)"
+          },
+          "resonance_index": {
+            "type": "number",
+            "minimum": 0.0,
+            "maximum": 10.0,
+            "description": "다종 문명 관측 공명 지수"
+          },
+          "entropy_levy_per_cycle": {
+            "type": "number",
+            "minimum": 0.0,
+            "description": "주기당 납부해야 하는 엔트로피 유지세"
+          },
+          "applied_myth_protocol": {
+            "type": "string",
+            "enum": [
+              "NONE",
+              "PROTO-GEN-01",
+              "PROTO-ENU-02",
+              "PROTO-ICH-03",
+              "PROTO-SUM-04",
+              "PROTO-NOR-05",
+              "PROTO-DAO-06",
+              "PROTO-VED-07"
+            ]
+          }
+        }
+      }
+    },
+    "planets_delta": {
+      "type": "array",
+      "description": "행성 및 궤도 자산의 소유권·개발권·자원 티어 변동 내역",
+      "items": {
+        "type": "object",
+        "required": [
+          "planet_id",
+          "system_id",
+          "name",
+          "asset_tier",
+          "ownership_layer",
+          "owner_entity_id",
+          "lease_status",
+          "resources"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "planet_id": {
+            "type": "string",
+            "pattern": "^[A-Z]{3,8}-[0-9]{3}-P[0-9]{2}$",
+            "description": "행성 표준 ID (예: SOL-001-P03)"
+          },
+          "system_id": {
+            "type": "string",
+            "pattern": "^[A-Z]{3,8}-[0-9]{3}$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "asset_tier": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5,
+            "description": "로어 바이블 기준 자원·자산 정규화 티어 (1~5)"
+          },
+          "ownership_layer": {
+            "type": "string",
+            "enum": [
+              "system_governance",
+              "planetary_development",
+              "orbital_lease",
+              "uncollapsed_commons"
+            ],
+            "description": "다층 소유권 계층"
+          },
+          "owner_entity_id": {
+            "type": "string",
+            "minLength": 2,
+            "description": "소유 세력 또는 문명 식별자 (예: CIV-HUMAN-UN, CIV-ARKA, UNOWNED)"
+          },
+          "lease_status": {
+            "type": "string",
+            "enum": [
+              "active",
+              "grace_period",
+              "debt_default",
+              "dissolved_to_chaos"
+            ]
+          },
+          "genesis_debt_balance": {
+            "type": "number",
+            "minimum": 0.0,
+            "description": "잔여 창세 부채 원금 (음수 금지)"
+          },
+          "resources": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "resource_code",
+                "tier",
+                "yield_per_cycle"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "resource_code": {
+                  "type": "string",
+                  "pattern": "^RES-[A-Z0-9_]+$"
+                },
+                "tier": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 5
+                },
+                "yield_per_cycle": {
+                  "type": "number",
+                  "minimum": 0.0,
+                  "maximum": 25000.0
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "civilization_relations": {
+      "type": "array",
+      "description": "인류·AI·외계 문명 간 외교 조약 및 관측 공명 관계 변동",
+      "items": {
+        "type": "object",
+        "required": [
+          "treaty_id",
+          "parties",
+          "relation_state",
+          "asymmetric_observation_bonus"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "treaty_id": {
+            "type": "string",
+            "pattern": "^TRT-[A-Z0-9-]+$"
+          },
+          "parties": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 2
+          },
+          "relation_state": {
+            "type": "string",
+            "enum": [
+              "hostile_dark_forest",
+              "asymmetric_truce",
+              "resonance_pact",
+              "chrono_tribute",
+              "poly_genesis_union"
+            ]
+          },
+          "asymmetric_observation_bonus": {
+            "type": "number",
+            "minimum": 0.0,
+            "maximum": 5.0
+          },
+          "protocol_code": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "market_rules_delta": {
+      "type": "array",
+      "description": "게임 경제 엔진에 반영될 세율·시간 환율·창세 라이선스 규칙 패치",
+      "items": {
+        "type": "object",
+        "required": [
+          "rule_id",
+          "scope_system_id",
+          "rule_type",
+          "parameter_value"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "rule_id": {
+            "type": "string",
+            "pattern": "^RULE-[A-Z0-9-]+$"
+          },
+          "scope_system_id": {
+            "type": "string"
+          },
+          "rule_type": {
+            "type": "string",
+            "enum": [
+              "chrono_exchange_rate",
+              "entropy_tax_rate",
+              "debt_clawback_multiplier",
+              "open_genesis_license"
+            ]
+          },
+          "parameter_value": {
+            "type": "number"
+          },
+          "notes": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "character_state_updates": {
+      "type": "array",
+      "description": "앵커 캐릭터 위치·상태·고유 시간 누적 변동 (ops/story_state.json 동기화용)",
+      "items": {
+        "type": "object",
+        "required": [
+          "character_id",
+          "location_system_id",
+          "status"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "character_id": {
+            "type": "string",
+            "pattern": "^CHAR-[0-9]{2}$"
+          },
+          "location_system_id": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "active",
+              "time_dilated",
+              "missing",
+              "deceased",
+              "transcended"
+            ]
+          },
+          "proper_time_delta_years": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "invariants_check": {
+      "type": "object",
+      "required": [
+        "terminology_decoherence_verified",
+        "no_negative_balances",
+        "tier_bounds_respected"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "terminology_decoherence_verified": {
+          "type": "boolean",
+          "const": true,
+          "description": "decoherence 용어가 '결어긋남'으로 100% 통일되었음을 확인"
+        },
+        "no_negative_balances": {
+          "type": "boolean",
+          "const": true,
+          "description": "모든 자원·부채·유지세 수치가 0 이상임을 확인"
+        },
+        "tier_bounds_respected": {
+          "type": "boolean",
+          "const": true,
+          "description": "모든 자원 산출량이 로어 바이블 Tier 1~5 상한 내에 있음을 확인"
+        }
+      }
+    }
+  }
+}
