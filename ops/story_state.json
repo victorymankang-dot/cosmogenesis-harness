@@ -3,7 +3,7 @@
   "schema_version": "0.3.0",
   "active_phase": "PHASE-1",
   "current_part": 0,
-  "last_merged_wu": "WU-01",
+  "last_merged_wu": "WU-03",
   "canonical_terminology": {
     "decoherence": "결어긋남"
   },
