@@ -153,7 +153,7 @@ work_units:
   # --- A. 기반 설계 (PHASE-1, Week 1) ---
   - { id: WU-01, phase: PHASE-1, week: 1, mode: sequential_2agent, group: foundation, title: "로어 바이블 및 신화-우주공학 매핑표", owner: lore-res, reviewers: [rev-canon], dependsOn: [], status: merged, revisions: 0 }
   - { id: WU-02, phase: PHASE-1, week: 1, mode: team_fanout, group: foundation, title: "5부작 마스터 트리트먼트 및 20모듈 비트시트", owner: lead-orch, reviewers: [rev-style, rev-canon], dependsOn: [WU-01], status: merged, revisions: 2 }
-  - { id: WU-03, phase: PHASE-1, week: 1, mode: team_fanout, group: foundation, title: "문체 가이드 및 출판-게임 계약 스키마", owner: writer-myth, co_owner: integrator, reviewers: [rev-style, rev-canon], dependsOn: [WU-01], status: todo, revisions: 0 }
+  - { id: WU-03, phase: PHASE-1, week: 1, mode: team_fanout, group: foundation, title: "문체 가이드 및 출판-게임 계약 스키마", owner: writer-myth, co_owner: integrator, reviewers: [rev-style, rev-canon], dependsOn: [WU-01], status: merged, revisions: 1 }
 
   # --- B. 본편 1부: 만료된 창세의 청구서 (PHASE-2A, Week 2) ---
   - { id: WU-04, phase: PHASE-2A, week: 2, part: 1, mode: team_pipelined, title: "1-1. 태양계 점유 만료 고지서와 고대 신화 코드 해독", owner: writer-myth, gazette_owner: writer-sci, reviewers: [rev-style, rev-canon], draft_dependsOn: [GATE-1, BR-01], merge_dependsOn: ["WU-04:review"], status: todo, revisions: 0 }

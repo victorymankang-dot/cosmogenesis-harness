@@ -1,6 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://cosmogenesis-harness.local/contracts/world_delta.schema.json",
+  "$id": "https://cosmogenesis-harness.local/contracts/v1.0.0-rc.1/world_delta.schema.json",
+  "$comment": "Contract schema v1.0.0-rc.1 (WU-03). Semantic rules that JSON Schema cannot express are listed in contracts/CONTRACT_SPEC.md section 4 (S-xx).",
   "title": "Cosmogenesis World Delta Contract Schema",
   "description": "출판 하네스(각 모듈 말미 범은하 인과 등기소 공보)와 게이미피케이션 하네스 간 단일 진실 공급원 계약 스키마",
   "type": "object",
@@ -14,11 +15,388 @@
     "invariants_check"
   ],
   "additionalProperties": false,
+  "$defs": {
+    "system_id": {
+      "type": "string",
+      "pattern": "^[A-Z]{3}-[0-9]{3}$",
+      "description": "항성계 표준 ID. 접두 3자 대문자(기억용 약어, 유일성 보장 없음) + '-' + 3자리 전역 등기 원장 일련번호 (예: SOL-001, PRX-002, ARK-014). 번호는 접두와 무관한 전 우주 단일 원장 순번이며 재사용하지 않는다. PRX-001은 결번. CONTRACT_SPEC 3.1 참조."
+    },
+    "planet_id": {
+      "type": "string",
+      "pattern": "^[A-Z]{3}-[0-9]{3}-P[0-9]{2}$",
+      "description": "행성/자산 표준 ID. P01~P29=자연 천체 그 자체(항성에서 가까운 순), P30~P99=임대·소행성대·인공 구조물 등 등기 자산 단위. CONTRACT_SPEC 3.1·3.3 참조."
+    },
+    "special_location_id": {
+      "type": "string",
+      "enum": [
+        "GAL-REG-HUB",
+        "RIM-UNASSIGNED"
+      ],
+      "description": "항성계가 아닌 예약 위치 ID"
+    },
+    "location_ref": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/system_id"
+        },
+        {
+          "$ref": "#/$defs/special_location_id"
+        }
+      ],
+      "description": "항성계 ID 또는 예약 위치 ID"
+    },
+    "character_id": {
+      "type": "string",
+      "pattern": "^CHAR-[0-9]{2}$"
+    },
+    "part_number": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5
+    },
+    "character_status": {
+      "type": "string",
+      "enum": [
+        "not_introduced",
+        "active",
+        "time_dilated",
+        "missing",
+        "deceased",
+        "transcended"
+      ],
+      "description": "not_introduced=아직 본문에 등장하지 않은 앵커 캐릭터 (introduced_in_part 필수)"
+    },
+    "resource_entry": {
+      "type": "object",
+      "required": [
+        "resource_code",
+        "tier",
+        "yield_per_cycle"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "resource_code": {
+          "type": "string",
+          "pattern": "^RES-[A-Z0-9_]+$"
+        },
+        "tier": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "yield_per_cycle": {
+          "type": "number",
+          "minimum": 10,
+          "maximum": 25000,
+          "description": "주기당 산출량. tier별 구간과 일치해야 함 (allOf 참조). 고갈 자원은 항목 삭제로 표현."
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "tier": {
+                "const": 1
+              }
+            },
+            "required": [
+              "tier"
+            ]
+          },
+          "then": {
+            "properties": {
+              "yield_per_cycle": {
+                "minimum": 10,
+                "exclusiveMaximum": 100
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "tier": {
+                "const": 2
+              }
+            },
+            "required": [
+              "tier"
+            ]
+          },
+          "then": {
+            "properties": {
+              "yield_per_cycle": {
+                "minimum": 100,
+                "exclusiveMaximum": 500
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "tier": {
+                "const": 3
+              }
+            },
+            "required": [
+              "tier"
+            ]
+          },
+          "then": {
+            "properties": {
+              "yield_per_cycle": {
+                "minimum": 500,
+                "exclusiveMaximum": 2000
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "tier": {
+                "const": 4
+              }
+            },
+            "required": [
+              "tier"
+            ]
+          },
+          "then": {
+            "properties": {
+              "yield_per_cycle": {
+                "minimum": 2000,
+                "exclusiveMaximum": 8000
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "tier": {
+                "const": 5
+              }
+            },
+            "required": [
+              "tier"
+            ]
+          },
+          "then": {
+            "properties": {
+              "yield_per_cycle": {
+                "minimum": 8000,
+                "maximum": 25000
+              }
+            }
+          }
+        }
+      ]
+    },
+    "story_state": {
+      "type": "object",
+      "description": "ops/story_state.json 구조 (WU-03에서 정의)",
+      "required": [
+        "project",
+        "schema_version",
+        "active_phase",
+        "current_part",
+        "last_merged_wu",
+        "canonical_terminology",
+        "anchor_characters",
+        "registered_systems",
+        "completed_module_summaries"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "project": {
+          "type": "string",
+          "minLength": 1
+        },
+        "schema_version": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+          "description": "story_state 파일 형식 버전 (계약 스키마 버전과 독립)"
+        },
+        "active_phase": {
+          "type": "string",
+          "pattern": "^PHASE-[0-9][A-Z]?$"
+        },
+        "current_part": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5,
+          "description": "0=아직 본편 집필 전"
+        },
+        "last_merged_wu": {
+          "type": "string",
+          "pattern": "^WU-(0[1-9]|[12][0-9]|30)$"
+        },
+        "canonical_terminology": {
+          "type": "object",
+          "required": [
+            "decoherence"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "decoherence": {
+              "const": "결어긋남"
+            }
+          }
+        },
+        "anchor_characters": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "name",
+              "role",
+              "status",
+              "location"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/character_id"
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "role": {
+                "type": "string",
+                "minLength": 1
+              },
+              "status": {
+                "$ref": "#/$defs/character_status"
+              },
+              "location": {
+                "$ref": "#/$defs/location_ref"
+              },
+              "introduced_in_part": {
+                "$ref": "#/$defs/part_number",
+                "description": "최초 등장 부. status=not_introduced이면 필수"
+              }
+            },
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "status": {
+                      "const": "not_introduced"
+                    }
+                  },
+                  "required": [
+                    "status"
+                  ]
+                },
+                "then": {
+                  "required": [
+                    "introduced_in_part"
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "registered_systems": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "system_id",
+              "name",
+              "status",
+              "time_dilation_factor",
+              "resonance_index"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "system_id": {
+                "$ref": "#/$defs/system_id"
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "lease_expiring",
+                  "active",
+                  "grace_period",
+                  "debt_default",
+                  "lockdown",
+                  "collapse_warning",
+                  "dissolved"
+                ]
+              },
+              "time_dilation_factor": {
+                "$ref": "#/$defs/time_dilation_factor"
+              },
+              "decoherence_stability": {
+                "$ref": "#/$defs/decoherence_stability"
+              },
+              "resonance_index": {
+                "$ref": "#/$defs/resonance_index"
+              }
+            }
+          }
+        },
+        "completed_module_summaries": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "wu_id",
+              "summary"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "wu_id": {
+                "type": "string",
+                "pattern": "^WU-(0[1-9]|[12][0-9]|30)$"
+              },
+              "summary": {
+                "type": "string",
+                "maxLength": 500
+              }
+            }
+          }
+        }
+      }
+    },
+    "time_dilation_factor": {
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 10000.0,
+      "description": "시간 배율 f = Δt_표준 / Δτ_국소. f>1: 국소 시계가 표준보다 느림(지연), f=1: 동일, f<1: 국소 시계가 빠름(가속 영역; 정전 2·4·5부 허용 범위). 부별 허용 범위는 정전 3절."
+    },
+    "decoherence_stability": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "description": "결어긋남 안정도 (0.0=미결어긋남 혼돈, 1.0=완전 고정)"
+    },
+    "resonance_index": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "description": "resonance_index = clamp(R_obs, 0, 10) = min(10, max(0, R_obs)). R_obs = Π(1+α_k·D_k)^β, D_k∈[0,1], α_k∈[0,1], β∈(0,2] 기본 1. 원값은 선택 필드 r_obs_raw에 기록 가능."
+    },
+    "owner_entity_id": {
+      "type": "string",
+      "pattern": "^(CIV-[A-Z0-9-]+|UNOWNED)$",
+      "description": "소유 세력 식별자. CIV-* 문명/세력 코드 또는 UNOWNED만 허용 (TRT-* 조약 ID 등은 불가)."
+    }
+  },
   "properties": {
     "schema_version": {
       "type": "string",
-      "const": "1.0.0",
-      "description": "계약 스키마 고정 버전"
+      "const": "1.0.0-rc.1",
+      "description": "계약 스키마 고정 버전 (1.0.0-rc.1; GATE-1 통과 시 1.0.0으로 동결)"
     },
     "source_metadata": {
       "type": "object",
@@ -39,9 +417,7 @@
           "description": "작업 단위 식별자 (WU-01 ~ WU-30)"
         },
         "part": {
-          "type": "integer",
-          "minimum": 1,
-          "maximum": 5,
+          "$ref": "#/$defs/part_number",
           "description": "소설 부 번호 (1~5부)"
         },
         "module_code": {
@@ -87,9 +463,7 @@
         "additionalProperties": false,
         "properties": {
           "system_id": {
-            "type": "string",
-            "pattern": "^[A-Z]{3,8}-[0-9]{3}$",
-            "description": "항성계 표준 ID (예: SOL-001, PRX-002, ARK-014)"
+            "$ref": "#/$defs/system_id"
           },
           "name": {
             "type": "string",
@@ -116,27 +490,19 @@
             "description": "은하 중심 기준 3차원 직교 좌표 (광년)"
           },
           "time_dilation_factor": {
-            "type": "number",
-            "minimum": 0.01,
-            "maximum": 10000.0,
-            "description": "표준 은하 시간 대비 국소 시간 지연 배율"
+            "$ref": "#/$defs/time_dilation_factor"
           },
           "decoherence_stability": {
-            "type": "number",
-            "minimum": 0.0,
-            "maximum": 1.0,
-            "description": "결어긋남 안정도 (0.0=미결어긋남 혼돈, 1.0=완전 고정)"
+            "$ref": "#/$defs/decoherence_stability"
           },
           "resonance_index": {
-            "type": "number",
-            "minimum": 0.0,
-            "maximum": 10.0,
-            "description": "다종 문명 관측 공명 지수"
+            "$ref": "#/$defs/resonance_index"
           },
           "entropy_levy_per_cycle": {
             "type": "number",
             "minimum": 0.0,
-            "description": "주기당 납부해야 하는 엔트로피 유지세"
+            "maximum": 50000.0,
+            "description": "항성계 단위 주기당 엔트로피 유지세 = 해당 항성계에 등기된 모든 자산의 티어별 기본 L_ent(5/30/150/700/3200) 합. 상한 50000 (의미 규칙 S-02)."
           },
           "applied_myth_protocol": {
             "type": "string",
@@ -150,6 +516,11 @@
               "PROTO-DAO-06",
               "PROTO-VED-07"
             ]
+          },
+          "r_obs_raw": {
+            "type": "number",
+            "minimum": 0.0,
+            "description": "(선택) 클램프 전 R_obs 원값. 있으면 resonance_index = min(10, r_obs_raw)여야 함 (의미 규칙 S-03)."
           }
         }
       }
@@ -172,13 +543,10 @@
         "additionalProperties": false,
         "properties": {
           "planet_id": {
-            "type": "string",
-            "pattern": "^[A-Z]{3,8}-[0-9]{3}-P[0-9]{2}$",
-            "description": "행성 표준 ID (예: SOL-001-P03)"
+            "$ref": "#/$defs/planet_id"
           },
           "system_id": {
-            "type": "string",
-            "pattern": "^[A-Z]{3,8}-[0-9]{3}$"
+            "$ref": "#/$defs/system_id"
           },
           "name": {
             "type": "string",
@@ -188,7 +556,7 @@
             "type": "integer",
             "minimum": 1,
             "maximum": 5,
-            "description": "로어 바이블 기준 자원·자산 정규화 티어 (1~5)"
+            "description": "자산 정규화 티어 (1~5). 규칙: 해당 자산 resources[].tier의 최댓값과 같아야 함 (S-01). Sol 천체 부여 기준은 CONTRACT_SPEC 3.3."
           },
           "ownership_layer": {
             "type": "string",
@@ -201,9 +569,7 @@
             "description": "다층 소유권 계층"
           },
           "owner_entity_id": {
-            "type": "string",
-            "minLength": 2,
-            "description": "소유 세력 또는 문명 식별자 (예: CIV-HUMAN-UN, CIV-ARKA, UNOWNED)"
+            "$ref": "#/$defs/owner_entity_id"
           },
           "lease_status": {
             "type": "string",
@@ -222,30 +588,15 @@
           "resources": {
             "type": "array",
             "items": {
-              "type": "object",
-              "required": [
-                "resource_code",
-                "tier",
-                "yield_per_cycle"
-              ],
-              "additionalProperties": false,
-              "properties": {
-                "resource_code": {
-                  "type": "string",
-                  "pattern": "^RES-[A-Z0-9_]+$"
-                },
-                "tier": {
-                  "type": "integer",
-                  "minimum": 1,
-                  "maximum": 5
-                },
-                "yield_per_cycle": {
-                  "type": "number",
-                  "minimum": 0.0,
-                  "maximum": 25000.0
-                }
-              }
-            }
+              "$ref": "#/$defs/resource_entry"
+            },
+            "description": "자원 목록 (빈 배열 허용: 미결어긋남 상태)"
+          },
+          "entropy_levy_per_cycle": {
+            "type": "number",
+            "minimum": 0.0,
+            "maximum": 3200.0,
+            "description": "(선택) 행성/자산 단위 유지세. 생략 시 asset_tier 기본값(5/30/150/700/3200). 상한은 Tier 5 기본값."
           }
         }
       }
@@ -313,7 +664,15 @@
             "pattern": "^RULE-[A-Z0-9-]+$"
           },
           "scope_system_id": {
-            "type": "string"
+            "oneOf": [
+              {
+                "$ref": "#/$defs/system_id"
+              },
+              {
+                "const": "GLOBAL"
+              }
+            ],
+            "description": "적용 항성계 ID 또는 GLOBAL"
           },
           "rule_type": {
             "type": "string",
@@ -346,26 +705,42 @@
         "additionalProperties": false,
         "properties": {
           "character_id": {
-            "type": "string",
-            "pattern": "^CHAR-[0-9]{2}$"
+            "$ref": "#/$defs/character_id"
           },
           "location_system_id": {
-            "type": "string"
+            "$ref": "#/$defs/location_ref",
+            "description": "항성계 ID 또는 예약 위치(GAL-REG-HUB, RIM-UNASSIGNED). 필드명은 v1.0.0 호환을 위해 유지."
           },
           "status": {
-            "type": "string",
-            "enum": [
-              "active",
-              "time_dilated",
-              "missing",
-              "deceased",
-              "transcended"
-            ]
+            "$ref": "#/$defs/character_status"
           },
           "proper_time_delta_years": {
             "type": "number"
+          },
+          "introduced_in_part": {
+            "$ref": "#/$defs/part_number",
+            "description": "최초 등장 부. status=not_introduced이면 필수"
           }
-        }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "const": "not_introduced"
+                }
+              },
+              "required": [
+                "status"
+              ]
+            },
+            "then": {
+              "required": [
+                "introduced_in_part"
+              ]
+            }
+          }
+        ]
       }
     },
     "invariants_check": {

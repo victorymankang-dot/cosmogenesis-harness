@@ -1,9 +1,9 @@
 {
   "project": "코스모제네시스 프로토콜: 결어긋남의 영토",
-  "schema_version": "0.2.1",
+  "schema_version": "0.3.0",
   "active_phase": "PHASE-1",
   "current_part": 0,
-  "last_merged_wu": "WU-01",
+  "last_merged_wu": "WU-03",
   "canonical_terminology": {
     "decoherence": "결어긋남"
   },
@@ -33,7 +33,8 @@
       "id": "CHAR-04",
       "name": "카엘",
       "role": "시간 난민 출신 변방 개척자",
-      "status": "introduced_part3",
+      "status": "not_introduced",
+      "introduced_in_part": 3,
       "location": "RIM-UNASSIGNED"
     }
   ],
