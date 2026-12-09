@@ -7,10 +7,10 @@
 - **project_version:** `2.1.0` (2-Stage Spawn + Hierarchical File Handoff + Peer-to-Peer)
 - **active_phase:** `PHASE-1` (Week 1 — Foundation)
 - **active_team_status:** `not_created` (직전 세션 팀 없음)
-- **completed_units:** `["WU-01 (rev-canon PASS → merged, reviews/canon/WU-01_audit.md)"]`
+- **completed_units:** `["WU-01 (rev-canon PASS → merged, reviews/canon/WU-01_audit.md)", "BR-01 (lore/briefs/part1_brief.md, _workspace/handoffs/BR-01_handoff.md)"]`
 - **next_entry_action:**
   1. `_workspace/drift_checklist.md` 5대 항목 사전 검증
-  2. ~~WU-01 최종 승인~~ (완료). `BR-01` 진행 — WU-01 비차단 노트 9건(reviews/canon/WU-01_audit.md)은 WU-03에서 반영
+  2. ~~WU-01 최종 승인~~ (완료). ~~BR-01~~ (완료). WU-01 비차단 노트 9건과 BR-01 미결 질문 Q1~Q12(part1_brief.md §8)는 WU-02·WU-03에서 결정
   3. `WU-01` 승인 후 `TeamCreate(team_name="phase1-foundation")` 실행 → `.claude/agents/` 템플릿 기반으로 필요한 팀원만 `AgentTool(isolation="worktree")`로 개별 스폰해 `WU-02`, `WU-03` 병렬 팬아웃
 
 ## 2. 누적 상태 동기화 체크
