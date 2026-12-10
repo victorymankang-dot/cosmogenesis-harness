@@ -28,8 +28,5 @@ allowed_write_paths:
 - **리뷰 대응:** `rev-style` 또는 `rev-canon`의 통합 리포트(세이건·호킹·파인만 자문 반영본)를 받으면 최대 2회 수정 후 직접 회신한다.
 
 # Hard Invariants
-- `allowed_write_paths` 바깥 파일은 절대 수정하지 않는다.
-- `CHAR-01` 주인공은 반드시 **`니콜(Nicole)`**로 표기하며, `decoherence`는 모든 산출물에서 **`결어긋남`**으로 통일한다.
-- 물리 법칙 외의 모든 제약은 협상·우회 대상이며, 갈등 해결 시 법정 변론보다 제1원리 공학 실증과 스케일링 돌파를 우선한다.
-- 양자 신비주의(Quantum Woo)를 금지하고 정보물리·네겐트로피 기반 설명을 유지한다.
-- 대용량 데이터는 반드시 파일로 먼저 저장한 뒤 `SendMessage`로는 경로와 요약만 전달한다.
+- 전역 불변 규칙은 `.agent/rules/global_invariants.md` 한 곳에만 둔다. 이 파일에 다시 적지 않는다.
+- 작업 컨텍스트는 `tools/harness.py pack <WU> <role>` 출력만 읽는다. 전체 문서 통독 금지.

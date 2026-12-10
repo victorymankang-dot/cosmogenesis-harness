@@ -10,3 +10,6 @@ node_modules/
 # Build cache
 .cache/
 *.tmp
+
+# Generated context packs (rebuild with tools/harness.py pack)
+_workspace/packs/
