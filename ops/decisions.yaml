@@ -125,3 +125,11 @@ decisions:
      title: 전 시공 연합 헌장, default: "명칭과 3계층은 5-4 공보 부록에만. TRT-POLYGEN-01·RULE-KLP-GENESIS-01 유지"}
   - {id: G1-067, aliases: [S-7], area: narrative, status: pending, applies_to: [part2, WU-09],
      title: 2부 RKV 언급, default: "WU-09 발렌스 교리 한 줄만, 주 무기는 재중첩탄"}
+  - {id: G1-068, aliases: [T-1], area: narrative, status: pending, applies_to: [part1, WU-04, WU-05, WU-07],
+     title: 실제 2020년대 분쟁의 위치, default: "러-우 전쟁·미중 경쟁·NATO 재무장·군비 경쟁은 G1-061 두 가상 블록의 역사적 기원으로만 쓴다. 회랑 블록=대서양 재무장·발사 회랑 동맹의 후신, 연산 블록=반도체·희토류 경쟁의 후신. 실명 국가는 과거 기록·각주(BR-01 §10 ASAT 시험)에만, 2164년 행위자나 악역으로 쓰지 않음. 대안: 실명 국가 직접 등장(작품 노후화·번역 시장·진행 중인 전쟁 민감성 리스크). 지구 혼란 수위 상향은 G1-063에서 결정"}
+  - {id: G1-069, aliases: [T-2], area: canon, status: pending, applies_to: [all],
+     title: '"잠든 우주를 깨운다" 프레이밍', default: "미결어긋남 영역을 앵커 관측으로 고정하는 기존 메커니즘(bible §1)의 태그라인으로 채택. 깨움의 원인은 물리적 상호작용(결어긋남)이며 의식·정신이 아님(Drift ③). 바이블 새 규칙 없음, 피치·마케팅 문구로 허용"}
+  - {id: G1-070, aliases: [T-3], area: canon, status: pending, applies_to: [part1, WU-07],
+     title: 1부 양자장 이상 복선, default: "PRX 성계 regime은 standard_vacuum 유지. 외곽의 국소 uncollapsed_fluctuation 미약 판독 1건을 WU-07 공보 서술 한 줄로만 기록(계약 필드 변경 없음). 판독 수치는 WU-07 집필 때 rev-canon 판정"}
+  - {id: G1-071, aliases: [T-4], area: physics, status: pending, applies_to: [all],
+     title: 시공간 균열 표현, default: "눈에 보이며 천천히 번지는 균열은 금지. 정전 세 형태로만: metric_turbulence 구역, RULE-CHRONO-01 웜홀 목 붕괴(3부), 열적 사멸 전선(≤c, G1-016). 진공 붕괴는 무경고 광속 전파로만 언급(트리트먼트 C6)"}
