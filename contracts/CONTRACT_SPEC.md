@@ -205,6 +205,7 @@
 | 20 | `planets_delta[]`에 선택 필드 `terraforming_index`(0.0~1.0) 추가 | 호환(추가) | lore_bible §1.4-A |
 | 21 | `market_rules_delta[].rule_type`에 `warp_toll_rate`, `terraforming_subsidy` 추가 | 호환(추가) | 하네스 v2.2 |
 | 22 | `source_metadata`에 선택 필드 `advisory_reviews_applied`(`rev-sagan`/`rev-hawking`/`rev-feynman`) 추가 | 호환(추가) | 3인 자문 서브에이전트 |
+| 23 | `quantum_field_regime` 값 `casimir_harvest` → `casimir_cavity` (에너지 추출 구역 → 결어긋남 차폐 구역) | **파괴적**(기존 파일 없음, 영향 0) | GATE-1 V-1 자문 판정(rev-feynman) |
 
 ## 8. `[GATE-1 결정 필요]` 목록
 
