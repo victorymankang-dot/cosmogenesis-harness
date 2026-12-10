@@ -47,3 +47,10 @@
 - **2단계 팀 구성:** `TeamCreate`(껍데기 생성) → `AgentTool(team_name, name, model, isolation="worktree", prompt)` 개별 스폰
 - **계층적 데이터 전달:** `① 파일 저장(_workspace/handoffs/) → ② SendMessage(경로+요약만 알림) → ③ TaskUpdate(상태 갱신)`
 - **리더 경량화:** `lead-orch`는 이벤트 루프만 담당, 작성자·리뷰어 간 일상 협의는 Peer-to-Peer `SendMessage` 직통 처리
+
+## 2C. WU-02R — 마스터 트리트먼트 v2.3 리프레이밍 개정 (2026-12-10)
+- `lore/master_treatment.md` rev4: 니콜=신화 고고학자·역설계 아키텍트, 모든 부의 해결을 공학 실증·제조 스케일링으로 전환(1부 닻 1만 기 규제 해킹, 5부 차기 시공 실증 부팅). 12인 로스터 비트 배치, 공보 20/20 검증 통과.
+- 검수: rev-style PASS(rev4, R1·R2 반영), rev-canon PASS(rev4, 자문 3인 관점 포함). 수정 1회. 기록: `reviews/style/WU-02R_review.md`, `reviews/canon/WU-02R_audit.md`, `_workspace/handoffs/WU-02R_handoff.md`.
+- 정전 반영: bible §1.4-C 인과율 원칙에 웜홀 노드 유일 예외(T19), CHAR-12 "변방 정착민-아르카"(T20, bible·story_state), `CIV-NOESIS` 조약 당사자 ID 등록.
+- GATE-1 신규 상정: D-N1~D-N11(규제 해킹 기제, PRX-002-P01 Tier 1, 발렌스 2부 종결, 물리 OS 은유, 5부 실증 부팅, 아리아 비시점, 은하 중심 인류 기원(D-N7, 어느 안이든 rev-sagan 감사), 엘레나 설계 기록 전달, 스키마 지표 D-N9, 비등기 시험 구역 D-N10, 4→5부 깊은 궤도 대기 D-N11).
+- 후속: WU-03 문체 가이드 §4.1 니콜 직업·말버릇 갱신(T24), 스키마 v2.3 지표 필드(D-N9) 여부.
