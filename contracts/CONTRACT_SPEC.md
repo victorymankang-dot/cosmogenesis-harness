@@ -1,6 +1,6 @@
 # 출판-게임 계약 명세 (CONTRACT_SPEC)
 
-- 스키마: `contracts/world_delta.schema.json` — **v1.0.0-rc.1** (JSON Schema Draft 2020-12)
+- 스키마: `contracts/world_delta.schema.json` — **v1.1.0-rc.1** (JSON Schema Draft 2020-12; 하네스 v2.2 확장 포함)
 - 상태: **릴리스 후보(RC)**. `[GATE-1 결정 필요]` 항목이 확정되면 `1.0.0`으로 동결한다.
 - 작성: WU-03 `integrator` / 기준 정전: `lore/lore_bible.md`, `reviews/canon/WU-01_audit.md` 비차단 노트 #1·#3·#4·#9, `lore/briefs/part1_brief.md` Q1·Q3·Q6·Q8·Q12
 - 용어: 기술 용어 `decoherence`는 모든 계약 산출물에서 `결어긋남`으로 통일한다(필드 식별자 `decoherence_stability`, `terminology_decoherence_verified`는 영문 식별자이므로 예외).
@@ -84,7 +84,7 @@
 ### 5.1 루트
 | 필드 | 필수 | 타입/제약 | 설명 |
 | :--- | :-: | :--- | :--- |
-| `schema_version` | O | const `"1.0.0-rc.1"` | 계약 버전 |
+| `schema_version` | O | const `"1.1.0-rc.1"` | 계약 버전 |
 | `source_metadata` | O | object | 출처·공보 메타 |
 | `systems_delta` | O | array | 항성계 변동 |
 | `planets_delta` | O | array | 행성·자산 변동 |
@@ -194,6 +194,17 @@
 | 14 | 번호 정책을 전역 등기 원장 순번으로 수정, 행성 번호대 P01~P29/P30~P99 규칙·예시 정합, 프런트매터 매핑(6A) 추가 | 문서 | 리뷰 REVISE (B-2, N4) |
 | 15 | S-02 수정: `dissolved_to_chaos` 자산·`dissolve` 항성계 자산은 유지세 합계에서 제외 | 문서 | rev-canon 비차단 노트 |
 | 16 | 의미 규칙 S-08 신설: `resources: []`이면 `asset_tier: 1` | 문서 | rev-canon 비차단 노트(N1) |
+
+### 7A. 하네스 v2.2 확장 (`1.0.0-rc.1` → `1.1.0-rc.1`)
+
+| # | 변경 | 호환성 | 근거 |
+| :-: | :--- | :-: | :--- |
+| 17 | `schema_version` const `1.0.0-rc.1` → `1.1.0-rc.1` (GATE-1 통과 시 `1.1.0` 동결) | **파괴적**(버전 표기) | 하네스 v2.2 |
+| 18 | `systems_delta[]`·story_state `registered_systems[]`에 선택 필드 `quantum_field_regime`(`uncollapsed_fluctuation`/`standard_vacuum`/`tuned_symmetry`/`casimir_harvest`) 추가 | 호환(추가) | lore_bible §1.4-B |
+| 19 | 같은 위치에 선택 필드 `warp_corridor_status`(`uncharted`/`provisional_bubble`/`stabilized_lane`/`metric_turbulence`) 추가 | 호환(추가) | lore_bible §1.4-C |
+| 20 | `planets_delta[]`에 선택 필드 `terraforming_index`(0.0~1.0) 추가 | 호환(추가) | lore_bible §1.4-A |
+| 21 | `market_rules_delta[].rule_type`에 `warp_toll_rate`, `terraforming_subsidy` 추가 | 호환(추가) | 하네스 v2.2 |
+| 22 | `source_metadata`에 선택 필드 `advisory_reviews_applied`(`rev-sagan`/`rev-hawking`/`rev-feynman`) 추가 | 호환(추가) | 3인 자문 서브에이전트 |
 
 ## 8. `[GATE-1 결정 필요]` 목록
 

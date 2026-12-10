@@ -341,6 +341,12 @@
               },
               "resonance_index": {
                 "$ref": "#/$defs/resonance_index"
+              },
+              "quantum_field_regime": {
+                "$ref": "#/$defs/quantum_field_regime"
+              },
+              "warp_corridor_status": {
+                "$ref": "#/$defs/warp_corridor_status"
               }
             }
           }
@@ -390,13 +396,39 @@
       "type": "string",
       "pattern": "^(CIV-[A-Z0-9-]+|UNOWNED)$",
       "description": "소유 세력 식별자. CIV-* 문명/세력 코드 또는 UNOWNED만 허용 (TRT-* 조약 ID 등은 불가)."
+    },
+    "quantum_field_regime": {
+      "type": "string",
+      "enum": [
+        "uncollapsed_fluctuation",
+        "standard_vacuum",
+        "tuned_symmetry",
+        "casimir_harvest"
+      ],
+      "description": "양자장 체제 (lore_bible §1.4-B, v2.2 추가)"
+    },
+    "warp_corridor_status": {
+      "type": "string",
+      "enum": [
+        "uncharted",
+        "provisional_bubble",
+        "stabilized_lane",
+        "metric_turbulence"
+      ],
+      "description": "워프 회랑 상태 (lore_bible §1.4-C, v2.2 추가)"
+    },
+    "terraforming_index": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "description": "테라포밍 지수 0.0=원시 ~ 1.0=자생적 생물권 (lore_bible §1.4-A, v2.2 추가)"
     }
   },
   "properties": {
     "schema_version": {
       "type": "string",
-      "const": "1.0.0-rc.1",
-      "description": "계약 스키마 고정 버전 (1.0.0-rc.1; GATE-1 통과 시 1.0.0으로 동결)"
+      "const": "1.1.0-rc.1",
+      "description": "계약 스키마 고정 버전 (1.1.0-rc.1 = WU-03 1.0.0-rc.1 + 하네스 v2.2 테라포밍·양자장·워프 확장; GATE-1 통과 시 1.1.0으로 동결)"
     },
     "source_metadata": {
       "type": "object",
@@ -442,6 +474,19 @@
           "type": "string",
           "minLength": 20,
           "description": "소설 본문 말미에 수록되는 히치하이커식 관료 풍자 공보 원문"
+        },
+        "advisory_reviews_applied": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": [
+              "rev-sagan",
+              "rev-hawking",
+              "rev-feynman"
+            ]
+          },
+          "description": "해당 모듈 감사에 참여한 과학 자문 서브에이전트 목록 (v2.2 추가)"
         }
       }
     },
@@ -521,6 +566,12 @@
             "type": "number",
             "minimum": 0.0,
             "description": "(선택) 클램프 전 R_obs 원값. 있으면 resonance_index = min(10, r_obs_raw)여야 함 (의미 규칙 S-03)."
+          },
+          "quantum_field_regime": {
+            "$ref": "#/$defs/quantum_field_regime"
+          },
+          "warp_corridor_status": {
+            "$ref": "#/$defs/warp_corridor_status"
           }
         }
       }
@@ -597,6 +648,9 @@
             "minimum": 0.0,
             "maximum": 3200.0,
             "description": "(선택) 행성/자산 단위 유지세. 생략 시 asset_tier 기본값(5/30/150/700/3200). 상한은 Tier 5 기본값."
+          },
+          "terraforming_index": {
+            "$ref": "#/$defs/terraforming_index"
           }
         }
       }
@@ -680,7 +734,9 @@
               "chrono_exchange_rate",
               "entropy_tax_rate",
               "debt_clawback_multiplier",
-              "open_genesis_license"
+              "open_genesis_license",
+              "warp_toll_rate",
+              "terraforming_subsidy"
             ]
           },
           "parameter_value": {

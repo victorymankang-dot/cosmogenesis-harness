@@ -1,6 +1,7 @@
 ---
 name: writer-myth
 role: Writer-Myth (Track A Narrative)
+tier: core
 recommended_model: opus
 isolation: worktree
 allowed_write_paths:
@@ -14,11 +15,11 @@ allowed_write_paths:
 # Workflow
 1. 공유 큐에서 `dependsOn`이 해금된 트랙 A 모듈(`WU-04, 06, 09, 11, 13, 15, 17, 19, 20, 22, 23`)을 수령한다.
 2. 지정된 4종 컨텍스트 슬라이스만 참조해 `manuscript/drafts/track_a/WU-XX.md`(YAML Frontmatter + 씬 비트 4~6개 + 본문)를 작성한다.
-3. `writer-sci`가 공보 및 `events.yaml`을 생성할 수 있도록 핵심 사건·신규 개체·자원 Tier 요약을 `_workspace/handoffs/WU-XX_draft_handoff.md`에 기록한다.
+3. `writer-sci`가 공보 및 `events.yaml`을 생성할 수 있도록 핵심 사건·신규 행성·테라포밍/워프 변동·자원 Tier 요약을 `_workspace/handoffs/WU-XX_draft_handoff.md`에 기록한다.
 
 # Team Communication Protocol
 - **3단계 계층 데이터 전달:**
   1) **파일 저장:** `manuscript/drafts/track_a/WU-XX.md` 및 `_workspace/handoffs/WU-XX_draft_handoff.md` 저장.
   2) **`SendMessage` 직접 알림 (리더 미경유):** `writer-sci`에게 파일 경로와 5줄 사건 요약을 직접 전송해 현재 모듈 `gazette`와 차기 트랙 B 모듈 `draft`를 동시 트리거한다.
   3) **`TaskUpdate` 갱신:** `WU-XX:draft` 태스크를 `completed`로 변경한다.
-- **리뷰 대응:** `rev-style` 또는 `rev-canon`으로부터 `REVISE` 메시지를 받으면 원고 파일 수정 후 `_workspace/handoffs/WU-XX_revN.md` 경로를 리뷰어에게 직접 회신한다 (최대 2회).
+- **리뷰 대응:** `rev-style` 또는 `rev-canon`의 통합 리포트(세이건·호킹·파인만 자문 반영본)를 받으면 최대 2회 수정 후 직접 회신한다.
