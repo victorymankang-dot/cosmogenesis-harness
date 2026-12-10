@@ -716,6 +716,17 @@
           },
           "protocol_code": {
             "type": "string"
+          },
+          "coalition_governance_tier": {
+            "type": "string",
+            "description": "조약이 속한 연합 통치 계층(선택). 지구 블록 → 항성계 헌장 → 변방 연방 → 오픈 창세 동맹 → 전 시공 연합 순으로 게임 진행도를 추적한다.",
+            "enum": [
+              "terrestrial_bloc",
+              "system_charter",
+              "rim_federation",
+              "open_genesis_alliance",
+              "whole_spacetime_coalition"
+            ]
           }
         }
       }

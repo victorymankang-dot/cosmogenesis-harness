@@ -108,3 +108,20 @@ decisions:
      title: 트랙 A 공보 위치, default: "원고엔 자리 표시만, integrator가 통합 시 삽입"}
   - {id: G1-058, aliases: [T24], area: style, status: pending, applies_to: [all],
      title: 문체 가이드 니콜 설정, default: "§4.1을 신화 고고학자·역설계 아키텍트로 갱신(WU-03 후속)"}
+  # --- pending: fractal & geopolitical spine (expansion doc §5, WU-02S) ---------------------
+  - {id: G1-060, aliases: [S-8], area: schema, status: pending, applies_to: [schema],
+     title: coalition_governance_tier 도입·기록 시점, default: "civilization_relations 선택 필드로 추가(비파괴). 현 20개 공보 제안값엔 넣지 않고 집필 단계부터 기록. 1부 terrestrial_bloc→system_charter … 5부 whole_spacetime_coalition"}
+  - {id: G1-061, aliases: [S-1], area: narrative, status: pending, applies_to: [part1],
+     title: 지구 블록 2개 구도, default: "가상·무명 2블록(회랑 블록 / 연산 블록), 모두 CIV-HUMAN-UN 하위, 새 CIV ID 없음"}
+  - {id: G1-062, aliases: [S-2], area: narrative, status: pending, applies_to: [part1, WU-07],
+     title: 발렌스 구명정 분리, default: "1-4에서 회랑 블록 강경파의 단독 PRX-002 등기 신청이 '관측자 서명란 단일 인지 체계'로 반려. 아크는 G1-022대로 2부 종결"}
+  - {id: G1-063, aliases: [S-3], area: narrative, status: pending, applies_to: [part1],
+     title: 지구-달 대리전 수위, default: "부인 가능한 3행위(잔해·레이저 현혹·냉각 루프 사보타주), 사상자 수치 없음, 공보 풍자 한 줄"}
+  - {id: G1-064, aliases: [S-4], area: canon, status: pending, applies_to: [part1],
+     title: 관측자 분산 문턱, default: "새 수치 없음. 기존 '최소 2종 인지 체계' 서식 + bible §1.2 D_k 해석"}
+  - {id: G1-065, aliases: [S-5], area: canon, status: pending, applies_to: [all],
+     title: 프랙털 불변식의 지위, default: "트리트먼트 [SF] 서사 원리로만, 바이블 미등재"}
+  - {id: G1-066, aliases: [S-6], area: narrative, status: pending, applies_to: [part5, WU-23],
+     title: 전 시공 연합 헌장, default: "명칭과 3계층은 5-4 공보 부록에만. TRT-POLYGEN-01·RULE-KLP-GENESIS-01 유지"}
+  - {id: G1-067, aliases: [S-7], area: narrative, status: pending, applies_to: [part2, WU-09],
+     title: 2부 RKV 언급, default: "WU-09 발렌스 교리 한 줄만, 주 무기는 재중첩탄"}
