@@ -7,6 +7,7 @@
 version: 1
 decisions:
   # --- decided ---------------------------------------------------------------------------
+  # GATE-1 일괄 승인 2026-12-11: 편집장이 대기 53건을 권장 기본안대로 승인(G1-036만 보류).
   - {id: G1-001, aliases: [V-1, Q2, "#1"], area: physics, status: decided, applies_to: [all],
      title: 성간 이동 수단, ruling: "얽힘 앵커 도약(인과율 보존) + 아광속 워프 셸. 초광속 워프·카시미르 추출 금지 (bible §1.4-C)"}
   - {id: G1-002, aliases: [V-2], area: physics, status: decided, applies_to: [part1, WU-07],
@@ -22,114 +23,114 @@ decisions:
   - {id: G1-007, aliases: [T19], area: physics, status: decided, applies_to: [all],
      title: 인과율 원칙의 예외, ruling: "모든 이동 ≥ d/c, 유일 예외는 RULE-CHRONO-01 웜홀 노드"}
   # --- pending: world / narrative -----------------------------------------------------------
-  - {id: G1-010, aliases: ["#2"], area: narrative, status: pending, applies_to: [part1, WU-04],
-     title: 1-1 시간 전제, default: "만료 41일 전 고지서 도착, 이행 계획서 접수 시에만 유예 10년 개시"}
-  - {id: G1-011, aliases: ["#3", Q7], area: narrative, status: pending, applies_to: [all],
-     title: 기준 연도, default: "1-1 = 2164년, 서기 연도는 공보 데이터에만"}
-  - {id: G1-012, aliases: ["#4", Q9], area: narrative, status: pending, applies_to: [all],
-     title: 로고스 1호와 노에시스의 거처, default: "승무원 7인 등기선, 노에시스는 닻 네트워크 분산·항성계별 초점체"}
-  - {id: G1-013, aliases: ["#5"], area: narrative, status: pending, applies_to: [part5],
-     title: 위기 서술 위치, default: "본문에만 기술"}
-  - {id: G1-014, aliases: ["#6"], area: narrative, status: pending, applies_to: [part5, WU-23],
-     title: 카엘 결말, default: "시간 껍질을 벗어나 차기 우주로 (대안: 껍질 잔류 비극안)"}
-  - {id: G1-015, aliases: ["#7"], area: canon, status: pending, applies_to: [all],
-     title: 등기소의 정체, default: "태초의 채권자가 남긴 무주 집행 기관"}
-  - {id: G1-016, aliases: ["#8"], area: canon, status: pending, applies_to: [part5],
-     title: 열적 사멸 전선, default: "채권자 회수가 만든 국소 조기 열적 사멸 구역 [SF], 전선 속도 ≤ c"}
-  - {id: G1-017, aliases: ["#9"], area: canon, status: pending, applies_to: [part3, part4, part5],
-     title: 시간 가속 구역 거주, default: "인물은 f≈1 정박 구역 거주, 가속 구역은 단기 방문"}
-  - {id: G1-018, aliases: ["#11"], area: canon, status: pending, applies_to: [all],
-     title: 42-델타 시점, default: "전권 비시점"}
-  - {id: G1-019, aliases: ["#12"], area: canon, status: pending, applies_to: [all],
-     title: 신화 프로토콜 허용 범위, default: "바이블 주 등장 부 = 공보 허용 목록, 그 외 부는 회상·복선만"}
-  - {id: G1-020, aliases: [D-N1], area: narrative, status: pending, applies_to: [part1],
-     title: 1부 규제 해킹 메커니즘, default: "닻 1기 = 등기 1건 개별 심사 + 기한 내 미심사분 잠정 유효"}
-  - {id: G1-021, aliases: [D-N2], area: schema, status: pending, applies_to: [WU-07],
-     title: PRX-002-P01 등급, default: "Tier 1(시료 산출 20), 1부 산출은 궤도 채굴·태양계 공장"}
-  - {id: G1-022, aliases: [D-N3], area: narrative, status: pending, applies_to: [part2],
-     title: 발렌스 아크 종결, default: "2부에서 종결(3·5부 역할 폐기)"}
-  - {id: G1-023, aliases: [D-N4], area: canon, status: pending, applies_to: [part4, part5],
-     title: 채권자 기원과 물리 OS 은유, default: "이전 주기 단일화의 생존자, 물리 법칙이 아닌 초기 조건만 패치"}
-  - {id: G1-024, aliases: [D-N5], area: narrative, status: pending, applies_to: [part5],
-     title: 5부 결판, default: "차기 시공 선제 실증 부팅(단일 vs 다중 병렬 부팅)"}
-  - {id: G1-025, aliases: [D-N6], area: style, status: pending, applies_to: [part3, part4, part5],
-     title: 아리아 시점, default: "비시점"}
-  - {id: G1-026, aliases: [D-N8], area: narrative, status: pending, applies_to: [part3],
-     title: 엘레나 설계 기록 전달 경로, default: "엘레나는 ARK-014 잔류, 설계 문서고를 니콜 경유로 3부에 전달"}
-  - {id: G1-027, aliases: [D-N11], area: physics, status: pending, applies_to: [part5, WU-20],
-     title: 4→5부 막간 44년 처리, default: "SGR-020 f≈22 깊은 궤도 대기(고유 2년), rev-canon 채택 권고"}
+  - {id: G1-010, aliases: ["#2"], area: narrative, status: decided, applies_to: [part1, WU-04],
+     title: 1-1 시간 전제, ruling: "만료 41일 전 고지서 도착, 이행 계획서 접수 시에만 유예 10년 개시"}
+  - {id: G1-011, aliases: ["#3", Q7], area: narrative, status: decided, applies_to: [all],
+     title: 기준 연도, ruling: "1-1 = 2164년, 서기 연도는 공보 데이터에만"}
+  - {id: G1-012, aliases: ["#4", Q9], area: narrative, status: decided, applies_to: [all],
+     title: 로고스 1호와 노에시스의 거처, ruling: "승무원 7인 등기선, 노에시스는 닻 네트워크 분산·항성계별 초점체"}
+  - {id: G1-013, aliases: ["#5"], area: narrative, status: decided, applies_to: [part5],
+     title: 위기 서술 위치, ruling: "본문에만 기술"}
+  - {id: G1-014, aliases: ["#6"], area: narrative, status: decided, applies_to: [part5, WU-23],
+     title: 카엘 결말, ruling: "시간 껍질을 벗어나 차기 우주로 (대안: 껍질 잔류 비극안)"}
+  - {id: G1-015, aliases: ["#7"], area: canon, status: decided, applies_to: [all],
+     title: 등기소의 정체, ruling: "태초의 채권자가 남긴 무주 집행 기관"}
+  - {id: G1-016, aliases: ["#8"], area: canon, status: decided, applies_to: [part5],
+     title: 열적 사멸 전선, ruling: "채권자 회수가 만든 국소 조기 열적 사멸 구역 [SF], 전선 속도 ≤ c"}
+  - {id: G1-017, aliases: ["#9"], area: canon, status: decided, applies_to: [part3, part4, part5],
+     title: 시간 가속 구역 거주, ruling: "인물은 f≈1 정박 구역 거주, 가속 구역은 단기 방문"}
+  - {id: G1-018, aliases: ["#11"], area: canon, status: decided, applies_to: [all],
+     title: 42-델타 시점, ruling: "전권 비시점"}
+  - {id: G1-019, aliases: ["#12"], area: canon, status: decided, applies_to: [all],
+     title: 신화 프로토콜 허용 범위, ruling: "바이블 주 등장 부 = 공보 허용 목록, 그 외 부는 회상·복선만"}
+  - {id: G1-020, aliases: [D-N1], area: narrative, status: decided, applies_to: [part1],
+     title: 1부 규제 해킹 메커니즘, ruling: "닻 1기 = 등기 1건 개별 심사 + 기한 내 미심사분 잠정 유효"}
+  - {id: G1-021, aliases: [D-N2], area: schema, status: decided, applies_to: [WU-07],
+     title: PRX-002-P01 등급, ruling: "Tier 1(시료 산출 20), 1부 산출은 궤도 채굴·태양계 공장"}
+  - {id: G1-022, aliases: [D-N3], area: narrative, status: decided, applies_to: [part2],
+     title: 발렌스 아크 종결, ruling: "2부에서 종결(3·5부 역할 폐기)"}
+  - {id: G1-023, aliases: [D-N4], area: canon, status: decided, applies_to: [part4, part5],
+     title: 채권자 기원과 물리 OS 은유, ruling: "이전 주기 단일화의 생존자, 물리 법칙이 아닌 초기 조건만 패치"}
+  - {id: G1-024, aliases: [D-N5], area: narrative, status: decided, applies_to: [part5],
+     title: 5부 결판, ruling: "차기 시공 선제 실증 부팅(단일 vs 다중 병렬 부팅)"}
+  - {id: G1-025, aliases: [D-N6], area: style, status: decided, applies_to: [part3, part4, part5],
+     title: 아리아 시점, ruling: "비시점"}
+  - {id: G1-026, aliases: [D-N8], area: narrative, status: decided, applies_to: [part3],
+     title: 엘레나 설계 기록 전달 경로, ruling: "엘레나는 ARK-014 잔류, 설계 문서고를 니콜 경유로 3부에 전달"}
+  - {id: G1-027, aliases: [D-N11], area: physics, status: decided, applies_to: [part5, WU-20],
+     title: 4→5부 막간 44년 처리, ruling: "SGR-020 f≈22 깊은 궤도 대기(고유 2년), rev-canon 채택 권고"}
   # --- pending: schema ----------------------------------------------------------------------
-  - {id: G1-030, aliases: ["#13", Q12, D-1], area: schema, status: pending, applies_to: [schema],
-     title: 성계 번호 정책, default: "접두 3자 + 전역 원장 순번, PRX-001 결번, 차기 우주 KLP-001"}
-  - {id: G1-031, aliases: ["#14"], area: schema, status: pending, applies_to: [schema],
-     title: 시간 배율 하한, default: "0.01, 1 미만 = 시간 가속 구역"}
-  - {id: G1-032, aliases: ["#15"], area: schema, status: pending, applies_to: [schema],
-     title: 관측 공명 수식, default: "β·D_k 정의와 상한 클램프를 바이블에 한 줄 추가"}
-  - {id: G1-033, aliases: ["#16"], area: schema, status: pending, applies_to: [schema],
-     title: 태양계 티어, default: "지구 본체 티어 없음, 궤도 임대 단위 Tier 2"}
-  - {id: G1-034, aliases: ["#17"], area: schema, status: pending, applies_to: [schema],
-     title: 유지세 상한, default: "항성계 50,000, 자산 3,200(5부 데이터 후 재검토)"}
-  - {id: G1-035, aliases: ["#18"], area: schema, status: pending, applies_to: [schema],
-     title: 산출량 하한, default: "10 미만 불허, 고갈 자원은 항목 삭제 (G1-021 Tier 1 시료 20과 정합)"}
+  - {id: G1-030, aliases: ["#13", Q12, D-1], area: schema, status: decided, applies_to: [schema],
+     title: 성계 번호 정책, ruling: "접두 3자 + 전역 원장 순번, PRX-001 결번, 차기 우주 KLP-001"}
+  - {id: G1-031, aliases: ["#14"], area: schema, status: decided, applies_to: [schema],
+     title: 시간 배율 하한, ruling: "0.01, 1 미만 = 시간 가속 구역"}
+  - {id: G1-032, aliases: ["#15"], area: schema, status: decided, applies_to: [schema],
+     title: 관측 공명 수식, ruling: "β·D_k 정의와 상한 클램프를 바이블에 한 줄 추가"}
+  - {id: G1-033, aliases: ["#16"], area: schema, status: decided, applies_to: [schema],
+     title: 태양계 티어, ruling: "지구 본체 티어 없음, 궤도 임대 단위 Tier 2"}
+  - {id: G1-034, aliases: ["#17"], area: schema, status: decided, applies_to: [schema],
+     title: 유지세 상한, ruling: "항성계 50,000, 자산 3,200(5부 데이터 후 재검토)"}
+  - {id: G1-035, aliases: ["#18"], area: schema, status: decided, applies_to: [schema],
+     title: 산출량 하한, ruling: "10 미만 불허, 고갈 자원은 항목 삭제 (G1-021 Tier 1 시료 20과 정합)"}
   - {id: G1-036, aliases: ["#19"], area: schema, status: deferred, applies_to: [WU-24],
      title: 부별 릴리스 파일 형식, default: "WU-24 착수 전 확정"}
-  - {id: G1-037, aliases: ["#20"], area: schema, status: pending, applies_to: [schema],
-     title: 소유 계층·문명 ID 어휘, default: "ownership_layer·lease_status·CIV-* 정의 바이블 추가, CIV-POLY-GENESIS 사용"}
-  - {id: G1-038, aliases: ["#21"], area: schema, status: pending, applies_to: [schema, part4],
-     title: 다종 신화 결합 기록, default: "배열 필드 신설 (대안: 주 프로토콜 1 + 보조 기록)"}
-  - {id: G1-039, aliases: ["#22"], area: schema, status: pending, applies_to: [schema, WU-15],
-     title: 행성 지분 시장 규칙, default: "rule_type에 share_market 추가"}
-  - {id: G1-040, aliases: ["#23"], area: process, status: pending, applies_to: [all],
-     title: contracts/ 쓰기 권한 비준, default: "WU-03 사후 승인, integrator 권한에 contracts/ 추가"}
-  - {id: G1-041, aliases: ["#24"], area: schema, status: pending, applies_to: [schema],
-     title: 성계 상태 어휘, default: "필요한 값만 추가, 첫 등장 성계 register·collapse_warning 명문화"}
-  - {id: G1-042, aliases: ["#25"], area: schema, status: pending, applies_to: [schema],
-     title: 노에시스 분산 초점체 필드, default: "추가하지 않음(G1-012로 대체)"}
-  - {id: G1-043, aliases: [D-N9, "D15(treatment rev3)"], area: schema, status: pending, applies_to: [schema],
-     title: v2.3 지표 필드, default: "negentropy_yield_ratio 등은 풍자문·자원 항목으로만 기록, 필드 미추가"}
-  - {id: G1-044, aliases: [D-N10, "D16(treatment rev3)"], area: schema, status: pending, applies_to: [schema, WU-22],
-     title: 비등기 시험 구역 기록 위치, default: "공보 풍자문에만 기록"}
+  - {id: G1-037, aliases: ["#20"], area: schema, status: decided, applies_to: [schema],
+     title: 소유 계층·문명 ID 어휘, ruling: "ownership_layer·lease_status·CIV-* 정의 바이블 추가, CIV-POLY-GENESIS 사용"}
+  - {id: G1-038, aliases: ["#21"], area: schema, status: decided, applies_to: [schema, part4],
+     title: 다종 신화 결합 기록, ruling: "배열 필드 신설 (대안: 주 프로토콜 1 + 보조 기록)"}
+  - {id: G1-039, aliases: ["#22"], area: schema, status: decided, applies_to: [schema, WU-15],
+     title: 행성 지분 시장 규칙, ruling: "rule_type에 share_market 추가"}
+  - {id: G1-040, aliases: ["#23"], area: process, status: decided, applies_to: [all],
+     title: contracts/ 쓰기 권한 비준, ruling: "WU-03 사후 승인, integrator 권한에 contracts/ 추가"}
+  - {id: G1-041, aliases: ["#24"], area: schema, status: decided, applies_to: [schema],
+     title: 성계 상태 어휘, ruling: "필요한 값만 추가, 첫 등장 성계 register·collapse_warning 명문화"}
+  - {id: G1-042, aliases: ["#25"], area: schema, status: decided, applies_to: [schema],
+     title: 노에시스 분산 초점체 필드, ruling: "추가하지 않음(G1-012로 대체)"}
+  - {id: G1-043, aliases: [D-N9, "D15(treatment rev3)"], area: schema, status: decided, applies_to: [schema],
+     title: v2.3 지표 필드, ruling: "negentropy_yield_ratio 등은 풍자문·자원 항목으로만 기록, 필드 미추가"}
+  - {id: G1-044, aliases: [D-N10, "D16(treatment rev3)"], area: schema, status: decided, applies_to: [schema, WU-22],
+     title: 비등기 시험 구역 기록 위치, ruling: "공보 풍자문에만 기록"}
   # --- pending: style / publishing ----------------------------------------------------------
-  - {id: G1-050, aliases: ["#26"], area: style, status: pending, applies_to: [all],
-     title: "\"결맞음\" 사용", default: "쓰지 않고 \"위상 일관성\"으로 대체"}
-  - {id: G1-051, aliases: ["#27"], area: style, status: pending, applies_to: [all],
-     title: Landauer 표기, default: "랜드아우어(정전 유지)"}
-  - {id: G1-052, aliases: ["#28"], area: publishing, status: pending, applies_to: [all],
-     title: 분량·분권, default: "모듈 2만 자(부 첫 모듈 2.2만, 피날레 2.5만), 전권 약 41.5만 자, 1부 영문 샘플 필요"}
-  - {id: G1-053, aliases: ["#29"], area: style, status: pending, applies_to: [all],
-     title: 수식 렌더링, default: "각주·부록만 LaTeX, 본문 유니코드"}
-  - {id: G1-054, aliases: ["#30"], area: style, status: pending, applies_to: [all],
-     title: 노에시스 사고 블록, default: "현재형 예외, 장면당 2블록·블록당 6문장"}
-  - {id: G1-055, aliases: ["#31"], area: style, status: pending, applies_to: [part2, part3, part4, part5],
-     title: 아르카 대사 표기, default: "[ ] 안 번역문, 명사형 종결"}
-  - {id: G1-056, aliases: ["#32"], area: style, status: pending, applies_to: [all],
-     title: 각주 범위, default: "모듈 각주 트랙 A 3개·트랙 B 5개 이하"}
-  - {id: G1-057, aliases: ["#33"], area: process, status: pending, applies_to: [all],
-     title: 트랙 A 공보 위치, default: "원고엔 자리 표시만, integrator가 통합 시 삽입"}
-  - {id: G1-058, aliases: [T24], area: style, status: pending, applies_to: [all],
-     title: 문체 가이드 니콜 설정, default: "§4.1을 신화 고고학자·역설계 아키텍트로 갱신(WU-03 후속)"}
+  - {id: G1-050, aliases: ["#26"], area: style, status: decided, applies_to: [all],
+     title: "\"결맞음\" 사용", ruling: "쓰지 않고 \"위상 일관성\"으로 대체"}
+  - {id: G1-051, aliases: ["#27"], area: style, status: decided, applies_to: [all],
+     title: Landauer 표기, ruling: "랜드아우어(정전 유지)"}
+  - {id: G1-052, aliases: ["#28"], area: publishing, status: decided, applies_to: [all],
+     title: 분량·분권, ruling: "모듈 2만 자(부 첫 모듈 2.2만, 피날레 2.5만), 전권 약 41.5만 자, 1부 영문 샘플 필요"}
+  - {id: G1-053, aliases: ["#29"], area: style, status: decided, applies_to: [all],
+     title: 수식 렌더링, ruling: "각주·부록만 LaTeX, 본문 유니코드"}
+  - {id: G1-054, aliases: ["#30"], area: style, status: decided, applies_to: [all],
+     title: 노에시스 사고 블록, ruling: "현재형 예외, 장면당 2블록·블록당 6문장"}
+  - {id: G1-055, aliases: ["#31"], area: style, status: decided, applies_to: [part2, part3, part4, part5],
+     title: 아르카 대사 표기, ruling: "[ ] 안 번역문, 명사형 종결"}
+  - {id: G1-056, aliases: ["#32"], area: style, status: decided, applies_to: [all],
+     title: 각주 범위, ruling: "모듈 각주 트랙 A 3개·트랙 B 5개 이하"}
+  - {id: G1-057, aliases: ["#33"], area: process, status: decided, applies_to: [all],
+     title: 트랙 A 공보 위치, ruling: "원고엔 자리 표시만, integrator가 통합 시 삽입"}
+  - {id: G1-058, aliases: [T24], area: style, status: decided, applies_to: [all],
+     title: 문체 가이드 니콜 설정, ruling: "§4.1을 신화 고고학자·역설계 아키텍트로 갱신(WU-03 후속)"}
   # --- pending: fractal & geopolitical spine (expansion doc §5, WU-02S) ---------------------
-  - {id: G1-060, aliases: [S-8], area: schema, status: pending, applies_to: [schema],
-     title: coalition_governance_tier 도입·기록 시점, default: "civilization_relations 선택 필드로 추가(비파괴). 현 20개 공보 제안값엔 넣지 않고 집필 단계부터 기록. 1부 terrestrial_bloc→system_charter … 5부 whole_spacetime_coalition"}
-  - {id: G1-061, aliases: [S-1], area: narrative, status: pending, applies_to: [part1],
-     title: 지구 블록 2개 구도, default: "가상·무명 2블록(회랑 블록 / 연산 블록), 모두 CIV-HUMAN-UN 하위, 새 CIV ID 없음"}
-  - {id: G1-062, aliases: [S-2], area: narrative, status: pending, applies_to: [part1, WU-07],
-     title: 발렌스 구명정 분리, default: "1-4에서 회랑 블록 강경파의 단독 PRX-002 등기 신청이 '관측자 서명란 단일 인지 체계'로 반려. 아크는 G1-022대로 2부 종결"}
-  - {id: G1-063, aliases: [S-3], area: narrative, status: pending, applies_to: [part1],
-     title: 지구-달 대리전 수위, default: "부인 가능한 3행위(잔해·레이저 현혹·냉각 루프 사보타주), 사상자 수치 없음, 공보 풍자 한 줄"}
-  - {id: G1-064, aliases: [S-4], area: canon, status: pending, applies_to: [part1],
-     title: 관측자 분산 문턱, default: "새 수치 없음. 기존 '최소 2종 인지 체계' 서식 + bible §1.2 D_k 해석"}
-  - {id: G1-065, aliases: [S-5], area: canon, status: pending, applies_to: [all],
-     title: 프랙털 불변식의 지위, default: "트리트먼트 [SF] 서사 원리로만, 바이블 미등재"}
-  - {id: G1-066, aliases: [S-6], area: narrative, status: pending, applies_to: [part5, WU-23],
-     title: 전 시공 연합 헌장, default: "명칭과 3계층은 5-4 공보 부록에만. TRT-POLYGEN-01·RULE-KLP-GENESIS-01 유지"}
-  - {id: G1-067, aliases: [S-7], area: narrative, status: pending, applies_to: [part2, WU-09],
-     title: 2부 RKV 언급, default: "WU-09 발렌스 교리 한 줄만, 주 무기는 재중첩탄"}
-  - {id: G1-068, aliases: [T-1], area: narrative, status: pending, applies_to: [part1, WU-04, WU-05, WU-07],
-     title: 실제 2020년대 분쟁의 위치, default: "러-우 전쟁·미중 경쟁·NATO 재무장·군비 경쟁은 G1-061 두 가상 블록의 역사적 기원으로만 쓴다. 회랑 블록=대서양 재무장·발사 회랑 동맹의 후신, 연산 블록=반도체·희토류 경쟁의 후신. 실명 국가는 과거 기록·각주(BR-01 §10 ASAT 시험)에만, 2164년 행위자나 악역으로 쓰지 않음. 대안: 실명 국가 직접 등장(작품 노후화·번역 시장·진행 중인 전쟁 민감성 리스크). 지구 혼란 수위 상향은 G1-063에서 결정"}
-  - {id: G1-069, aliases: [T-2], area: canon, status: pending, applies_to: [all],
-     title: '"잠든 우주를 깨운다" 프레이밍', default: "미결어긋남 영역을 앵커 관측으로 고정하는 기존 메커니즘(bible §1)의 태그라인으로 채택. 깨움의 원인은 물리적 상호작용(결어긋남)이며 의식·정신이 아님(Drift ③). 바이블 새 규칙 없음, 피치·마케팅 문구로 허용"}
-  - {id: G1-070, aliases: [T-3], area: canon, status: pending, applies_to: [part1, WU-07],
-     title: 1부 양자장 이상 복선, default: "PRX 성계 regime은 standard_vacuum 유지. 외곽의 국소 uncollapsed_fluctuation 미약 판독 1건을 WU-07 공보 서술 한 줄로만 기록(계약 필드 변경 없음). 판독 수치는 WU-07 집필 때 rev-canon 판정"}
-  - {id: G1-071, aliases: [T-4], area: physics, status: pending, applies_to: [all],
-     title: 시공간 균열 표현, default: "눈에 보이며 천천히 번지는 균열은 금지. 정전 세 형태로만: metric_turbulence 구역, RULE-CHRONO-01 웜홀 목 붕괴(3부), 열적 사멸 전선(≤c, G1-016). 진공 붕괴는 무경고 광속 전파로만 언급(트리트먼트 C6)"}
+  - {id: G1-060, aliases: [S-8], area: schema, status: decided, applies_to: [schema],
+     title: coalition_governance_tier 도입·기록 시점, ruling: "civilization_relations 선택 필드로 추가(비파괴). 현 20개 공보 제안값엔 넣지 않고 집필 단계부터 기록. 1부 terrestrial_bloc→system_charter … 5부 whole_spacetime_coalition"}
+  - {id: G1-061, aliases: [S-1], area: narrative, status: decided, applies_to: [part1],
+     title: 지구 블록 2개 구도, ruling: "가상·무명 2블록(회랑 블록 / 연산 블록), 모두 CIV-HUMAN-UN 하위, 새 CIV ID 없음"}
+  - {id: G1-062, aliases: [S-2], area: narrative, status: decided, applies_to: [part1, WU-07],
+     title: 발렌스 구명정 분리, ruling: "1-4에서 회랑 블록 강경파의 단독 PRX-002 등기 신청이 '관측자 서명란 단일 인지 체계'로 반려. 아크는 G1-022대로 2부 종결"}
+  - {id: G1-063, aliases: [S-3], area: narrative, status: decided, applies_to: [part1],
+     title: 지구-달 대리전 수위, ruling: "부인 가능한 3행위(잔해·레이저 현혹·냉각 루프 사보타주), 사상자 수치 없음, 공보 풍자 한 줄"}
+  - {id: G1-064, aliases: [S-4], area: canon, status: decided, applies_to: [part1],
+     title: 관측자 분산 문턱, ruling: "새 수치 없음. 기존 '최소 2종 인지 체계' 서식 + bible §1.2 D_k 해석"}
+  - {id: G1-065, aliases: [S-5], area: canon, status: decided, applies_to: [all],
+     title: 프랙털 불변식의 지위, ruling: "트리트먼트 [SF] 서사 원리로만, 바이블 미등재"}
+  - {id: G1-066, aliases: [S-6], area: narrative, status: decided, applies_to: [part5, WU-23],
+     title: 전 시공 연합 헌장, ruling: "명칭과 3계층은 5-4 공보 부록에만. TRT-POLYGEN-01·RULE-KLP-GENESIS-01 유지"}
+  - {id: G1-067, aliases: [S-7], area: narrative, status: decided, applies_to: [part2, WU-09],
+     title: 2부 RKV 언급, ruling: "WU-09 발렌스 교리 한 줄만, 주 무기는 재중첩탄"}
+  - {id: G1-068, aliases: [T-1], area: narrative, status: decided, applies_to: [part1, WU-04, WU-05, WU-07],
+     title: 실제 2020년대 분쟁의 위치, ruling: "러-우 전쟁·미중 경쟁·NATO 재무장·군비 경쟁은 G1-061 두 가상 블록의 역사적 기원으로만 쓴다. 회랑 블록=대서양 재무장·발사 회랑 동맹의 후신, 연산 블록=반도체·희토류 경쟁의 후신. 실명 국가는 과거 기록·각주(BR-01 §10 ASAT 시험)에만, 2164년 행위자나 악역으로 쓰지 않음. 대안: 실명 국가 직접 등장(작품 노후화·번역 시장·진행 중인 전쟁 민감성 리스크). 지구 혼란 수위 상향은 G1-063에서 결정"}
+  - {id: G1-069, aliases: [T-2], area: canon, status: decided, applies_to: [all],
+     title: '"잠든 우주를 깨운다" 프레이밍', ruling: "미결어긋남 영역을 앵커 관측으로 고정하는 기존 메커니즘(bible §1)의 태그라인으로 채택. 깨움의 원인은 물리적 상호작용(결어긋남)이며 의식·정신이 아님(Drift ③). 바이블 새 규칙 없음, 피치·마케팅 문구로 허용"}
+  - {id: G1-070, aliases: [T-3], area: canon, status: decided, applies_to: [part1, WU-07],
+     title: 1부 양자장 이상 복선, ruling: "PRX 성계 regime은 standard_vacuum 유지. 외곽의 국소 uncollapsed_fluctuation 미약 판독 1건을 WU-07 공보 서술 한 줄로만 기록(계약 필드 변경 없음). 판독 수치는 WU-07 집필 때 rev-canon 판정"}
+  - {id: G1-071, aliases: [T-4], area: physics, status: decided, applies_to: [all],
+     title: 시공간 균열 표현, ruling: "눈에 보이며 천천히 번지는 균열은 금지. 정전 세 형태로만: metric_turbulence 구역, RULE-CHRONO-01 웜홀 목 붕괴(3부), 열적 사멸 전선(≤c, G1-016). 진공 붕괴는 무경고 광속 전파로만 언급(트리트먼트 C6)"}
