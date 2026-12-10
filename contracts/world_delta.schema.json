@@ -242,63 +242,18 @@
           "properties": {
             "decoherence": {
               "const": "결어긋남"
+            },
+            "myth_protocol_definition": {
+              "type": "string",
+              "minLength": 1,
+              "description": "신화 프로토콜의 정의 문구 (v2.3: 구전 ECC)"
             }
           }
         },
         "anchor_characters": {
           "type": "array",
           "items": {
-            "type": "object",
-            "required": [
-              "id",
-              "name",
-              "role",
-              "status",
-              "location"
-            ],
-            "additionalProperties": false,
-            "properties": {
-              "id": {
-                "$ref": "#/$defs/character_id"
-              },
-              "name": {
-                "type": "string",
-                "minLength": 1
-              },
-              "role": {
-                "type": "string",
-                "minLength": 1
-              },
-              "status": {
-                "$ref": "#/$defs/character_status"
-              },
-              "location": {
-                "$ref": "#/$defs/location_ref"
-              },
-              "introduced_in_part": {
-                "$ref": "#/$defs/part_number",
-                "description": "최초 등장 부. status=not_introduced이면 필수"
-              }
-            },
-            "allOf": [
-              {
-                "if": {
-                  "properties": {
-                    "status": {
-                      "const": "not_introduced"
-                    }
-                  },
-                  "required": [
-                    "status"
-                  ]
-                },
-                "then": {
-                  "required": [
-                    "introduced_in_part"
-                  ]
-                }
-              }
-            ]
+            "$ref": "#/$defs/story_character"
           }
         },
         "registered_systems": {
@@ -371,6 +326,13 @@
               }
             }
           }
+        },
+        "supporting_characters": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/story_character"
+          },
+          "description": "부별 핵심 확장 인물 CHAR-05~ (v2.3 12인 로스터)"
         }
       }
     },
@@ -422,6 +384,64 @@
       "minimum": 0.0,
       "maximum": 1.0,
       "description": "테라포밍 지수 0.0=원시 ~ 1.0=자생적 생물권 (lore_bible §1.4-A, v2.2 추가)"
+    },
+    "story_character": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "role",
+        "status",
+        "location"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/character_id"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "role": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "$ref": "#/$defs/character_status"
+        },
+        "location": {
+          "$ref": "#/$defs/location_ref"
+        },
+        "introduced_in_part": {
+          "$ref": "#/$defs/part_number",
+          "description": "최초 등장 부. status=not_introduced이면 필수"
+        },
+        "faction": {
+          "type": "string",
+          "pattern": "^CIV-[A-Z0-9-]+$",
+          "description": "소속 문명·세력 ID (v2.3 추가)"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "not_introduced"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "required": [
+              "introduced_in_part"
+            ]
+          }
+        }
+      ]
     }
   },
   "properties": {

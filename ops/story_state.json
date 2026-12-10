@@ -1,41 +1,117 @@
 {
   "project": "코스모제네시스 프로토콜: 결어긋남의 영토",
-  "schema_version": "0.4.0",
+  "schema_version": "0.5.0",
   "active_phase": "PHASE-1",
   "current_part": 0,
   "last_merged_wu": "WU-03",
   "canonical_terminology": {
-    "decoherence": "결어긋남"
+    "decoherence": "결어긋남",
+    "myth_protocol_definition": "구전 오류 정정 부호(Oral ECC) 기반 우주 공학 부팅 페이로드"
   },
   "anchor_characters": [
     {
       "id": "CHAR-01",
-      "name": "서지안",
-      "role": "신화고고학자 겸 우주 등기 법무관",
+      "name": "니콜 (Nicole)",
+      "role": "정보·신화고고학자 겸 역설계 아키텍트",
+      "faction": "CIV-HUMAN-UN",
       "status": "active",
       "location": "SOL-001"
     },
     {
       "id": "CHAR-02",
-      "name": "노에시스",
-      "role": "사유형 비국소 AI",
+      "name": "노에시스 (Noesis)",
+      "role": "진실 추구형 비국소 양자 AI 엔지니어",
+      "faction": "CIV-HUMAN-UN",
       "status": "active",
       "location": "SOL-001"
     },
     {
       "id": "CHAR-03",
       "name": "감사관 42-델타",
-      "role": "범은하 인과 등기소 파견관",
+      "role": "범은하 인과 등기소 파견관 (전권 비시점)",
+      "faction": "CIV-REGISTRY",
       "status": "active",
       "location": "GAL-REG-HUB"
     },
     {
       "id": "CHAR-04",
-      "name": "카엘",
-      "role": "시간 난민 출신 변방 개척자",
+      "name": "카엘 (Kael)",
+      "role": "변방 개척 연방 리더 (현장 빌더·시간 난민 출신)",
+      "faction": "CIV-RIM-FED",
       "status": "not_introduced",
-      "introduced_in_part": 3,
-      "location": "RIM-UNASSIGNED"
+      "location": "RIM-UNASSIGNED",
+      "introduced_in_part": 3
+    }
+  ],
+  "supporting_characters": [
+    {
+      "id": "CHAR-05",
+      "name": "빅터 발렌스 제독",
+      "role": "지구연합 강경파 지휘관 (암흑의 숲 신봉)",
+      "faction": "CIV-HUMAN-UN",
+      "status": "active",
+      "location": "SOL-001"
+    },
+    {
+      "id": "CHAR-06",
+      "name": "엘레나 마르케스 박사",
+      "role": "로고스 1호 수석 워프 셸·테라포밍·궤도공장 공학자",
+      "faction": "CIV-HUMAN-UN",
+      "status": "active",
+      "location": "SOL-001"
+    },
+    {
+      "id": "CHAR-07",
+      "name": "공명체 세븐 (Resonance-7)",
+      "role": "외계 문명 아르카 중력파 교섭 인터페이스",
+      "faction": "CIV-ARKA",
+      "status": "not_introduced",
+      "location": "ARK-014",
+      "introduced_in_part": 2
+    },
+    {
+      "id": "CHAR-08",
+      "name": "마르쿠스 크론",
+      "role": "블랙홀 심시간 의회 집정관",
+      "faction": "CIV-DEEP-TIME",
+      "status": "not_introduced",
+      "location": "SGR-020",
+      "introduced_in_part": 3
+    },
+    {
+      "id": "CHAR-09",
+      "name": "세라 린",
+      "role": "심시간 의회 이탈자 겸 시간금융 전략가",
+      "faction": "CIV-RIM-FED",
+      "status": "not_introduced",
+      "location": "SGR-020",
+      "introduced_in_part": 3
+    },
+    {
+      "id": "CHAR-10",
+      "name": "수석 계리관 오메가-0",
+      "role": "범은하 인과 등기소 중앙 원장 관리자",
+      "faction": "CIV-REGISTRY",
+      "status": "active",
+      "location": "GAL-REG-HUB"
+    },
+    {
+      "id": "CHAR-11",
+      "name": "태초의 채권자",
+      "role": "이전 우주 주기 단일 관측자 (독점 물리 OS 관리자)",
+      "faction": "CIV-CREDITOR",
+      "status": "not_introduced",
+      "location": "RIM-UNASSIGNED",
+      "introduced_in_part": 4
+    },
+    {
+      "id": "CHAR-12",
+      "name": "아리아 (Aria)",
+      "role": "인류-아르카 다종 공생 테라포밍 2세대 개척자",
+      "faction": "CIV-POLY-GENESIS",
+      "status": "not_introduced",
+      "location": "RIM-UNASSIGNED",
+      "introduced_in_part": 3
     }
   ],
   "registered_systems": [

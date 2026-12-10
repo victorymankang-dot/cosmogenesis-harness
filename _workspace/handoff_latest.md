@@ -4,7 +4,7 @@
 > 새 세션 시작 시 `CLAUDE.md` 자동 트리거가 이 파일을 가장 먼저 읽습니다.
 
 ## 1. 현재 실행 포인터
-- **project_version:** `2.2.0` (v2.1 Core + Sagan/Hawking/Feynman Reviewer Subagents + SF Writer 3 Core Hard-SF Themes)
+- **project_version:** `2.3.0` (v2.2 + 제1원리 공학·규제 해킹·정보물리 리프레이밍, 니콜 CHAR-01 12인 로스터, 10-agent)
 - **active_phase:** `PHASE-1` (Week 1 — Foundation)
 - **active_team_status:** `not_created` (직전 세션 팀 없음)
 - **completed_units:** `["WU-01 (rev-canon PASS → merged, reviews/canon/WU-01_audit.md)", "BR-01 (lore/briefs/part1_brief.md, _workspace/handoffs/BR-01_handoff.md)", "WU-02 (lore/master_treatment.md, rev-style PASS / rev-canon PASS, revisions 2)", "WU-03 (lore/style_guide.md, contracts/world_delta.schema.json 1.0.0-rc.1 → v2.2 확장 1.1.0-rc.1, contracts/CONTRACT_SPEC.md, revisions 1)"]`
@@ -15,7 +15,7 @@
   4. GATE-1 승인 후: 결정 사항을 lore-res가 로어 바이블 보정판에 반영(정전 확장 T1~T18 포함), 스키마 `1.1.0-rc.1` → `1.1.0` 동결, PHASE-2A(WU-04~07, BR-02) 착수
 
 ## 2. 누적 상태 동기화 체크
-- **story_state_version:** `0.4.0` (`last_merged_wu: WU-03`; v2.2 `quantum_field_regime`·`warp_corridor_status` 반영)
+- **story_state_version:** `0.5.0` (`last_merged_wu: WU-03`; 12인 로스터 = `anchor_characters` 4 + `supporting_characters` 8)
 - **last_passed_gate:** `none` (다음 게이트: `GATE-1` — 편집장 결정 대기)
 - **open_blockers:** `[]`
 - **escalated_units:** `[]`
@@ -32,6 +32,14 @@
   - 부수 정정: 결어긋남=붕괴 표현을 포인터 상태 선택으로 교정, 1부 f>1.0과 3부 f=100에 `[SF]` 조건 명시, 테라포밍 §1.4-A `[SF]` 태그.
 - **핵심 독자 겸 잠재 투자자:** 일론 머스크 페르소나 지정(`lore/audience_profile.md`, `ops/board.yaml` `project.target_reader_investor`).
 - BR-01 리서치팩은 v2.1 범위로 작성되어 v2.2 제목의 워프 초기 계량·초기 테라포밍 항목이 없음. V-1·V-2 결정 후 보충 여부 판단.
+
+## 2B. 하네스 v2.3 병합 메모 (`chore/upgrade-harness-v2.3`)
+- 엔진 교체: `.claude/agents/` 10종, `.agent/skills/` 10종, `.agent/rules/global_invariants.md`, `CLAUDE.md`, `README.md`, `_workspace/drift_checklist.md`(6대 항목).
+- 스마트 병합: `ops/board.yaml` 2.3.0(리프레이밍 원칙·WU 제목, 진행 상태 보존), `ops/story_state.json` 0.5.0(팩의 0.2.3 내용을 현행 형식으로 이식), `lore/lore_bible.md` v1.3(v2.3 본문 + GATE-1 V-1~V-4 물리 판정 재적용).
+- **물리 판정 유지(편집장 지침 "자문 리뷰어 판정 우선"):** v2.3 팩이 되살린 초광속 워프 버블·`casimir_harvest`·카시미르 에너지 추출·"노바 프록시마 b 슈퍼지구"·1부 초기 테라포밍 완수 서술은 채택하지 않고 §1.4-C(얽힘 앵커 도약 + 아광속 워프 셸), `casimir_cavity`, 테라포밍 0단계로 유지. WU-05·06·07·12·16, BR-01·03·06 제목도 같은 기준으로 정렬.
+- **스키마:** 팩의 스키마는 v2.2와 동일(1.1.0)하며, 요청서가 말한 v1.2.0 지표(`negentropy_yield_ratio`, `foundry_replication_tier`, `regulatory_queue_overflow`)는 팩에 없음. 현행 `1.1.0-rc.1` 유지, story_state 정의만 12인 로스터용으로 확장(CONTRACT_SPEC 7B).
+- **인물 매핑(정전 문서 일괄 치환):** 구 CHAR-01 명칭→니콜(`CHAR-01`), 할버슨→빅터 발렌스 제독(`CHAR-05`), 단층음→공명체 세븐(`CHAR-06`→`CHAR-07`), 로고스 1호 승무원 마르코 벨리→엘레나 마르케스(`CHAR-06`). 문명 ID: `CIV-RIM-FED`, `CIV-DEEP-TIME`, `CIV-POLY-GENESIS`. `reviews/`, `lore/briefs/`, `_workspace/handoffs/`의 과거 기록은 이력 보존을 위해 수정하지 않음.
+- **후속 필요 (WU-02 개정 단위 권장):** 마스터 트리트먼트에 v2.3 리프레이밍이 반영되지 않았다. ① 1부 "닻 10배 양산 → 등기소 심사 큐 과부하" 규제 해킹 플롯, ② 엘레나·오메가-0(1부), 마르쿠스 크론·세라 린·아리아(3부~) 비트 배치, ③ 5부 "최종 변론" → "차기 시공 선제 실증 부팅" 전환, ④ 니콜 직업(법무관 → 역설계 아키텍트)에 맞춘 아크 재서술. GATE-1 결정표(§4.8, 문체 가이드 §8)도 이 개정과 함께 갱신해야 한다.
 
 ## 3. v2.2 아키텍처 핵심 규약
 - **코어 7인 + 리뷰어 자문 서브에이전트 3인:** `rev-sagan`·`rev-hawking`·`rev-feynman`은 감사 시 병렬 자문 메모(`_workspace/handoffs/WU-XX_sub_<name>.md`)만 작성하고, 상위 리뷰어(`rev-canon`, `rev-style`)가 단일 판정으로 통합

@@ -1,16 +1,14 @@
-# Cosmogenesis Protocol: Publishing Harness v2.2 (`코스모제네시스 프로토콜: 결어긋남의 영토`)
+# Cosmogenesis Protocol: Publishing Harness v2.3 (`코스모제네시스 프로토콜: 결어긋남의 영토`)
 
 5부작 SF 대서사 소설 집필과 게이미피케이션 계약팩 생성을 2개월(8주) 동안 30개 작업 단위(`WU-01 ~ WU-30`), **7인 코어 팀 + 3인 과학 자문 리뷰어 서브에이전트(칼 세이건·스티븐 호킹·리처드 파인만)** 체제로 운영하기 위한 올인원(All-in-One) 하네스 워크스페이스입니다.
 
-## v2.2 핵심 업데이트 (v2.1 대비)
-1. **Reviewer 과학 자문 서브에이전트 3인 추가 (`rev-sagan`, `rev-hawking`, `rev-feynman`)**:
-   - 코어 팀 7인 구조(리더 경량화·Peer-to-Peer)는 유지하면서, `rev-canon` 및 `rev-style` 산하에서 병렬 팬아웃으로 호출되는 3인의 과학·우주철학 전문 서브에이전트를 추가했습니다.
-   - `rev-sagan` (칼 세이건 — 『코스모스』): 우주적 경이, 행성 생태·테라포밍·외계생물학(Astrobiology), 인간중심주의 탈피 검증
-   - `rev-hawking` (스티븐 호킹): 일반상대성 이론, 블랙홀·중력 시간 지연·사건의 지평선, 열역학·정보 역설·워프 계량 시공 곡률 검증
-   - `rev-feynman` (리처드 파인만): 양자장(QFT)·경로적분·양자 결어긋남(`결어긋남`) 정밀도, 제1원리 직관성, 유사과학('화물 숭배 과학') 차단
-2. **SF Writer (`writer-sci`) 3대 하드SF 테마 확장**:
-   - **인터스텔라 행성 개척과 테라포밍 (Interstellar Planet Colonization & Terraforming)**
-   - **양자장 (Quantum Field / QFT)**
-   - **워프 드라이브 (Warp Drive / Metric Engineering)**
-3. **올인원(All-in-One) 패키징**:
-   - 수식 이스케이프 보정 및 3대 하드SF 테마 물리 규칙이 반영된 `lore/lore_bible.md`(v1.1)와 `terraforming_index`·`quantum_field_regime`·`warp_corridor_status`가 확장된 `contracts/world_delta.schema.json`(v1.1.0)을 ZIP 본체 안에 함께 포함했습니다.
+## v2.3 핵심 업데이트 (v2.2 대비 — 제1원리 공학·규제 해킹·정보물리 리프레이밍 & 인물 확정)
+1. **제1원리 공학·규제 해킹·정보물리 리프레이밍 적용**:
+   - **고대 신화 = 구전 오류 정정 부호(Oral ECC):** 신비주의적 해석을 배제하고, 1만 년 넘는 인류 구전 노이즈를 견디도록 압축 설계된 우주 공학 부팅 페이로드로 재정의했습니다.
+   - **정보물리·네겐트로피 기반 결어긋남 (Quantum Woo 전면 차단):** "의식이 양자를 바꾼다"는 유사과학 표현을 금지하고, 고밀도 정보 처리 네트워크와 에너지 소산(네겐트로피 작업)이 준안정 양자장의 진공 기대값을 국소적으로 고정하는 메커니즘으로 엄밀화했습니다.
+   - **규제 해킹 & 제조 스케일링 (법정 변론 → 공학 실증·양산 돌파):** 1부 자가복제 제조선 대량 배치로 등기소 심사 과부하, 2부 비대칭 센서·연산망 결합 네겐트로피 실험 실증, 3부 빠른 고유 시간의 반복 설계(Rapid Iteration)·궤도 양산 속도전, 4부 독점 물리 OS 리버스 엔지니어링 및 오픈소스 포크(Fork), 5부 전 은하 아카이브 시드 실증 부팅으로 전 부의 클라이맥스를 빌더·엔지니어 문법으로 강화했습니다.
+2. **주인공 확정 및 12인 로스터 반영**:
+   - 주인공 `CHAR-01`을 **니콜(Nicole, 정보·신화고고학자 겸 역설계 아키텍트)**로 확정했습니다.
+   - 앵커 4인(`CHAR-01 ~ CHAR-04`)과 부별 핵심 8인(`CHAR-05 ~ CHAR-12`) 총 **12인 인물 관계도**를 `lore/lore_bible.md` v1.2 및 `ops/story_state.json` v0.2.3에 전면 반영했습니다.
+3. **10인 에이전트 지침 보강**:
+   - `writer-sci`, `writer-myth`, `lore-res`, `rev-feynman`, `rev-hawking`, `rev-sagan`, `rev-canon`, `rev-style`, `lead-orch`, `integrator` 전원 지침에 **"물리 법칙 외의 모든 제약은 협상·우회 대상이며, 갈등 해결 시 법정 변론보다 제1원리 공학 실증과 스케일링 돌파를 우선한다"**는 원칙을 내장했습니다.

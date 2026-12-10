@@ -207,6 +207,15 @@
 | 22 | `source_metadata`에 선택 필드 `advisory_reviews_applied`(`rev-sagan`/`rev-hawking`/`rev-feynman`) 추가 | 호환(추가) | 3인 자문 서브에이전트 |
 | 23 | `quantum_field_regime` 값 `casimir_harvest` → `casimir_cavity` (에너지 추출 구역 → 결어긋남 차폐 구역) | **파괴적**(기존 파일 없음, 영향 0) | GATE-1 V-1 자문 판정(rev-feynman) |
 
+### 7B. 하네스 v2.3 확장 (story_state 형식 `0.4.0` → `0.5.0`)
+
+| # | 변경 | 호환성 | 근거 |
+| :-: | :--- | :-: | :--- |
+| 24 | `$defs/story_character` 분리, 선택 필드 `faction`(`^CIV-[A-Z0-9-]+$`) 추가 | 호환(추가) | v2.3 12인 로스터 |
+| 25 | story_state에 선택 배열 `supporting_characters`(CHAR-05~) 추가 | 호환(추가) | v2.3 |
+| 26 | `canonical_terminology.myth_protocol_definition` 선택 필드 추가 | 호환(추가) | v2.3 구전 ECC |
+| 27 | 문명 ID 정렬: `CIV-HUMAN-RIM`→`CIV-RIM-FED`, `CIV-DEEPTIME`→`CIV-DEEP-TIME`, `CIV-POLYGEN`→`CIV-POLY-GENESIS` | 문서(어휘) | v2.3 정전 |
+
 ## 8. `[GATE-1 결정 필요]` 목록
 
 | ID | 결정 사항 | 제안 |
@@ -223,7 +232,7 @@
 | D-10 | `PROTO-GEN-01` 부팅값 기록 시점(audit #5, Q10) | 부팅 후 값(0.30) 기록 |
 | D-11 | 다종 신화 결합 표현: `applied_myth_protocol`이 단일 enum이라 결합 성계를 한 값으로만 기록 (WU-02 우회안은 스키마상 유효하나 어색) | 배열 필드 `applied_myth_protocols` 신설 또는 주 프로토콜 1개 + `civilization_relations.protocol_code` 보조 |
 | D-12 | 행성 지분 시장용 `market_rules_delta.rule_type` 추가 (예: `share_market`) | 필요 시 enum 확장 |
-| D-13 | 비인간 앵커 `CHAR-05`/`CHAR-06` 등록 여부와 `story_state.anchor_characters` 반영 시점 | 승인 시 story_state 갱신 |
-| D-14 | 노에시스 분산 초점체 표현: `anchor_characters`가 `additionalProperties:false`라 `focal_instances` 불가. 현행은 `CHAR-02.location` = 서지안 동행 주 초점체 위치 | 필드 추가 여부 결정 |
+| D-13 | ~~비인간 앵커 `CHAR-05`/`CHAR-06` 등록~~ → **v2.3에서 해소:** 12인 로스터(`CHAR-01`~`CHAR-12`)를 `story_state.anchor_characters`(1~4)·`supporting_characters`(5~12)로 등록 | 해소 |
+| D-14 | 노에시스 분산 초점체 표현: `anchor_characters`가 `additionalProperties:false`라 `focal_instances` 불가. 현행은 `CHAR-02.location` = 니콜 동행 주 초점체 위치 | 필드 추가 여부 결정 |
 | D-15 | **쓰기 권한 비준:** WU-03이 `contracts/world_delta.schema.json`, `contracts/CONTRACT_SPEC.md`, `contracts/drafts/`를 작성했으나 이 경로는 어느 에이전트의 `allowed_write_paths`에도 속하지 않음(`integrator`: `contracts/release/`, `ops/story_state.json`). `integrator`/`writer-sci` 명세의 `allowed_write_paths` 개정 또는 WU-03 산출물 소유 승인 필요 | `integrator`에 `contracts/*.json`, `contracts/*.md` 추가, `writer-sci`는 `contracts/drafts/` 유지 |
 | D-16 | `systems_delta`/`story_state`의 성계 `status` 어휘 확장(WU-02가 enum 밖 값을 사용) 및 첫 등장 시스템의 `action` 허용값(`register`, `collapse_warning`) 명문화 | 필요 값만 enum에 추가 |
