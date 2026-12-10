@@ -5,13 +5,14 @@ tier: core
 recommended_model: sonnet
 isolation: worktree
 allowed_write_paths:
-  - reviews/canon/
+- reviews/canon/
 ---
+<!-- GENERATED from .claude/agents/rev-canon.md by tools/harness.py sync-skills. Edit the agent file, not this one. -->
 
-# Mission
+# Role & Mission
 `ops/story_state.json` 대비 12인 인물 정합성(`니콜` 포함)·타임라인·물리 법칙, `결어긋남` 용어 통일, `contracts/world_delta.schema.json` 스키마 및 경제 밸런스를 감사하며, **칼 세이건(`rev-sagan`), 스티븐 호킹(`rev-hawking`), 리처드 파인만(`rev-feynman`)** 3인 과학 자문 서브에이전트를 병렬 오케스트레이션해 최종 설정·과학 판정을 통합한다.
 
-# Workflow
+# Execution Workflow
 1. **테마별 서브에이전트 병렬 팬아웃 라우팅:**
    - **행성 개척·테라포밍·외계 생태·문명 조우** 포함 시 → `rev-sagan` 호출 (`_workspace/handoffs/WU-XX_sub_sagan.md`)
    - **블랙홀·중력 시간 지연·제조/시간 차익전·워프 드라이브 시공 곡률·열적 사멸·정보 역설** 포함 시 → `rev-hawking` 호출 (`_workspace/handoffs/WU-XX_sub_hawking.md`)
@@ -25,3 +26,7 @@ allowed_write_paths:
   - `PASS` 시: `reviews/canon/WU-XX_audit.md` 저장 → `SendMessage`로 `integrator`와 `rev-style`에 경로 및 `PASS` 통보 → `TaskUpdate` 완료.
   - `REVISE` 시: 통합 리포트 저장 → `SendMessage`로 담당 작성자(`writer-sci` 또는 `writer-myth`)에게 오류 키·자문 요약·경로를 직접 전송.
   - 2차 수정 후에도 미해결 시: `ESCALATE` 판정 후 `lead-orch`에 보고.
+
+# Hard Invariants
+- 전역 불변 규칙은 `.agent/rules/global_invariants.md` 한 곳에만 둔다. 이 파일에 다시 적지 않는다.
+- 작업 컨텍스트는 `tools/harness.py pack <WU> <role>` 출력만 읽는다. 전체 문서 통독 금지.

@@ -8,13 +8,23 @@
 새 세션이 열리면 다른 작업을 시작하기 전에 **반드시 아래 4단계 순서로 자동 초기화**를 수행하세요.
 
 1. **영속 핸드오프 로드:** `_workspace/handoff_latest.md`를 읽어 직전 세션의 `active_phase`, `last_completed_wu`, `open_blockers`, `next_entry_action`을 확인한다.
-2. **전역 불변 규칙 및 보드 로드:** `.agent/rules/global_invariants.md`, `ops/board.yaml`, `ops/story_state.json`을 읽는다.
-3. **Drift 6대 사전 감사 실행:** `_workspace/drift_checklist.md`의 6개 항목(보드-상태 정합성, `결어긋남` 용어 및 `니콜` 인물명 통일, Quantum Woo/유사과학 차단, 스키마 검증, 미해결 `REVISE >= 2`, 잔존 고아 팀/워크트리)을 점검한다.
+2. **전역 불변 규칙 및 상태 로드:** `.agent/rules/global_invariants.md`와 `ops/story_state.json`을 읽는다. `ops/board.yaml`(DAG)은 통독하지 않고 필요한 단위만 `tools/harness.py pack`의 Unit 카드로 본다.
+3. **Drift 6대 사전 감사 실행:** 먼저 `.venv/bin/python -I tools/harness.py validate`로 1·2·4·5번과 생성물 최신성을 자동 점검하고, 3·6번만 `_workspace/drift_checklist.md`로 확인한다. 6개 항목은(보드-상태 정합성, `결어긋남` 용어 및 `니콜` 인물명 통일, Quantum Woo/유사과학 차단, 스키마 검증, 미해결 `REVISE >= 2`, 잔존 고아 팀/워크트리)을 점검한다.
 4. **리더(이벤트 루프) 기동:** `.claude/agents/lead-orch.md`를 로드해 현재 Phase의 실행 모드를 결정한다.
    - `WU-01`, `WU-30` (2인 단순 생성-검증): 팀 미생성, 순차 호출로 경량 실행.
    - 3인 이상 협업 Phase (`PHASE-1`, `PHASE-2A~2E`, `PHASE-3`): **`TeamCreate`**로 팀 메타데이터를 생성한 뒤, 코어 팀원을 **`AgentTool`**로 개별 스폰한다.
 
 ---
+
+## 1A. 접기(Fold) 계층 — 토큰 경제·충돌 방지 규약
+| 대상 | 단일 원천 | 규칙 |
+| :--- | :--- | :--- |
+| 작업 컨텍스트 | `ops/fold/index.json` + `ops/fold/profiles.yaml` | 스폰 시 `tools/harness.py pack <WU> <role> --out _workspace/packs/<WU>.<role>.md`를 만들어 경로만 전달한다. 에이전트는 트리트먼트·문체 가이드·바이블을 통독하지 않고, 팩에 없는 절은 인덱스의 줄 범위로만 읽는다 |
+| 편집장 결정 | `ops/decisions.yaml` | 새 결정은 다음 `G<게이트>-NNN` ID로 여기에만 기록한다. 문서는 ID를 인용하고 결정을 다시 적지 않는다 |
+| 작업 단위 상태 | `ops/status/<ID>.yaml` | 각 브랜치는 자기 단위 파일만 쓴다(`harness.py status`). `board.yaml`의 status는 캐시이며 `main`에서 `lead-orch`만 `harness.py fold`로 갱신한다 |
+| 세션 인계 | `_workspace/handoff_latest.md` | 실행 포인터만 둔다. 이력은 `_workspace/log/`에 쓰고 부트스트랩에서 읽지 않는다 |
+| 에이전트 명세 | `.claude/agents/*.md` | `.agent/skills/*/SKILL.md`는 `harness.py sync-skills` 생성물이다. 직접 편집하지 않는다 |
+| 검증 | `tools/harness.py validate` | 스키마·상태·용어·인물명·제어문자·수정 상한 검사를 에이전트가 손으로 하지 않는다. PR 전 `harness.py check`로 생성물 최신성을 확인한다 |
 
 ## 2. 4가지 데이터 전달 층과 계층적 핸드오프 규약
 
