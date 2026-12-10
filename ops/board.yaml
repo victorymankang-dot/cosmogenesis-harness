@@ -1,18 +1,29 @@
 project:
   title: "코스모제네시스 프로토콜: 결어긋남의 영토"
-  board_version: "2.1.0"
+  board_version: "2.2.0"
   duration_weeks: 8
   total_work_units: 30
   max_revisions_per_unit: 2
 
 execution_policy:
-  orchestration_mode: two_stage_team_primitives
+  orchestration_mode: two_stage_team_primitives_with_reviewer_subagents
   leader_role: event_loop_only
   peer_to_peer_channels:
-    - "writer-myth <-> writer-sci (draft handoff & tier alignment)"
+    - "writer-myth <-> writer-sci (draft handoff & tier/theme alignment)"
     - "rev-style <-> writer-myth | writer-sci (style revision loop <= 2)"
-    - "rev-canon <-> writer-sci | writer-myth (canon/schema revision loop <= 2)"
+    - "rev-canon <-> writer-sci | writer-myth (canon/physics/schema revision loop <= 2)"
     - "rev-style + rev-canon -> integrator (parallel PASS notification)"
+  reviewer_subagent_delegation:
+    pattern: "parallel_fanout_and_synthesize"
+    rule: "서브에이전트 3인은 _workspace/handoffs/WU-XX_sub_<name>.md에 자문 메모만 기록하며, 상위 리뷰어(rev-canon/rev-style)가 단일 판정 리포트로 통합해 작성자에게 전달"
+    routing:
+      rev-sagan:   { parents: [rev-style, rev-canon], themes: [interstellar_colonization, terraforming, astrobiology, cosmic_wonder] }
+      rev-hawking: { parents: [rev-canon],            themes: [black_hole, time_dilation, warp_drive, thermodynamics, information_paradox] }
+      rev-feynman: { parents: [rev-canon],            themes: [quantum_field, decoherence, first_principles, anti_technobabble] }
+  sf_writer_core_themes:
+    - interstellar_planet_colonization_and_terraforming
+    - quantum_field
+    - warp_drive
   hierarchical_data_transfer:
     step_1: "Write payload to _workspace/handoffs/ or target artifact path"
     step_2: "SendMessage with file_path + 3-line summary only (no raw bulk text)"
@@ -24,13 +35,18 @@ execution_policy:
   lightweight_sequential_units: [WU-01, WU-30]
 
 agent_roster:
-  lead-orch:   { template: ".claude/agents/lead-orch.md",   model: "opus",   isolation: "worktree" }
-  lore-res:    { template: ".claude/agents/lore-res.md",    model: "sonnet", isolation: "worktree" }
-  writer-myth: { template: ".claude/agents/writer-myth.md", model: "opus",   isolation: "worktree" }
-  writer-sci:  { template: ".claude/agents/writer-sci.md",  model: "sonnet", isolation: "worktree" }
-  rev-style:   { template: ".claude/agents/rev-style.md",   model: "opus",   isolation: "worktree" }
-  rev-canon:   { template: ".claude/agents/rev-canon.md",   model: "sonnet", isolation: "worktree" }
-  integrator:  { template: ".claude/agents/integrator.md",  model: "sonnet", isolation: "worktree" }
+  # Core 7 Agents
+  lead-orch:   { tier: "core",     template: ".claude/agents/lead-orch.md",   model: "opus",   isolation: "worktree" }
+  lore-res:    { tier: "core",     template: ".claude/agents/lore-res.md",    model: "sonnet", isolation: "worktree" }
+  writer-myth: { tier: "core",     template: ".claude/agents/writer-myth.md", model: "opus",   isolation: "worktree" }
+  writer-sci:  { tier: "core",     template: ".claude/agents/writer-sci.md",  model: "sonnet", isolation: "worktree", themes: [terraforming, quantum_field, warp_drive] }
+  rev-style:   { tier: "core",     template: ".claude/agents/rev-style.md",   model: "opus",   isolation: "worktree", subagents: [rev-sagan] }
+  rev-canon:   { tier: "core",     template: ".claude/agents/rev-canon.md",   model: "sonnet", isolation: "worktree", subagents: [rev-sagan, rev-hawking, rev-feynman] }
+  integrator:  { tier: "core",     template: ".claude/agents/integrator.md",  model: "sonnet", isolation: "worktree" }
+  # Specialist Reviewer Subagents (3)
+  rev-sagan:   { tier: "subagent", template: ".claude/agents/rev-sagan.md",   model: "sonnet", isolation: "worktree", parents: [rev-style, rev-canon] }
+  rev-hawking: { tier: "subagent", template: ".claude/agents/rev-hawking.md", model: "sonnet", isolation: "worktree", parents: [rev-canon] }
+  rev-feynman: { tier: "subagent", template: ".claude/agents/rev-feynman.md", model: "sonnet", isolation: "worktree", parents: [rev-canon] }
 
 narrative_module_pipeline:
   stages:
@@ -42,6 +58,7 @@ narrative_module_pipeline:
       dependsOn: [draft]
     - id: review
       parallel_fanout: [rev-style, rev-canon]
+      advisory_subagents: [rev-sagan, rev-hawking, rev-feynman]
       dependsOn: [draft, gazette]
     - id: merge
       owner: integrator
@@ -53,8 +70,9 @@ phases:
     week: 1
     name: "기반 설계 (Foundation)"
     team_name: "phase1-foundation"
-    spawn_strategy: "WU-01 경량 순차 완료 후 TeamCreate -> 6인 개별 AgentTool 스폰 -> GATE-1 통과 시 TeamDelete"
+    spawn_strategy: "WU-01 경량 순차(자문 서브에이전트 포함) 완료 후 TeamCreate -> 6인 개별 AgentTool 스폰 -> GATE-1 통과 시 TeamDelete"
     members: [lead-orch, lore-res, writer-myth, integrator, rev-style, rev-canon]
+    advisory_subagents: [rev-sagan, rev-hawking, rev-feynman]
     work_units: [WU-01, WU-02, WU-03]
     research_briefs: [BR-01]
     exit_gate: GATE-1
@@ -63,8 +81,9 @@ phases:
     week: 2
     name: "1부 생산 (만료된 창세의 청구서)"
     team_name: "phase2-part1"
-    spawn_strategy: "TeamCreate -> 7인 개별 AgentTool(worktree) 스폰 -> WU-24 완료 및 handoff 기록 후 TeamDelete"
+    spawn_strategy: "TeamCreate -> 7인 코어 개별 AgentTool(worktree) 스폰 + 리뷰 시 3인 자문 서브에이전트 위임 -> WU-24 완료 후 TeamDelete"
     members: [lead-orch, lore-res, writer-myth, writer-sci, rev-style, rev-canon, integrator]
+    advisory_subagents: [rev-sagan, rev-hawking, rev-feynman]
     work_units: [WU-04, WU-05, WU-06, WU-07, WU-24]
     parallel_research_fanout: [BR-02]
     exit_gate: null
@@ -73,8 +92,9 @@ phases:
     week: 3
     name: "2부 생산 (암흑의 숲의 폐허에서)"
     team_name: "phase2-part2"
-    spawn_strategy: "TeamCreate -> 7인 개별 AgentTool(worktree) 스폰 -> WU-25 완료 및 handoff 기록 후 TeamDelete"
+    spawn_strategy: "TeamCreate -> 7인 코어 개별 AgentTool(worktree) 스폰 + 리뷰 시 3인 자문 서브에이전트 위임 -> WU-25 완료 후 TeamDelete"
     members: [lead-orch, lore-res, writer-myth, writer-sci, rev-style, rev-canon, integrator]
+    advisory_subagents: [rev-sagan, rev-hawking, rev-feynman]
     work_units: [WU-08, WU-09, WU-10, WU-11, WU-25]
     parallel_research_fanout: [BR-03]
     exit_gate: null
@@ -83,8 +103,9 @@ phases:
     week: 4
     name: "3부 생산 (시간의 환율)"
     team_name: "phase2-part3"
-    spawn_strategy: "TeamCreate -> 7인 개별 AgentTool(worktree) 스폰 -> WU-26 완료 및 GATE-2 통과 후 TeamDelete"
+    spawn_strategy: "TeamCreate -> 7인 코어 개별 AgentTool(worktree) 스폰 + 리뷰 시 3인 자문 서브에이전트 위임 -> WU-26·GATE-2 통과 후 TeamDelete"
     members: [lead-orch, lore-res, writer-myth, writer-sci, rev-style, rev-canon, integrator]
+    advisory_subagents: [rev-sagan, rev-hawking, rev-feynman]
     work_units: [WU-12, WU-13, WU-14, WU-15, WU-26]
     parallel_research_fanout: [BR-04]
     exit_gate: GATE-2
@@ -93,8 +114,9 @@ phases:
     week: 5
     name: "4부 생산 (신들의 오픈소스)"
     team_name: "phase2-part4"
-    spawn_strategy: "TeamCreate -> 7인 개별 AgentTool(worktree) 스폰 -> WU-27 완료 및 handoff 기록 후 TeamDelete"
+    spawn_strategy: "TeamCreate -> 7인 코어 개별 AgentTool(worktree) 스폰 + 리뷰 시 3인 자문 서브에이전트 위임 -> WU-27 완료 후 TeamDelete"
     members: [lead-orch, lore-res, writer-myth, writer-sci, rev-style, rev-canon, integrator]
+    advisory_subagents: [rev-sagan, rev-hawking, rev-feynman]
     work_units: [WU-16, WU-17, WU-18, WU-19, WU-27]
     parallel_research_fanout: [BR-05]
     exit_gate: null
@@ -103,8 +125,9 @@ phases:
     week: 6
     name: "5부 생산 (열적 사멸을 거스르는 도서관)"
     team_name: "phase2-part5"
-    spawn_strategy: "TeamCreate -> 7인 개별 AgentTool(worktree) 스폰 -> WU-28 완료 및 handoff 기록 후 TeamDelete"
+    spawn_strategy: "TeamCreate -> 7인 코어 개별 AgentTool(worktree) 스폰 + 리뷰 시 3인 자문 서브에이전트 위임 -> WU-28 완료 후 TeamDelete"
     members: [lead-orch, lore-res, writer-myth, writer-sci, rev-style, rev-canon, integrator]
+    advisory_subagents: [rev-sagan, rev-hawking, rev-feynman]
     work_units: [WU-20, WU-21, WU-22, WU-23, WU-28]
     parallel_research_fanout: [BR-06]
     exit_gate: null
@@ -113,9 +136,9 @@ phases:
     week: "7-8"
     name: "전권 마스터링 및 출판 빌드"
     team_name: "phase3-mastering"
-    spawn_strategy: "TeamCreate -> 4인 기본 스폰(리라이팅 필요 시 writer 동적 추가) -> GATE-3 후 TeamDelete -> WU-30 경량 순차"
+    spawn_strategy: "TeamCreate -> 4인 기본 스폰(리라이팅·물리 자문 필요 시 writer 및 3인 서브에이전트 동적 추가) -> GATE-3 후 TeamDelete -> WU-30 경량 순차"
     members: [lead-orch, integrator, rev-style, rev-canon]
-    dynamic_optional_members: [writer-myth, writer-sci, lore-res]
+    dynamic_optional_members: [writer-myth, writer-sci, lore-res, rev-sagan, rev-hawking, rev-feynman]
     work_units: [WU-29, WU-30]
     exit_gate: GATE-4
 
@@ -142,54 +165,54 @@ editor_gates:
     status: pending
 
 research_briefs:
-  - { id: BR-01, phase: PHASE-1, week: 1, title: "1부 리서치팩: 고대 신화 코드·태양계 등기·결어긋남 닻", dependsOn: [WU-01], status: completed }
-  - { id: BR-02, phase: PHASE-2A, week: 2, title: "2부 리서치팩: 암흑의 숲 폐허·규소/중력파 외계 인지", dependsOn: [GATE-1], status: todo }
-  - { id: BR-03, phase: PHASE-2B, week: 3, title: "3부 리서치팩: 블랙홀 시간 환율·성간 금융 물리", dependsOn: [WU-24], status: todo }
-  - { id: BR-04, phase: PHASE-2C, week: 4, title: "4부 리서치팩: 미결어긋남 경계·다중 창세 물리 상수", dependsOn: [WU-25], status: todo }
-  - { id: BR-05, phase: PHASE-2D, week: 5, title: "5부 리서치팩: 열적 사멸·비압축 정보 특이점", dependsOn: [GATE-2], status: todo }
-  - { id: BR-06, phase: PHASE-2E, week: 6, title: "전권 신화·과학 용어집 및 각주 일괄 검증", dependsOn: [WU-27], status: todo }
+  - { id: BR-01, phase: PHASE-1, week: 1, title: "1부 리서치팩: 고대 신화 코드·워프 드라이브 초기 계량·양자장 결어긋남 닻·초기 테라포밍", dependsOn: [WU-01], status: completed }
+  - { id: BR-02, phase: PHASE-2A, week: 2, title: "2부 리서치팩: 암흑의 숲 폐허·규소/중력파 외계 생태·비대칭 테라포밍", dependsOn: [GATE-1], status: todo }
+  - { id: BR-03, phase: PHASE-2B, week: 3, title: "3부 리서치팩: 블랙홀 시간 환율·워프 항로 인과율·성간 금융 물리", dependsOn: [WU-24], status: todo }
+  - { id: BR-04, phase: PHASE-2C, week: 4, title: "4부 리서치팩: 미결어긋남 경계·양자장 상수 부팅·행성계 다중 창세", dependsOn: [WU-25], status: todo }
+  - { id: BR-05, phase: PHASE-2D, week: 5, title: "5부 리서치팩: 열적 사멸·호킹 정보 역설·비압축 정보 특이점", dependsOn: [GATE-2], status: todo }
+  - { id: BR-06, phase: PHASE-2E, week: 6, title: "전권 신화·물리(QFT/워프/테라포밍) 용어집 및 각주 일괄 검증", dependsOn: [WU-27], status: todo }
 
 work_units:
   # --- A. 기반 설계 (PHASE-1, Week 1) ---
-  - { id: WU-01, phase: PHASE-1, week: 1, mode: sequential_2agent, group: foundation, title: "로어 바이블 및 신화-우주공학 매핑표", owner: lore-res, reviewers: [rev-canon], dependsOn: [], status: merged, revisions: 0 }
-  - { id: WU-02, phase: PHASE-1, week: 1, mode: team_fanout, group: foundation, title: "5부작 마스터 트리트먼트 및 20모듈 비트시트", owner: lead-orch, reviewers: [rev-style, rev-canon], dependsOn: [WU-01], status: merged, revisions: 2 }
-  - { id: WU-03, phase: PHASE-1, week: 1, mode: team_fanout, group: foundation, title: "문체 가이드 및 출판-게임 계약 스키마", owner: writer-myth, co_owner: integrator, reviewers: [rev-style, rev-canon], dependsOn: [WU-01], status: merged, revisions: 1 }
+  - { id: WU-01, phase: PHASE-1, week: 1, mode: sequential_2agent, group: foundation, title: "로어 바이블(테라포밍·양자장·워프 포함) 및 신화-우주공학 매핑표", owner: lore-res, reviewers: [rev-canon], advisory: [rev-sagan, rev-hawking, rev-feynman], dependsOn: [], status: merged, revisions: 0 }
+  - { id: WU-02, phase: PHASE-1, week: 1, mode: team_fanout, group: foundation, title: "5부작 마스터 트리트먼트 및 20모듈 비트시트", owner: lead-orch, reviewers: [rev-style, rev-canon], advisory: [rev-sagan], dependsOn: [WU-01], status: merged, revisions: 2 }
+  - { id: WU-03, phase: PHASE-1, week: 1, mode: team_fanout, group: foundation, title: "문체 가이드 및 출판-게임 계약 스키마(v1.1.0)", owner: writer-myth, co_owner: integrator, reviewers: [rev-style, rev-canon], dependsOn: [WU-01], status: merged, revisions: 1 }
 
   # --- B. 본편 1부: 만료된 창세의 청구서 (PHASE-2A, Week 2) ---
-  - { id: WU-04, phase: PHASE-2A, week: 2, part: 1, mode: team_pipelined, title: "1-1. 태양계 점유 만료 고지서와 고대 신화 코드 해독", owner: writer-myth, gazette_owner: writer-sci, reviewers: [rev-style, rev-canon], draft_dependsOn: [GATE-1, BR-01], merge_dependsOn: ["WU-04:review"], status: todo, revisions: 0 }
-  - { id: WU-05, phase: PHASE-2A, week: 2, part: 1, mode: team_pipelined, title: "1-2. 감사관 42-델타 접견과 로고스 1호 건조", owner: writer-sci, gazette_owner: writer-sci, reviewers: [rev-style, rev-canon], draft_dependsOn: ["WU-04:draft"], merge_dependsOn: ["WU-04:merge", "WU-05:review"], status: todo, revisions: 0 }
-  - { id: WU-06, phase: PHASE-2A, week: 2, part: 1, mode: team_pipelined, title: "1-3. 첫 성간 도약과 결어긋남 닻 안정화 위기", owner: writer-myth, gazette_owner: writer-sci, reviewers: [rev-style, rev-canon], draft_dependsOn: ["WU-05:draft"], merge_dependsOn: ["WU-05:merge", "WU-06:review"], status: todo, revisions: 0 }
-  - { id: WU-07, phase: PHASE-2A, week: 2, part: 1, mode: team_pipelined, title: "1-4. 인류 최초 외계 항성계 임시 등기 완료", owner: writer-sci, gazette_owner: writer-sci, reviewers: [rev-style, rev-canon], draft_dependsOn: ["WU-06:draft"], merge_dependsOn: ["WU-06:merge", "WU-07:review"], status: todo, revisions: 0 }
+  - { id: WU-04, phase: PHASE-2A, week: 2, part: 1, mode: team_pipelined, title: "1-1. 태양계 점유 만료 고지서와 고대 신화 코드 해독", owner: writer-myth, gazette_owner: writer-sci, reviewers: [rev-style, rev-canon], advisory: [rev-sagan, rev-feynman], draft_dependsOn: [GATE-1, BR-01], merge_dependsOn: ["WU-04:review"], status: todo, revisions: 0 }
+  - { id: WU-05, phase: PHASE-2A, week: 2, part: 1, mode: team_pipelined, title: "1-2. 감사관 42-델타 접견과 로고스 1호 워프 드라이브 건조", owner: writer-sci, gazette_owner: writer-sci, reviewers: [rev-style, rev-canon], advisory: [rev-hawking, rev-feynman], sf_themes: [warp_drive, quantum_field], draft_dependsOn: ["WU-04:draft"], merge_dependsOn: ["WU-04:merge", "WU-05:review"], status: todo, revisions: 0 }
+  - { id: WU-06, phase: PHASE-2A, week: 2, part: 1, mode: team_pipelined, title: "1-3. 첫 성간 워프 도약과 양자장 결어긋남 닻 안정화 위기", owner: writer-myth, gazette_owner: writer-sci, reviewers: [rev-style, rev-canon], advisory: [rev-feynman, rev-hawking], draft_dependsOn: ["WU-05:draft"], merge_dependsOn: ["WU-05:merge", "WU-06:review"], status: todo, revisions: 0 }
+  - { id: WU-07, phase: PHASE-2A, week: 2, part: 1, mode: team_pipelined, title: "1-4. 인류 최초 외계 행성 초기 테라포밍과 항성계 임시 등기", owner: writer-sci, gazette_owner: writer-sci, reviewers: [rev-style, rev-canon], advisory: [rev-sagan, rev-feynman], sf_themes: [terraforming, quantum_field], draft_dependsOn: ["WU-06:draft"], merge_dependsOn: ["WU-06:merge", "WU-07:review"], status: todo, revisions: 0 }
   - { id: WU-24, phase: PHASE-2A, week: 2, part: 1, mode: team_release, group: release_pack, title: "1부 통합본 및 part1_events.yaml 게임 계약팩", owner: integrator, draft_by: writer-sci, reviewers: [rev-canon], dependsOn: ["WU-04:merge", "WU-05:merge", "WU-06:merge", "WU-07:merge"], status: todo, revisions: 0 }
 
   # --- B. 본편 2부: 암흑의 숲의 폐허에서 (PHASE-2B, Week 3) ---
-  - { id: WU-08, phase: PHASE-2B, week: 3, part: 2, mode: team_pipelined, title: "2-1. 암흑의 숲 묘지 성역과 외계 문명 아르카 조우", owner: writer-sci, gazette_owner: writer-sci, reviewers: [rev-style, rev-canon], draft_dependsOn: [WU-24, BR-02], merge_dependsOn: [WU-24, "WU-08:review"], status: todo, revisions: 0 }
-  - { id: WU-09, phase: PHASE-2B, week: 3, part: 2, mode: team_pipelined, title: "2-2. 지구 본국 선제 말살 명령과 내부 정치 충돌", owner: writer-myth, gazette_owner: writer-sci, reviewers: [rev-style, rev-canon], draft_dependsOn: ["WU-08:draft"], merge_dependsOn: ["WU-08:merge", "WU-09:review"], status: todo, revisions: 0 }
-  - { id: WU-10, phase: PHASE-2B, week: 3, part: 2, mode: team_pipelined, title: "2-3. 관측 공명 붕괴 증명과 비언어 외교 프로토콜", owner: writer-sci, gazette_owner: writer-sci, reviewers: [rev-style, rev-canon], draft_dependsOn: ["WU-09:draft"], merge_dependsOn: ["WU-09:merge", "WU-10:review"], status: todo, revisions: 0 }
-  - { id: WU-11, phase: PHASE-2B, week: 3, part: 2, mode: team_pipelined, title: "2-4. 비대칭 현실 공동 유지 조약 체결", owner: writer-myth, gazette_owner: writer-sci, reviewers: [rev-style, rev-canon], draft_dependsOn: ["WU-10:draft"], merge_dependsOn: ["WU-10:merge", "WU-11:review"], status: todo, revisions: 0 }
+  - { id: WU-08, phase: PHASE-2B, week: 3, part: 2, mode: team_pipelined, title: "2-1. 암흑의 숲 묘지 성역과 외계 문명 아르카 생태 조우", owner: writer-sci, gazette_owner: writer-sci, reviewers: [rev-style, rev-canon], advisory: [rev-sagan, rev-hawking], sf_themes: [terraforming, warp_drive], draft_dependsOn: [WU-24, BR-02], merge_dependsOn: [WU-24, "WU-08:review"], status: todo, revisions: 0 }
+  - { id: WU-09, phase: PHASE-2B, week: 3, part: 2, mode: team_pipelined, title: "2-2. 지구 본국 선제 말살 명령과 내부 정치 충돌", owner: writer-myth, gazette_owner: writer-sci, reviewers: [rev-style, rev-canon], advisory: [rev-sagan], draft_dependsOn: ["WU-08:draft"], merge_dependsOn: ["WU-08:merge", "WU-09:review"], status: todo, revisions: 0 }
+  - { id: WU-10, phase: PHASE-2B, week: 3, part: 2, mode: team_pipelined, title: "2-3. 양자장 관측 공명 붕괴 증명과 비언어 외교 프로토콜", owner: writer-sci, gazette_owner: writer-sci, reviewers: [rev-style, rev-canon], advisory: [rev-feynman, rev-sagan], sf_themes: [quantum_field, terraforming], draft_dependsOn: ["WU-09:draft"], merge_dependsOn: ["WU-09:merge", "WU-10:review"], status: todo, revisions: 0 }
+  - { id: WU-11, phase: PHASE-2B, week: 3, part: 2, mode: team_pipelined, title: "2-4. 비대칭 현실 공동 유지 및 공생 테라포밍 조약 체결", owner: writer-myth, gazette_owner: writer-sci, reviewers: [rev-style, rev-canon], advisory: [rev-sagan], draft_dependsOn: ["WU-10:draft"], merge_dependsOn: ["WU-10:merge", "WU-11:review"], status: todo, revisions: 0 }
   - { id: WU-25, phase: PHASE-2B, week: 3, part: 2, mode: team_release, group: release_pack, title: "2부 통합본 및 part2_events.yaml 게임 계약팩", owner: integrator, draft_by: writer-sci, reviewers: [rev-canon], dependsOn: ["WU-08:merge", "WU-09:merge", "WU-10:merge", "WU-11:merge"], status: todo, revisions: 0 }
 
   # --- B. 본편 3부: 시간의 환율 (PHASE-2C, Week 4) ---
-  - { id: WU-12, phase: PHASE-2C, week: 4, part: 3, mode: team_pipelined, title: "3-1. 블랙홀 심시간 의회와 시간 식민지화 체제", owner: writer-sci, gazette_owner: writer-sci, reviewers: [rev-style, rev-canon], draft_dependsOn: [WU-25, BR-03], merge_dependsOn: [WU-25, "WU-12:review"], status: todo, revisions: 0 }
-  - { id: WU-13, phase: PHASE-2C, week: 4, part: 3, mode: team_pipelined, title: "3-2. 변방 개척 연방의 성장과 카엘의 반기", owner: writer-myth, gazette_owner: writer-sci, reviewers: [rev-style, rev-canon], draft_dependsOn: ["WU-12:draft"], merge_dependsOn: ["WU-12:merge", "WU-13:review"], status: todo, revisions: 0 }
-  - { id: WU-14, phase: PHASE-2C, week: 4, part: 3, mode: team_pipelined, title: "3-3. 시간 환율 역전 설계와 크로노스 금융 쿠데타", owner: writer-sci, gazette_owner: writer-sci, reviewers: [rev-style, rev-canon], draft_dependsOn: ["WU-13:draft"], merge_dependsOn: ["WU-13:merge", "WU-14:review"], status: todo, revisions: 0 }
-  - { id: WU-15, phase: PHASE-2C, week: 4, part: 3, mode: team_pipelined, title: "3-4. 성간 통치권 해방과 행성 지분 시장 개방", owner: writer-myth, gazette_owner: writer-sci, reviewers: [rev-style, rev-canon], draft_dependsOn: ["WU-14:draft"], merge_dependsOn: ["WU-14:merge", "WU-15:review"], status: todo, revisions: 0 }
+  - { id: WU-12, phase: PHASE-2C, week: 4, part: 3, mode: team_pipelined, title: "3-1. 블랙홀 심시간 의회와 워프 항로 시간 식민지화 체제", owner: writer-sci, gazette_owner: writer-sci, reviewers: [rev-style, rev-canon], advisory: [rev-hawking, rev-sagan], sf_themes: [warp_drive, terraforming], draft_dependsOn: [WU-25, BR-03], merge_dependsOn: [WU-25, "WU-12:review"], status: todo, revisions: 0 }
+  - { id: WU-13, phase: PHASE-2C, week: 4, part: 3, mode: team_pipelined, title: "3-2. 변방 개척 연방의 테라포밍 성장과 카엘의 반기", owner: writer-myth, gazette_owner: writer-sci, reviewers: [rev-style, rev-canon], advisory: [rev-sagan], draft_dependsOn: ["WU-12:draft"], merge_dependsOn: ["WU-12:merge", "WU-13:review"], status: todo, revisions: 0 }
+  - { id: WU-14, phase: PHASE-2C, week: 4, part: 3, mode: team_pipelined, title: "3-3. 시간 환율 역전 설계와 워프-중력 크로노스 금융 쿠데타", owner: writer-sci, gazette_owner: writer-sci, reviewers: [rev-style, rev-canon], advisory: [rev-hawking, rev-feynman], sf_themes: [warp_drive, quantum_field], draft_dependsOn: ["WU-13:draft"], merge_dependsOn: ["WU-13:merge", "WU-14:review"], status: todo, revisions: 0 }
+  - { id: WU-15, phase: PHASE-2C, week: 4, part: 3, mode: team_pipelined, title: "3-4. 성간 통치권 해방과 행성 지분 시장 개방", owner: writer-myth, gazette_owner: writer-sci, reviewers: [rev-style, rev-canon], advisory: [rev-sagan, rev-hawking], draft_dependsOn: ["WU-14:draft"], merge_dependsOn: ["WU-14:merge", "WU-15:review"], status: todo, revisions: 0 }
   - { id: WU-26, phase: PHASE-2C, week: 4, part: 3, mode: team_release, group: release_pack, title: "3부 통합본 및 part3_events.yaml 게임 계약팩", owner: integrator, draft_by: writer-sci, reviewers: [rev-canon], dependsOn: ["WU-12:merge", "WU-13:merge", "WU-14:merge", "WU-15:merge"], status: todo, revisions: 0 }
 
   # --- B. 본편 4부: 신들의 오픈소스 (PHASE-2D, Week 5) ---
-  - { id: WU-16, phase: PHASE-2D, week: 5, part: 4, mode: team_pipelined, title: "4-1. 미결어긋남 경계 도달과 물리 상수 부팅 착수", owner: writer-sci, gazette_owner: writer-sci, reviewers: [rev-style, rev-canon], draft_dependsOn: [GATE-2, BR-04], merge_dependsOn: [WU-26, "WU-16:review"], status: todo, revisions: 0 }
-  - { id: WU-17, phase: PHASE-2D, week: 5, part: 4, mode: team_pipelined, title: "4-2. 다종 문명 신화 원형의 우주 공학 알고리즘 번역", owner: writer-myth, gazette_owner: writer-sci, reviewers: [rev-style, rev-canon], draft_dependsOn: ["WU-16:draft"], merge_dependsOn: ["WU-16:merge", "WU-17:review"], status: todo, revisions: 0 }
-  - { id: WU-18, phase: PHASE-2D, week: 5, part: 4, mode: team_pipelined, title: "4-3. 인공 성계 창세 성공과 태초의 채권자 각성", owner: writer-sci, gazette_owner: writer-sci, reviewers: [rev-style, rev-canon], draft_dependsOn: ["WU-17:draft"], merge_dependsOn: ["WU-17:merge", "WU-18:review"], status: todo, revisions: 0 }
-  - { id: WU-19, phase: PHASE-2D, week: 5, part: 4, mode: team_pipelined, title: "4-4. 우주 회수 선고와 다중 창세 연합 결성", owner: writer-myth, gazette_owner: writer-sci, reviewers: [rev-style, rev-canon], draft_dependsOn: ["WU-18:draft"], merge_dependsOn: ["WU-18:merge", "WU-19:review"], status: todo, revisions: 0 }
+  - { id: WU-16, phase: PHASE-2D, week: 5, part: 4, mode: team_pipelined, title: "4-1. 미결어긋남 경계 워프 돌파와 양자장 물리 상수 부팅", owner: writer-sci, gazette_owner: writer-sci, reviewers: [rev-style, rev-canon], advisory: [rev-feynman, rev-hawking], sf_themes: [quantum_field, warp_drive], draft_dependsOn: [GATE-2, BR-04], merge_dependsOn: [WU-26, "WU-16:review"], status: todo, revisions: 0 }
+  - { id: WU-17, phase: PHASE-2D, week: 5, part: 4, mode: team_pipelined, title: "4-2. 다종 문명 신화 원형의 우주 공학 알고리즘 번역", owner: writer-myth, gazette_owner: writer-sci, reviewers: [rev-style, rev-canon], advisory: [rev-sagan, rev-feynman], draft_dependsOn: ["WU-16:draft"], merge_dependsOn: ["WU-16:merge", "WU-17:review"], status: todo, revisions: 0 }
+  - { id: WU-18, phase: PHASE-2D, week: 5, part: 4, mode: team_pipelined, title: "4-3. 인공 성계 창세·전면 테라포밍과 태초의 채권자 각성", owner: writer-sci, gazette_owner: writer-sci, reviewers: [rev-style, rev-canon], advisory: [rev-sagan, rev-hawking, rev-feynman], sf_themes: [terraforming, quantum_field, warp_drive], draft_dependsOn: ["WU-17:draft"], merge_dependsOn: ["WU-17:merge", "WU-18:review"], status: todo, revisions: 0 }
+  - { id: WU-19, phase: PHASE-2D, week: 5, part: 4, mode: team_pipelined, title: "4-4. 우주 회수 선고와 다중 창세 연합 결성", owner: writer-myth, gazette_owner: writer-sci, reviewers: [rev-style, rev-canon], advisory: [rev-sagan], draft_dependsOn: ["WU-18:draft"], merge_dependsOn: ["WU-18:merge", "WU-19:review"], status: todo, revisions: 0 }
   - { id: WU-27, phase: PHASE-2D, week: 5, part: 4, mode: team_release, group: release_pack, title: "4부 통합본 및 part4_events.yaml 게임 계약팩", owner: integrator, draft_by: writer-sci, reviewers: [rev-canon], dependsOn: ["WU-16:merge", "WU-17:merge", "WU-18:merge", "WU-19:merge"], status: todo, revisions: 0 }
 
   # --- B. 본편 5부: 열적 사멸을 거스르는 도서관 (PHASE-2E, Week 6) ---
-  - { id: WU-20, phase: PHASE-2E, week: 6, part: 5, mode: team_pipelined, title: "5-1. 열적 사멸 전조와 단일 의식 강제 통합 공세", owner: writer-myth, gazette_owner: writer-sci, reviewers: [rev-style, rev-canon], draft_dependsOn: [WU-27, BR-05], merge_dependsOn: [WU-27, "WU-20:review"], status: todo, revisions: 0 }
-  - { id: WU-21, phase: PHASE-2E, week: 6, part: 5, mode: team_pipelined, title: "5-2. 등기소 기록의 비압축 정보 특이점 증명", owner: writer-sci, gazette_owner: writer-sci, reviewers: [rev-style, rev-canon], draft_dependsOn: ["WU-20:draft"], merge_dependsOn: ["WU-20:merge", "WU-21:review"], status: todo, revisions: 0 }
-  - { id: WU-22, phase: PHASE-2E, week: 6, part: 5, mode: team_pipelined, title: "5-3. 태초의 채권자와의 최종 변론과 신화 씨앗 파종", owner: writer-myth, gazette_owner: writer-sci, reviewers: [rev-style, rev-canon], draft_dependsOn: ["WU-21:draft"], merge_dependsOn: ["WU-21:merge", "WU-22:review"], status: todo, revisions: 0 }
-  - { id: WU-23, phase: PHASE-2E, week: 6, part: 5, mode: team_pipelined, title: "5-4. 차기 우주 시공 개방과 다중 개척 시대 피날레", owner: writer-myth, gazette_owner: writer-sci, reviewers: [rev-style, rev-canon], draft_dependsOn: ["WU-22:draft"], merge_dependsOn: ["WU-22:merge", "WU-23:review"], status: todo, revisions: 0 }
+  - { id: WU-20, phase: PHASE-2E, week: 6, part: 5, mode: team_pipelined, title: "5-1. 열적 사멸 전조와 단일 의식 강제 통합 공세", owner: writer-myth, gazette_owner: writer-sci, reviewers: [rev-style, rev-canon], advisory: [rev-hawking, rev-sagan], draft_dependsOn: [WU-27, BR-05], merge_dependsOn: [WU-27, "WU-20:review"], status: todo, revisions: 0 }
+  - { id: WU-21, phase: PHASE-2E, week: 6, part: 5, mode: team_pipelined, title: "5-2. 등기소 기록의 호킹 정보 특이점과 양자장 비압축 증명", owner: writer-sci, gazette_owner: writer-sci, reviewers: [rev-style, rev-canon], advisory: [rev-hawking, rev-feynman], sf_themes: [quantum_field, warp_drive], draft_dependsOn: ["WU-20:draft"], merge_dependsOn: ["WU-20:merge", "WU-21:review"], status: todo, revisions: 0 }
+  - { id: WU-22, phase: PHASE-2E, week: 6, part: 5, mode: team_pipelined, title: "5-3. 태초의 채권자와의 최종 변론과 신화 씨앗 파종", owner: writer-myth, gazette_owner: writer-sci, reviewers: [rev-style, rev-canon], advisory: [rev-sagan, rev-hawking], draft_dependsOn: ["WU-21:draft"], merge_dependsOn: ["WU-21:merge", "WU-22:review"], status: todo, revisions: 0 }
+  - { id: WU-23, phase: PHASE-2E, week: 6, part: 5, mode: team_pipelined, title: "5-4. 차기 우주 시공 개방과 다중 개척 시대 피날레", owner: writer-myth, gazette_owner: writer-sci, reviewers: [rev-style, rev-canon], advisory: [rev-sagan], draft_dependsOn: ["WU-22:draft"], merge_dependsOn: ["WU-22:merge", "WU-23:review"], status: todo, revisions: 0 }
   - { id: WU-28, phase: PHASE-2E, week: 6, part: 5, mode: team_release, group: release_pack, title: "5부 통합본 및 part5_events.yaml 게임 계약팩", owner: integrator, draft_by: writer-sci, reviewers: [rev-canon], dependsOn: ["WU-20:merge", "WU-21:merge", "WU-22:merge", "WU-23:merge"], status: todo, revisions: 0 }
 
   # --- D. 최종 마스터링 및 출판 빌드 (PHASE-3, Week 7~8) ---
-  - { id: WU-29, phase: PHASE-3, week: 7, mode: team_fanout, group: mastering, title: "5부작 전권 복선 회수·연속성·문체 통일 최종 교정", owner: integrator, reviewers: [rev-style, rev-canon], dependsOn: [WU-28, BR-06], status: todo, revisions: 0 }
+  - { id: WU-29, phase: PHASE-3, week: 7, mode: team_fanout, group: mastering, title: "5부작 전권 복선 회수·연속성·문체 통일 최종 교정", owner: integrator, reviewers: [rev-style, rev-canon], advisory: [rev-sagan, rev-hawking, rev-feynman], dependsOn: [WU-28, BR-06], status: todo, revisions: 0 }
   - { id: WU-30, phase: PHASE-3, week: 8, mode: sequential_2agent, group: mastering, title: "출판 다중 빌드(EPUB/PDF/Web) 및 게임 하네스 최종 인계", owner: integrator, reviewers: [lead-orch], dependsOn: [GATE-3], status: todo, revisions: 0 }

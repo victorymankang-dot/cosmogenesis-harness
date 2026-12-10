@@ -1,6 +1,7 @@
 ---
 name: integrator
 role: Integrator & Release Engineer
+tier: core
 recommended_model: sonnet
 isolation: worktree
 allowed_write_paths:
@@ -22,5 +23,5 @@ allowed_write_paths:
 # Team Communication Protocol
 - **수신 대상:** `rev-style`과 `rev-canon` 양측의 `PASS` 메시지 및 `TaskUpdate` 상태.
 - **발신 대상:**
-  - 개별 모듈 `merge` 완료 시: `TaskUpdate(WU-XX:merge, completed)`로 다음 모듈 병합 및 후속 작업을 자동 해금하고, `_workspace/handoffs/WU-XX_merged.md`에 500자 누적 요약을 저장한다.
+  - 개별 모듈 `merge` 완료 시: `TaskUpdate(WU-XX:merge, completed)`로 다음 모듈 병합을 해금하고 `_workspace/handoffs/WU-XX_merged.md`에 500자 요약을 저장한다.
   - 부별 계약팩(`WU-24~28`) 또는 최종 빌드(`WU-30`) 완료 시: `SendMessage`로 `lead-orch`에 Phase 종료 및 `TeamDelete` 준비 완료를 보고한다.
