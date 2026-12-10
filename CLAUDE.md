@@ -1,4 +1,4 @@
-# CLAUDE.md — Cosmogenesis Publishing Harness v2.2 (Session Pointer, 4-Layer Transfer & Specialist Reviewer Subagents)
+# CLAUDE.md — Cosmogenesis Publishing Harness v2.3 (First-Principles Reframing, 4-Layer Transfer & 10-Agent Roster)
 
 이 파일은 Claude Code와 Google Antigravity가 동일한 단일 진실 공급원(Single Source of Truth)을 공유하며, **영구 템플릿(`.claude/agents/`)과 런타임 세션 팀(`TeamCreate` → `AgentTool`)을 분리 운용**하기 위한 루트 포인터입니다.
 
@@ -9,7 +9,7 @@
 
 1. **영속 핸드오프 로드:** `_workspace/handoff_latest.md`를 읽어 직전 세션의 `active_phase`, `last_completed_wu`, `open_blockers`, `next_entry_action`을 확인한다.
 2. **전역 불변 규칙 및 보드 로드:** `.agent/rules/global_invariants.md`, `ops/board.yaml`, `ops/story_state.json`을 읽는다.
-3. **Drift 5대 사전 감사 실행:** `_workspace/drift_checklist.md`의 5개 항목(보드-상태 불일치, `결어긋남` 용어 누락, 스키마 검증, 미해결 `REVISE >= 2`, 잔존 고아 팀/워크트리)을 점검한다.
+3. **Drift 6대 사전 감사 실행:** `_workspace/drift_checklist.md`의 6개 항목(보드-상태 정합성, `결어긋남` 용어 및 `니콜` 인물명 통일, Quantum Woo/유사과학 차단, 스키마 검증, 미해결 `REVISE >= 2`, 잔존 고아 팀/워크트리)을 점검한다.
 4. **리더(이벤트 루프) 기동:** `.claude/agents/lead-orch.md`를 로드해 현재 Phase의 실행 모드를 결정한다.
    - `WU-01`, `WU-30` (2인 단순 생성-검증): 팀 미생성, 순차 호출로 경량 실행.
    - 3인 이상 협업 Phase (`PHASE-1`, `PHASE-2A~2E`, `PHASE-3`): **`TeamCreate`**로 팀 메타데이터를 생성한 뒤, 코어 팀원을 **`AgentTool`**로 개별 스폰한다.
@@ -33,11 +33,11 @@
 | 에이전트 (`name`) | 영구 템플릿 경로 | 권장 `model` | `isolation` | 핵심 역할 |
 | :--- | :--- | :---: | :---: | :--- |
 | `lead-orch` | `.claude/agents/lead-orch.md` | `opus` | `worktree` | 이벤트 루프 오케스트레이터 (`TeamCreate`/`TaskCreate`/`TeamDelete`, 에스컬레이션) |
-| `lore-res` | `.claude/agents/lore-res.md` | `sonnet` | `worktree` | 집필 1주 선행 리서치팩(`BR-01~06`) 독립 팬아웃 공급 |
-| `writer-myth` | `.claude/agents/writer-myth.md` | `opus` | `worktree` | 트랙 A(서사·신화·캐릭터 11모듈) 집필 및 `_workspace/handoffs/` 인계 |
-| `writer-sci` | `.claude/agents/writer-sci.md` | `sonnet` | `worktree` | 트랙 B(하드SF·**인터스텔라 행성 개척/테라포밍·양자장·워프 드라이브**·풍자 9모듈) + 전 모듈 등기소 공보·계약 초안 |
-| `rev-style` | `.claude/agents/rev-style.md` | `opus` | `worktree` | 문체·서사·독자경험 총괄 리뷰 (`rev-sagan` 자문 통합) |
-| `rev-canon` | `.claude/agents/rev-canon.md` | `sonnet` | `worktree` | 설정·물리·`결어긋남` 용어·계약 스키마 총괄 리뷰 (`rev-hawking`, `rev-feynman`, `rev-sagan` 자문 통합) |
+| `lore-res` | `.claude/agents/lore-res.md` | `sonnet` | `worktree` | 집필 1주 선행 리서치팩(`BR-01~06`: 구전 ECC·정보물리·제조 스케일링·하드SF) 독립 팬아웃 공급 |
+| `writer-myth` | `.claude/agents/writer-myth.md` | `opus` | `worktree` | 트랙 A(니콜·카엘 중심 역설계·구전 ECC·규제 해킹·현장 빌더 서사 11모듈) 집필 |
+| `writer-sci` | `.claude/agents/writer-sci.md` | `sonnet` | `worktree` | 트랙 B(노에시스·42-델타 중심 **테라포밍·양자장(정보물리)·워프 드라이브·제조 스케일링** 9모듈) + 전 모듈 공보·계약 초안 |
+| `rev-style` | `.claude/agents/rev-style.md` | `opus` | `worktree` | 문체·서사·빌더 톤·풍자 리듬 총괄 리뷰 (`rev-sagan` 자문 통합) |
+| `rev-canon` | `.claude/agents/rev-canon.md` | `sonnet` | `worktree` | 12인 인물·물리·`결어긋남` 용어·계약 스키마 총괄 리뷰 (`rev-hawking`, `rev-feynman`, `rev-sagan` 자문 통합) |
 | `integrator` | `.claude/agents/integrator.md` | `sonnet` | `worktree` | 순차 병합(`merge`), 문체 단일화, 부별 계약팩 릴리스, 출판 빌드 |
 
 ### 3.2 리뷰어 산하 과학 자문 서브에이전트 3인 (`.claude/agents/`)
@@ -46,21 +46,13 @@
 | 서브에이전트 (`name`) | 영구 템플릿 경로 | 권장 `model` | 상위 리뷰어 | 전담 감사 영역 |
 | :--- | :--- | :---: | :---: | :--- |
 | `rev-sagan` | `.claude/agents/rev-sagan.md` | `sonnet` *(클라이맥스 `opus` 승격 가능)* | `rev-style` + `rev-canon` | 『코스모스』적 경이와 인문적 시선, 외계생물학·행성 개척·테라포밍 생태 정합성, 인간중심주의 탈피 |
-| `rev-hawking` | `.claude/agents/rev-hawking.md` | `sonnet` *(클라이맥스 `opus` 승격 가능)* | `rev-canon` | 일반상대성 이론, 블랙홀·사건의 지평선·중력 시간 지연, 워프 드라이브 시공 곡률, 열역학·정보 역설 |
-| `rev-feynman` | `.claude/agents/rev-feynman.md` | `sonnet` *(클라이맥스 `opus` 승격 가능)* | `rev-canon` | 양자장(QFT)·경로적분·`결어긋남` 정밀도, 제1원리 직관성, 유사과학('화물 숭배 과학') 차단 |
+| `rev-hawking` | `.claude/agents/rev-hawking.md` | `sonnet` *(클라이맥스 `opus` 승격 가능)* | `rev-canon` | 일반상대성 이론, 블랙홀·사건의 지평선·중력 시간 지연·시간 차익 제조전, 워프 계량·인과율, 열역학·정보 역설 |
+| `rev-feynman` | `.claude/agents/rev-feynman.md` | `sonnet` *(클라이맥스 `opus` 승격 가능)* | `rev-canon` | 양자장(QFT)·정보물리·`결어긋남` 정밀도, 제1원리 공학 실증 원칙, Quantum Woo 및 테크노바블('화물 숭배 과학') 차단 |
 
 ---
 
-## 4. 세션 종료 및 Phase 전환 체크리스트 (Mandatory Teardown)
-1. `_workspace/handoffs/`의 미처리 핸드오프(서브에이전트 메모 포함)가 없는지 확인하고 `ops/board.yaml`, `ops/story_state.json`을 커밋한다.
-2. `_workspace/handoff_latest.md`에 완료 작업, 미해결 블로커, 다음 Phase 진입 지점을 갱신한다.
-3. `_workspace/drift_checklist.md` 최종 점검 후 **`TeamDelete`**로 현재 Phase의 런타임 팀 인스턴스를 소멸시킨다.
-4. 편집장 게이트(`GATE-1 ~ GATE-4`) 도달 시 승인 전까지 다음 Phase의 `TeamCreate`를 보류한다.
-
----
-
-## 5. 핵심 불변 제약
-- **쓰기 경로 격리:** 각 에이전트·서브에이전트는 자기 템플릿의 `allowed_write_paths` 내부 파일만 수정한다.
-- **브랜치 규칙:** `main` 직접 푸시 금지. 반드시 `wu/<id>-<slug>` 브랜치와 `isolation: "worktree"`를 사용한다.
-- **용어 통일:** `decoherence`는 모든 산출물에서 반드시 **`결어긋남`**으로 표기한다.
-- **수정 루프 상한:** 단일 작업(`WU-*`)의 `REVISE` 수정은 최대 2회(`max_revisions: 2`)로 제한하고, 초과 시 즉시 `escalated` 처리한다.
+## 4. 핵심 불변 제약 (v2.3 리프레이밍 포함)
+- **제1원리 공학·규제 해킹 우선 원칙:** 물리 법칙 외의 모든 제약(관료 약관, 정치적 금기, 독점 관습)은 협상·우회·해킹 대상이며, 갈등 해결 시 법정 변론보다 제1원리 공학 실증과 제조 스케일링 돌파를 우선한다.
+- **Quantum Woo 및 신비주의 금지:** "의식이 현실을 굳힌다"는 모호한 표현을 쓰지 않고, 고밀도 정보 처리·네겐트로피 소산에 의한 국소 양자장 진공 위상 고정으로 서술한다. 고대 신화는 구전 오류 정정 부호(ECC)로 다룬다.
+- **인물 및 용어 불변:** `CHAR-01`은 **`니콜(Nicole)`**로 고정하며, `decoherence`는 모든 산출물에서 반드시 **`결어긋남`**으로 표기한다.
+- **쓰기 경로·브랜치 격리 및 수정 상한:** 각 에이전트는 `allowed_write_paths` 내부만 수정하고 `main` 직접 푸시를 금지한다(`wu/<id>-<slug>` + `isolation: "worktree"`). 단일 작업 수정은 최대 2회(`max_revisions: 2`)로 제한한다.
