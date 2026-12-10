@@ -216,6 +216,12 @@
 | 26 | `canonical_terminology.myth_protocol_definition` 선택 필드 추가 | 호환(추가) | v2.3 구전 ECC |
 | 27 | 문명 ID 정렬: `CIV-HUMAN-RIM`→`CIV-RIM-FED`, `CIV-DEEPTIME`→`CIV-DEEP-TIME`, `CIV-POLYGEN`→`CIV-POLY-GENESIS` | 문서(어휘) | v2.3 정전 |
 
+### 7C. 프랙털 확장 (`civilization_relations` 선택 필드, 버전 표기 유지)
+
+| # | 변경 | 호환성 | 근거 |
+| :- | :- | :- | :- |
+| 28 | `civilization_relations[].coalition_governance_tier` 선택 필드 추가. 값: `terrestrial_bloc`, `system_charter`, `rim_federation`, `open_genesis_alliance`, `whole_spacetime_coalition` | 비파괴(선택 필드, 기존 계약 그대로 유효) | 확장 문서 §5, 결정 G1-060 |
+
 ## 8. `[GATE-1 결정 필요]` 목록
 
 | ID | 결정 사항 | 제안 |
