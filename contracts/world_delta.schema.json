@@ -403,7 +403,7 @@
         "uncollapsed_fluctuation",
         "standard_vacuum",
         "tuned_symmetry",
-        "casimir_harvest"
+        "casimir_cavity"
       ],
       "description": "양자장 체제 (lore_bible §1.4-B, v2.2 추가)"
     },
