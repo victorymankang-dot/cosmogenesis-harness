@@ -110,279 +110,285 @@
  },
  "style": {
   "path": "lore/style_guide.md",
-  "sha": "37c72bcdac6f17d7",
-  "tokens": 21931,
+  "sha": "9d6b4b6871ea19bc",
+  "tokens": 23375,
   "sections": {
    "root/0": {
     "title": "문체 가이드 (`lore/style_guide.md`)",
     "start": 1,
-    "end": 684,
-    "tokens": 21931
+    "end": 717,
+    "tokens": 23375
    },
    "0": {
     "title": "0. 한 장 요약 (집필 전 확인 카드)",
     "start": 15,
-    "end": 31,
-    "tokens": 605
+    "end": 32,
+    "tokens": 658
    },
    "1": {
     "title": "1. 목소리와 어조 (Voice & Tone)",
-    "start": 32,
-    "end": 149,
-    "tokens": 4116
+    "start": 33,
+    "end": 174,
+    "tokens": 5288
    },
    "1.1": {
     "title": "1.1 기본 서술자",
-    "start": 34,
-    "end": 43,
+    "start": 35,
+    "end": 44,
     "tokens": 368
    },
    "1.2": {
     "title": "1.2 시점과 시제",
-    "start": 44,
-    "end": 61,
+    "start": 45,
+    "end": 62,
     "tokens": 1015
    },
    "1.3": {
     "title": "1.3 문체 등급과 높임법",
-    "start": 62,
-    "end": 73,
+    "start": 63,
+    "end": 74,
     "tokens": 396
    },
    "1.4": {
     "title": "1.4 문장 호흡",
-    "start": 74,
-    "end": 82,
+    "start": 75,
+    "end": 83,
     "tokens": 277
    },
    "1.5": {
     "title": "1.5 트랙별 변주: 하나의 목소리, 두 개의 밀도",
-    "start": 83,
-    "end": 149,
-    "tokens": 2045
+    "start": 84,
+    "end": 148,
+    "tokens": 2044
    },
    "1.5.1": {
     "title": "1.5.1 트랙 A 예시",
-    "start": 100,
-    "end": 117,
+    "start": 101,
+    "end": 118,
     "tokens": 511
    },
    "1.5.2": {
     "title": "1.5.2 트랙 B 예시",
-    "start": 118,
-    "end": 139,
+    "start": 119,
+    "end": 140,
     "tokens": 540
    },
    "1.5.3": {
     "title": "1.5.3 이음매 규칙 (트랙 경계)",
-    "start": 140,
-    "end": 149,
-    "tokens": 304
+    "start": 141,
+    "end": 148,
+    "tokens": 303
+   },
+   "1.6": {
+    "title": "1.6 논픽션 내레이션 렌즈 (Bodanis 샘플링, G1-072)",
+    "start": 149,
+    "end": 174,
+    "tokens": 1172
    },
    "2": {
     "title": "2. 용어와 표기 (Terminology & Notation)",
-    "start": 150,
-    "end": 280,
+    "start": 175,
+    "end": 305,
     "tokens": 4763
    },
    "2.1": {
     "title": "2.1 용어집",
-    "start": 152,
-    "end": 186,
+    "start": 177,
+    "end": 211,
     "tokens": 1271
    },
    "2.2": {
     "title": "2.2 영어 병기",
-    "start": 187,
-    "end": 193,
+    "start": 212,
+    "end": 218,
     "tokens": 192
    },
    "2.3": {
     "title": "2.3 코드·ID 노출 규칙",
-    "start": 194,
-    "end": 227,
+    "start": 219,
+    "end": 252,
     "tokens": 1392
    },
    "2.4": {
     "title": "2.4 Tier 1~5와 수량 표현",
-    "start": 228,
-    "end": 242,
+    "start": 253,
+    "end": 267,
     "tokens": 373
    },
    "2.5": {
     "title": "2.5 숫자와 단위",
-    "start": 243,
-    "end": 254,
+    "start": 268,
+    "end": 279,
     "tokens": 595
    },
    "2.6": {
     "title": "2.6 수식",
-    "start": 255,
-    "end": 261,
+    "start": 280,
+    "end": 286,
     "tokens": 183
    },
    "2.7": {
     "title": "2.7 외래어·고유명사",
-    "start": 262,
-    "end": 269,
+    "start": 287,
+    "end": 294,
     "tokens": 265
    },
    "2.8": {
     "title": "2.8 신화 원전 인용",
-    "start": 270,
-    "end": 280,
+    "start": 295,
+    "end": 305,
     "tokens": 471
    },
    "3": {
     "title": "3. 사실과 SF의 신호 (Fact vs SF Signalling)",
-    "start": 281,
-    "end": 313,
+    "start": 306,
+    "end": 338,
     "tokens": 999
    },
    "3.1": {
     "title": "3.1 세 개의 층",
-    "start": 285,
-    "end": 292,
+    "start": 310,
+    "end": 317,
     "tokens": 273
    },
    "3.2": {
     "title": "3.2 규칙",
-    "start": 293,
-    "end": 302,
+    "start": 318,
+    "end": 327,
     "tokens": 420
    },
    "3.3": {
     "title": "3.3 각주 정책",
-    "start": 303,
-    "end": 313,
+    "start": 328,
+    "end": 338,
     "tokens": 224
    },
    "4": {
     "title": "4. 인물 목소리 시트 (Character Voice Sheets)",
-    "start": 314,
-    "end": 422,
+    "start": 339,
+    "end": 447,
     "tokens": 3671
    },
    "4.1": {
     "title": "4.1 니콜 (`CHAR-01`) — 신화고고학자 겸 우주 등기 법무관",
-    "start": 318,
-    "end": 333,
+    "start": 343,
+    "end": 358,
     "tokens": 447
    },
    "4.2": {
     "title": "4.2 노에시스 (`CHAR-02`) — 사유형 비국소 AI",
-    "start": 334,
-    "end": 345,
+    "start": 359,
+    "end": 370,
     "tokens": 493
    },
    "4.3": {
     "title": "4.3 감사관 42-델타 (`CHAR-03`) — 범은하 인과 등기소 파견관",
-    "start": 346,
-    "end": 362,
+    "start": 371,
+    "end": 387,
     "tokens": 629
    },
    "4.4": {
     "title": "4.4 카엘 (`CHAR-04`) — 시간 난민 출신 변방 개척자",
-    "start": 363,
-    "end": 376,
+    "start": 388,
+    "end": 401,
     "tokens": 530
    },
    "4.5": {
     "title": "4.5 조연·집단의 목소리",
-    "start": 377,
-    "end": 384,
+    "start": 402,
+    "end": 409,
     "tokens": 600
    },
    "4.6": {
     "title": "4.6 〈범은하 인과 등기소 공보〉 형식",
-    "start": 385,
-    "end": 422,
+    "start": 410,
+    "end": 447,
     "tokens": 879
    },
    "5": {
     "title": "5. 금지 표현 목록 (AI 상투어·번역투)",
-    "start": 423,
-    "end": 462,
+    "start": 448,
+    "end": 487,
     "tokens": 830
    },
    "5.1": {
     "title": "5.1 AI 상투어·클리셰",
-    "start": 427,
-    "end": 436,
+    "start": 452,
+    "end": 461,
     "tokens": 394
    },
    "5.2": {
     "title": "5.2 번역투",
-    "start": 437,
-    "end": 454,
+    "start": 462,
+    "end": 479,
     "tokens": 225
    },
    "5.3": {
     "title": "5.3 금지 용어",
-    "start": 455,
-    "end": 462,
+    "start": 480,
+    "end": 487,
     "tokens": 132
    },
    "6": {
     "title": "6. 모듈 원고 형식 (Manuscript Format)",
-    "start": 463,
-    "end": 574,
+    "start": 488,
+    "end": 599,
     "tokens": 2355
    },
    "6.1": {
     "title": "6.1 경로와 파일",
-    "start": 465,
-    "end": 471,
+    "start": 490,
+    "end": 496,
     "tokens": 117
    },
    "6.2": {
     "title": "6.2 파일 구조",
-    "start": 472,
-    "end": 495,
+    "start": 497,
+    "end": 520,
     "tokens": 234
    },
    "6.3": {
     "title": "6.3 프런트매터 필드",
-    "start": 496,
-    "end": 542,
+    "start": 521,
+    "end": 567,
     "tokens": 1424
    },
    "6.4": {
     "title": "6.4 씬 비트",
-    "start": 543,
-    "end": 558,
+    "start": 568,
+    "end": 583,
     "tokens": 291
    },
    "6.5": {
     "title": "6.5 분량",
-    "start": 559,
-    "end": 574,
+    "start": 584,
+    "end": 599,
     "tokens": 272
    },
    "7": {
     "title": "7. `rev-style` 체크리스트",
-    "start": 575,
-    "end": 658,
-    "tokens": 2496
+    "start": 600,
+    "end": 691,
+    "tokens": 2715
    },
    "8": {
     "title": "8. 미결 사항 (GATE-1 편집장 결정 요청)",
-    "start": 659,
-    "end": 684,
+    "start": 692,
+    "end": 717,
     "tokens": 1650
    }
   }
  },
  "treatment": {
   "path": "lore/master_treatment.md",
-  "sha": "bff88ad167b0a824",
-  "tokens": 50061,
+  "sha": "5960a6660d011964",
+  "tokens": 50144,
   "sections": {
    "root/0": {
     "title": "5부작 마스터 트리트먼트 및 20모듈 비트시트 (`lore/master_treatment.md`)",
     "start": 1,
-    "end": 975,
-    "tokens": 50061
+    "end": 976,
+    "tokens": 50144
    },
    "0": {
     "title": "0. 한 장 요약",
@@ -465,313 +471,313 @@
    "3": {
     "title": "3. 20모듈 비트시트 (WU-04 ~ WU-23)",
     "start": 175,
-    "end": 612,
-    "tokens": 24206
+    "end": 613,
+    "tokens": 24289
    },
    "3.0": {
     "title": "3.0 공통 규칙 (모든 모듈에 적용)",
     "start": 177,
-    "end": 191,
-    "tokens": 821
+    "end": 192,
+    "tokens": 904
    },
    "part1": {
     "title": "1부 「만료된 창세의 청구서」",
-    "start": 192,
-    "end": 276,
+    "start": 193,
+    "end": 277,
     "tokens": 5939
    },
    "WU-04": {
     "title": "WU-04 「1-1. 태양계 점유 만료 고지서와 니콜의 구전 ECC 신화 코드 해독」",
-    "start": 194,
-    "end": 213,
+    "start": 195,
+    "end": 214,
     "tokens": 1299
    },
    "WU-05": {
     "title": "WU-05 「1-2. 감사관 42-델타 접견, 노에시스의 아광속 워프 셸 및 자가복제 제조선 설계」",
-    "start": 214,
-    "end": 234,
+    "start": 215,
+    "end": 235,
     "tokens": 1276
    },
    "WU-06": {
     "title": "WU-06 「1-3. 첫 성간 얽힘 앵커 도약과 정보물리 결어긋남 닻 안정화 위기」",
-    "start": 235,
-    "end": 253,
+    "start": 236,
+    "end": 254,
     "tokens": 896
    },
    "WU-07": {
     "title": "WU-07 「1-4. 결어긋남 닻 10배 양산 배치 규제 해킹과 프록시마 임시 등기·테라포밍 0단계 착수」",
-    "start": 254,
-    "end": 276,
+    "start": 255,
+    "end": 277,
     "tokens": 2453
    },
    "part2": {
     "title": "2부 「암흑의 숲의 폐허에서」",
-    "start": 277,
-    "end": 357,
+    "start": 278,
+    "end": 358,
     "tokens": 3741
    },
    "WU-08": {
     "title": "WU-08 「2-1. 암흑의 숲 묘지 성역과 아르카 공명체 세븐 생태 조우」",
-    "start": 279,
-    "end": 298,
+    "start": 280,
+    "end": 299,
     "tokens": 816
    },
    "WU-09": {
     "title": "WU-09 「2-2. 발렌스 제독의 선제 말살 명령과 니콜의 내부 역설계 저항」",
-    "start": 299,
-    "end": 317,
+    "start": 300,
+    "end": 318,
     "tokens": 1000
    },
    "WU-10": {
     "title": "WU-10 「2-3. 비대칭 센서·연산망 프로토콜 핸드셰이크와 네겐트로피 수율 제1원리 실증」",
-    "start": 318,
-    "end": 336,
+    "start": 319,
+    "end": 337,
     "tokens": 818
    },
    "WU-11": {
     "title": "WU-11 「2-4. 암흑의 숲 공학적 파산 입증과 공생 테라포밍 프로토콜 가동」",
-    "start": 337,
-    "end": 357,
+    "start": 338,
+    "end": 358,
     "tokens": 1092
    },
    "part3": {
     "title": "3부 「시간의 환율」",
-    "start": 358,
-    "end": 446,
+    "start": 359,
+    "end": 447,
     "tokens": 5012
    },
    "WU-12": {
     "title": "WU-12 「3-1. 마르쿠스 크론의 블랙홀 심시간 의회와 웜홀 노드 시간 식민지화」",
-    "start": 360,
-    "end": 382,
+    "start": 361,
+    "end": 383,
     "tokens": 1246
    },
    "WU-13": {
     "title": "WU-13 「3-2. 카엘의 변방 궤도 공장 반복 설계(Rapid Iteration)와 세라 린 합류」",
-    "start": 383,
-    "end": 403,
+    "start": 384,
+    "end": 404,
     "tokens": 1237
    },
    "WU-14": {
     "title": "WU-14 「3-3. 시간 환율 역전 설계와 제조 속도전 기반 크로노스 금융 쿠데타」",
-    "start": 404,
-    "end": 425,
+    "start": 405,
+    "end": 426,
     "tokens": 1534
    },
    "WU-15": {
     "title": "WU-15 「3-4. 성간 통치권 해방과 탈중앙 행성 지분 시장 개방」",
-    "start": 426,
-    "end": 446,
+    "start": 427,
+    "end": 447,
     "tokens": 984
    },
    "part4": {
     "title": "4부 「신들의 오픈소스」",
-    "start": 447,
-    "end": 528,
+    "start": 448,
+    "end": 529,
     "tokens": 3988
    },
    "WU-16": {
     "title": "WU-16 「4-1. 미결어긋남 경계 앵커 선행 투하와 독점 물리 OS 역설계 착수」",
-    "start": 449,
-    "end": 468,
+    "start": 450,
+    "end": 469,
     "tokens": 923
    },
    "WU-17": {
     "title": "WU-17 「4-2. 다종 문명 ECC 신화 커널 결합과 아리아 세대의 물리 상수 패치」",
-    "start": 469,
-    "end": 486,
+    "start": 470,
+    "end": 487,
     "tokens": 1170
    },
    "WU-18": {
     "title": "WU-18 「4-3. 최초의 오픈소스 우주 포크(Fork) 성계 창세와 태초의 채권자 각성」",
-    "start": 487,
-    "end": 506,
+    "start": 488,
+    "end": 507,
     "tokens": 873
    },
    "WU-19": {
     "title": "WU-19 「4-4. 우주 회수 선고와 다중 창세 오픈소스 연합 결성」",
-    "start": 507,
-    "end": 528,
+    "start": 508,
+    "end": 529,
     "tokens": 1009
    },
    "part5": {
     "title": "5부 「열적 사멸을 거스르는 도서관」",
-    "start": 529,
-    "end": 612,
+    "start": 530,
+    "end": 613,
     "tokens": 4688
    },
    "WU-20": {
     "title": "WU-20 「5-1. 열적 사멸 전조와 태초의 채권자 단일 의식 강제 통합 공세」",
-    "start": 531,
-    "end": 550,
+    "start": 532,
+    "end": 551,
     "tokens": 1131
    },
    "WU-21": {
     "title": "WU-21 「5-2. 오메가-0 중앙 원장 해방과 전 은하 아카이브 엔트로피 역전 시드 컴파일」",
-    "start": 551,
-    "end": 570,
+    "start": 552,
+    "end": 571,
     "tokens": 1184
    },
    "WU-22": {
     "title": "WU-22 「5-3. 차기 시공 선제 실증 부팅: 단일 통합 대비 다중 개척의 열역학적 우월성 입증」",
-    "start": 571,
-    "end": 592,
+    "start": 572,
+    "end": 593,
     "tokens": 1184
    },
    "WU-23": {
     "title": "WU-23 「5-4. 아리아 세대의 차기 우주 시공 개방과 영원한 다중 개척 시대 피날레」",
-    "start": 593,
-    "end": 612,
+    "start": 594,
+    "end": 613,
     "tokens": 1171
    },
    "4": {
     "title": "4. 서사 결정 사항 (GATE-1 상정안)",
-    "start": 613,
-    "end": 693,
+    "start": 614,
+    "end": 694,
     "tokens": 4856
    },
    "4.1": {
     "title": "4.1 Q2 — 성간 이동 수단 — **결정 완료(GATE-1 V-1, 정전 v1.3 §1.4-C 반영)**",
-    "start": 615,
-    "end": 621,
+    "start": 616,
+    "end": 622,
     "tokens": 670
    },
    "4.2": {
     "title": "4.2 Q7 — 타임라인 기준 연도 `[제안 — GATE-1 결정 필요]` (문체 가이드 §8 Q8과 연동)",
-    "start": 622,
-    "end": 637,
+    "start": 623,
+    "end": 638,
     "tokens": 586
    },
    "4.3": {
     "title": "4.3 Q9 — 로고스 1호와 노에시스의 거처 `[제안 — GATE-1 결정 필요]` (문체 가이드 §8 Q13)",
-    "start": 638,
-    "end": 642,
+    "start": 639,
+    "end": 643,
     "tokens": 378
    },
    "4.4": {
     "title": "4.4 Q12 — 성계 번호 정책 — **해소(WU-03 rev1 정렬)**",
-    "start": 643,
-    "end": 647,
+    "start": 644,
+    "end": 648,
     "tokens": 215
    },
    "4.5": {
     "title": "4.5 Q10 — 1부 σ_d 부팅 경로 `[제안 — GATE-1 결정 필요]` (WU-03 D-10과 동일)",
-    "start": 648,
-    "end": 650,
+    "start": 649,
+    "end": 651,
     "tokens": 118
    },
    "4.6": {
     "title": "4.6 WU-03 의존 항목 (스키마·용어) — 1.1.0-rc.1 반영 현황",
-    "start": 651,
-    "end": 664,
+    "start": 652,
+    "end": 665,
     "tokens": 492
    },
    "4.7": {
     "title": "4.7 신화 원전 정확도 — lore-res 정오표용 (rev2 유지)",
-    "start": 665,
-    "end": 674,
+    "start": 666,
+    "end": 675,
     "tokens": 384
    },
    "4.8": {
     "title": "4.8 GATE-1 상정 소결정",
-    "start": 675,
-    "end": 693,
+    "start": 676,
+    "end": 694,
     "tokens": 1995
    },
    "5": {
     "title": "5. 연속성 표 (부 종료 시 `ops/story_state.json` 기대값, 형식 0.5.0)",
-    "start": 694,
-    "end": 786,
+    "start": 695,
+    "end": 787,
     "tokens": 2070
    },
    "5.1": {
     "title": "5.1 전역 필드",
-    "start": 696,
-    "end": 705,
+    "start": 697,
+    "end": 706,
     "tokens": 128
    },
    "5.2": {
     "title": "5.2 등기 성계 (`registered_systems`; 선택 필드 `quantum_field_regime`·`warp_corridor_sta",
-    "start": 706,
-    "end": 729,
+    "start": 707,
+    "end": 730,
     "tokens": 481
    },
    "5.3": {
     "title": "5.3 앵커 캐릭터 (`anchor_characters`)",
-    "start": 730,
-    "end": 741,
+    "start": 731,
+    "end": 742,
     "tokens": 277
    },
    "5.4": {
     "title": "5.4 확장 인물 (`supporting_characters`)",
-    "start": 742,
-    "end": 754,
+    "start": 743,
+    "end": 755,
     "tokens": 371
    },
    "5.5": {
     "title": "5.5 조약·시장 규칙 상태",
-    "start": 755,
-    "end": 764,
+    "start": 756,
+    "end": 765,
     "tokens": 234
    },
    "5.6": {
     "title": "5.6 고유 시간 장부 (`proper_time_delta_years` 누계) `[제안]`",
-    "start": 765,
-    "end": 786,
+    "start": 766,
+    "end": 787,
     "tokens": 551
    },
    "6": {
     "title": "6. 정전과의 긴장 목록 (rev-canon 확인용)",
-    "start": 787,
-    "end": 817,
+    "start": 788,
+    "end": 818,
     "tokens": 1139
    },
    "7": {
     "title": "7. 공보 델타 검증 (rev4)",
-    "start": 818,
-    "end": 827,
+    "start": 819,
+    "end": 828,
     "tokens": 481
    },
    "8": {
     "title": "8. 집필 체크리스트 (모듈 착수 전 1분 점검)",
-    "start": 828,
-    "end": 843,
+    "start": 829,
+    "end": 844,
     "tokens": 515
    },
    "9": {
     "title": "9. 프랙털·지정학 척추 (Fractal & Geopolitical Spine)",
-    "start": 844,
-    "end": 975,
+    "start": 845,
+    "end": 976,
     "tokens": 6791
    },
    "9.1": {
     "title": "9.1 프랙털 불변식 `[제안]`",
-    "start": 848,
-    "end": 863,
+    "start": 849,
+    "end": 864,
     "tokens": 931
    },
    "9.2": {
     "title": "9.2 1부 지구 블록 대립 — 구명정 분리와 경쟁 컨소시엄 `[제안 — GATE-1 결정 필요]` (S-1·S-2·S-3·S-4)",
-    "start": 864,
-    "end": 890,
+    "start": 865,
+    "end": 891,
     "tokens": 1984
    },
    "9.3": {
     "title": "9.3 모듈 척추표 (WU-04 ~ WU-23)",
-    "start": 891,
-    "end": 926,
+    "start": 892,
+    "end": 927,
     "tokens": 1475
    },
    "9.4": {
     "title": "9.4 전 시공 연합 헌장 (5-4) `[제안 — GATE-1 결정 필요]` (S-6)",
-    "start": 927,
-    "end": 948,
+    "start": 928,
+    "end": 949,
     "tokens": 835
    },
    "9.5": {
     "title": "9.5 확장 문서와 정전의 충돌 처리",
-    "start": 949,
-    "end": 975,
+    "start": 950,
+    "end": 976,
     "tokens": 1436
    }
   }

@@ -22,12 +22,12 @@ unit_story: &unit_story
 roles:
   writer-myth:
     sections: [*canon_core, bible#2, *unit_story,
-               style#0, style#1.1, style#1.2, style#1.3, style#1.4, style#1.5.1, style#1.5.3,
+               style#0, style#1.1, style#1.2, style#1.3, style#1.4, style#1.5.1, style#1.5.3, style#1.6,
                style#2.1, style#2.8, style#3, style#4, style#5, style#6]
     full_read_baseline: [.claude/agents/writer-myth.md, lore/lore_bible.md, lore/style_guide.md, lore/master_treatment.md]
   writer-sci:
     sections: [*canon_core, bible#1.4, bible#1.5, bible#5, *unit_story,
-               style#0, style#1.2, style#1.5.2, style#1.5.3, style#2.1, style#2.3, style#2.4, style#2.5,
+               style#0, style#1.2, style#1.5.2, style#1.5.3, style#1.6, style#2.1, style#2.3, style#2.4, style#2.5,
                style#3, style#4.6, style#5, style#6, spec#3, spec#5]
     full_read_baseline: [.claude/agents/writer-sci.md, lore/lore_bible.md, lore/style_guide.md, lore/master_treatment.md,
                          contracts/CONTRACT_SPEC.md, contracts/world_delta.schema.json]
@@ -36,7 +36,7 @@ roles:
     full_read_baseline: [.claude/agents/rev-style.md, lore/lore_bible.md, lore/style_guide.md, lore/master_treatment.md,
                          lore/audience_profile.md]
   rev-canon:
-    sections: [*canon_core, bible#1.4, bible#1.5, bible#2, bible#5, *unit_story, treatment#5, spec#3, spec#5]
+    sections: [*canon_core, bible#1.4, bible#1.5, bible#2, bible#5, *unit_story, treatment#5, style#1.6, spec#3, spec#5]
     full_read_baseline: [.claude/agents/rev-canon.md, lore/lore_bible.md, lore/master_treatment.md,
                          contracts/CONTRACT_SPEC.md, contracts/world_delta.schema.json]
   rev-sagan:
@@ -52,7 +52,7 @@ roles:
     sections: [invariants#1, bible#1.1, bible#1.2, bible#1.4.B, bible#5, treatment#@WU]
     full_read_baseline: [.claude/agents/rev-feynman.md, lore/lore_bible.md, lore/master_treatment.md]
   integrator:
-    sections: [invariants#2, bible#4, treatment#@WU, treatment#5, style#4.6, style#6, spec#3, spec#4, spec#5]
+    sections: [invariants#2, bible#4, treatment#@WU, treatment#5, style#1.6, style#4.6, style#6, spec#3, spec#4, spec#5]
     full_read_baseline: [.claude/agents/integrator.md, lore/style_guide.md, lore/master_treatment.md,
                          contracts/CONTRACT_SPEC.md, contracts/world_delta.schema.json]
   lore-res:

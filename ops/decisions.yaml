@@ -134,3 +134,5 @@ decisions:
      title: 1부 양자장 이상 복선, ruling: "PRX 성계 regime은 standard_vacuum 유지. 외곽의 국소 uncollapsed_fluctuation 미약 판독 1건을 WU-07 공보 서술 한 줄로만 기록(계약 필드 변경 없음). 판독 수치는 WU-07 집필 때 rev-canon 판정"}
   - {id: G1-071, aliases: [T-4], area: physics, status: decided, applies_to: [all],
      title: 시공간 균열 표현, ruling: "눈에 보이며 천천히 번지는 균열은 금지. 정전 세 형태로만: metric_turbulence 구역, RULE-CHRONO-01 웜홀 목 붕괴(3부), 열적 사멸 전선(≤c, G1-016). 진공 붕괴는 무경고 광속 전파로만 언급(트리트먼트 C6)"}
+  - {id: G1-072, aliases: [B-1], area: style, status: decided, applies_to: [all],
+     title: "논픽션 내레이션 렌즈(Bodanis, E=mc² 샘플링)", ruling: "Bodanis(2000)의 구성 기법 7가지(L1~L7)와 부별 렌즈를 문체 가이드 §1.6과 rev-style 체크 #41~45로 채택. 원문 문장·비유·일화의 인용·번안 금지(#43 Blocker). 기존 비트시트는 바꾸지 않고 집필 렌즈로만 적용. 부록 「노트」(L4)와 「그 뒤의 삶」(L7)은 integrator 소관, G1-052 분량 밖."}
