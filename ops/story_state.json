@@ -3,7 +3,7 @@
   "schema_version": "0.5.0",
   "active_phase": "PHASE-1",
   "current_part": 0,
-  "last_merged_wu": "WU-05",
+  "last_merged_wu": "WU-06",
   "canonical_terminology": {
     "decoherence": "결어긋남",
     "myth_protocol_definition": "구전 오류 정정 부호(Oral ECC) 기반 우주 공학 부팅 페이로드"
@@ -15,7 +15,7 @@
       "role": "정보·신화고고학자 겸 역설계 아키텍트",
       "faction": "CIV-HUMAN-UN",
       "status": "active",
-      "location": "SOL-001"
+      "location": "PRX-002"
     },
     {
       "id": "CHAR-02",
@@ -23,7 +23,7 @@
       "role": "진실 추구형 비국소 양자 AI 엔지니어",
       "faction": "CIV-HUMAN-UN",
       "status": "active",
-      "location": "SOL-001"
+      "location": "PRX-002"
     },
     {
       "id": "CHAR-03",
@@ -58,7 +58,7 @@
       "role": "로고스 1호 수석 워프 셸·테라포밍·궤도공장 공학자",
       "faction": "CIV-HUMAN-UN",
       "status": "active",
-      "location": "SOL-001"
+      "location": "PRX-002"
     },
     {
       "id": "CHAR-07",
@@ -124,6 +124,15 @@
       "quantum_field_regime": "standard_vacuum",
       "warp_corridor_status": "uncharted",
       "decoherence_stability": 0.48
+    },
+    {
+      "system_id": "PRX-002",
+      "name": "프록시마 켄타우리",
+      "status": "collapse_warning",
+      "time_dilation_factor": 1.0,
+      "decoherence_stability": 0.3,
+      "resonance_index": 1.2,
+      "quantum_field_regime": "standard_vacuum"
     }
   ],
   "completed_module_summaries": [
@@ -134,6 +143,10 @@
     {
       "wu_id": "WU-05",
       "summary": "유예 개시 후 2년 7개월, 42-델타가 엔트로피 세무 감사를 접견한다. 노에시스는 12개 로그 서가의 랜드아우어 하한 12.46줄을 청구받고, 테두리선 부존재로 가산율 1.25가 붙은 15.58줄을 납부한다. 노에시스와 마르케스 박사가 아광속 워프 셸과 자가복제 시드 공장을 설계하고, 소행성대 공장 임대 단위 SOL-001-P31(Tier 1)이 임대인 칸 공란으로 등기된다. SOL-001 σ_d 0.48(기준 0.55 미달), 유지세 35. 로고스 1호는 도크 2번에서 외판을 닫고, 선내 초점체 분할의 합치기 절차는 입력이 비어 있다."
+    },
+    {
+      "wu_id": "WU-06",
+      "summary": "2171년 지구 표준 기준 유예 개시 후 6년 10개월, 로고스 1호가 첫 앵커 도약으로 PRX-002에 닿는다. 노에시스는 선내와 태양계 두 초점체의 기록이 갈라졌음을 확인하고, 니콜과 승무원 7인이 다른 계기로 어긋난 자리를 찾아 점화한다. 닻 점화 약 2시간 뒤 안정도가 등기 하한 0.25 아래(저점 0.23)로 일시 하락했다가 하루 만에 회복한다. PRX-002는 collapse_warning, σ_d 0.30, R 1.2로 등기되고 유지세는 0이다. 니콜·노에시스·마르케스 박사 위치는 PRX-002, 고유시간은 각 0.01년 경과."
     }
   ]
 }
