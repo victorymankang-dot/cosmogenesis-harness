@@ -24,3 +24,6 @@
 - 이력: `_workspace/log/` (부트스트랩에서 읽지 않음)
 - 편집장 결정: `ops/decisions.yaml` (`tools/harness.py decisions`로 대기 항목 조회)
 - 작업 단위 상태: `ops/status/<ID>.yaml` (단위별 파일, 병렬 브랜치 충돌 없음)
+
+## 보관
+- 서브에이전트 최종 보고: `_workspace/log/agent_reports/`(에이전트별 1파일, 목록은 README). 부트스트랩에서 읽지 않음.
