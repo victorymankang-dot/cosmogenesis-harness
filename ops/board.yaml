@@ -175,7 +175,7 @@ editor_gates:
 
 research_briefs:
   - { id: BR-01, phase: PHASE-1, week: 1, title: "1부 리서치팩: 구전 ECC 신화 부호·자가복제 궤도 제조선·얽힘 앵커 도약과 아광속 워프 셸·정보물리 결어긋남 닻", dependsOn: [WU-01], status: completed }
-  - { id: BR-02, phase: PHASE-2A, week: 2, title: "2부 리서치팩: 암흑의 숲 폐허·아르카 중력파 센서 핸드셰이크·네겐트로피 수율 실험·공생 테라포밍", dependsOn: [GATE-1], status: todo }
+  - { id: BR-02, phase: PHASE-2A, week: 2, title: "2부 리서치팩: 암흑의 숲 폐허·아르카 중력파 센서 핸드셰이크·네겐트로피 수율 실험·공생 테라포밍", dependsOn: [GATE-1], status: completed }
   - { id: BR-03, phase: PHASE-2B, week: 3, title: "3부 리서치팩: 블랙홀 시간 환율·빠른 고유 시간 반복 설계 속도전·웜홀 노드 연대 보호(RULE-CHRONO-01)", dependsOn: [WU-24], status: todo }
   - { id: BR-04, phase: PHASE-2C, week: 4, title: "4부 리서치팩: 미결어긋남 경계·독점 물리 OS 역설계·양자장 상수 오픈소스 포크·전면 테라포밍", dependsOn: [WU-25], status: todo }
   - { id: BR-05, phase: PHASE-2D, week: 5, title: "5부 리서치팩: 열적 사멸·호킹 정보 역설·전 은하 아카이브 엔트로피 역전 시드 실증 부팅", dependsOn: [GATE-2], status: todo }
