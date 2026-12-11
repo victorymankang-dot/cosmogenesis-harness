@@ -6,7 +6,7 @@ model: sonnet
 isolation: worktree
 allowed_write_paths:
   - manuscript/final/
-  - contracts/release/
+  - contracts/          # G1-040: WU-03 사후 승인(스키마·명세·초안 포함)
   - ops/story_state.json
   - dist/
 ---
