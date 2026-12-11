@@ -1,0 +1,77 @@
+schema_version: "1.1.0"
+source_metadata:
+  wu_id: WU-05
+  part: 1
+  module_code: "1-2"
+  timeline_year_earth: 2166.8
+  timeline_year_local: 2166.8
+  gazette_notice_id: GAZ-P1-M02-0001
+  gazette_satire_text: |-
+    ## 〈범은하 인과 등기소 공보〉
+
+    **공보 번호** GAZ-P1-M02-0001
+    **발행** 범은하 인과 등기소 제7 감사국 | **표준 주기** 유예 개시 후 2년 7개월
+    **수신** 태양계 임시 점유 주체(SOL-001) 및 독립 관측자 노에시스
+    **제목** 엔트로피 세무 감사 종결 및 소행성대 공장 임대 단위 등기 통지
+
+    1. 직전 90일 구간의 엔트로피 세무 감사가 종결되었음을 통지합니다. 청구 열량 12.46 J에 가산율 1.25를 적용한 합계 15.58 J은 납부되었습니다. 가산 사유는 첨부 서류의 테두리선 부존재입니다.
+    2. SOL-001의 결어긋남 안정도는 0.48이며 유지 기준선 0.55에 미달합니다. 엔트로피 유지세는 SOL-001-P30(30)과 SOL-001-P31(5)의 합 35로 고지합니다.
+    3. SOL-001-P31 소행성대 공장 임대 단위의 임차 등기를 완료하였습니다. 임대인 칸은 등기의 요건이 아니므로 공란으로 유지됩니다.
+    4. 납부 접수 창구는 상시 운영(휴일 제외)입니다. 휴일은 사후 고시됩니다. 금일은 고시된 휴일이 아닙니다.
+
+    **첨부** 1. 접수증 15장(번호는 접수 역순) 및 감사 종결 의사록 1부. 끝.
+
+    감사관 42-델타 (인)
+systems_delta:
+  - system_id: SOL-001
+    name: "태양계 (Sol)"
+    action: update
+    time_dilation_factor: 1.0
+    decoherence_stability: 0.48
+    resonance_index: 1.0
+    r_obs_raw: 1.0
+    entropy_levy_per_cycle: 35
+    applied_myth_protocol: PROTO-SUM-04
+    quantum_field_regime: standard_vacuum
+    warp_corridor_status: uncharted
+planets_delta:
+  - planet_id: SOL-001-P30
+    system_id: SOL-001
+    name: "지구 궤도 임대 구역"
+    asset_tier: 2
+    ownership_layer: orbital_lease
+    owner_entity_id: CIV-HUMAN-UN
+    lease_status: grace_period
+    genesis_debt_balance: 4500
+    resources:
+      - {resource_code: RES-ORBITAL_SLOT, tier: 2, yield_per_cycle: 240}
+  - planet_id: SOL-001-P31
+    system_id: SOL-001
+    name: "소행성대 시드 공장 임대 단위"
+    asset_tier: 1
+    ownership_layer: orbital_lease
+    owner_entity_id: CIV-HUMAN-UN
+    lease_status: active
+    resources:
+      - {resource_code: RES-FOUNDRY_OUTPUT, tier: 1, yield_per_cycle: 20}
+civilization_relations:
+  - treaty_id: TRT-SOL-REG-01
+    parties: [CIV-HUMAN-UN, CIV-NOESIS, CIV-REGISTRY]
+    relation_state: asymmetric_truce
+    asymmetric_observation_bonus: 0.4
+    protocol_code: PROTO-SUM-04
+market_rules_delta:
+  - rule_id: RULE-SOL-ENT-01
+    scope_system_id: SOL-001
+    rule_type: entropy_tax_rate
+    parameter_value: 1.25
+    notes: "첨부 서류 테두리선 부존재(여백 판독 불능)에 대한 가산율"
+character_state_updates:
+  - {character_id: CHAR-01, location_system_id: SOL-001, status: active}
+  - {character_id: CHAR-02, location_system_id: SOL-001, status: active}
+  - {character_id: CHAR-03, location_system_id: GAL-REG-HUB, status: active}
+  - {character_id: CHAR-06, location_system_id: SOL-001, status: active}
+invariants_check:
+  terminology_decoherence_verified: true
+  no_negative_balances: true
+  tier_bounds_respected: true
