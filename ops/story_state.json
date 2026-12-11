@@ -3,7 +3,7 @@
   "schema_version": "0.5.0",
   "active_phase": "PHASE-1",
   "current_part": 0,
-  "last_merged_wu": "WU-03",
+  "last_merged_wu": "WU-04",
   "canonical_terminology": {
     "decoherence": "결어긋남",
     "myth_protocol_definition": "구전 오류 정정 부호(Oral ECC) 기반 우주 공학 부팅 페이로드"
@@ -118,12 +118,18 @@
     {
       "system_id": "SOL-001",
       "name": "태양계 (Sol)",
-      "status": "lease_expiring",
+      "status": "grace_period",
       "time_dilation_factor": 1.0,
       "resonance_index": 1.0,
       "quantum_field_regime": "standard_vacuum",
-      "warp_corridor_status": "uncharted"
+      "warp_corridor_status": "uncharted",
+      "decoherence_stability": 0.52
     }
   ],
-  "completed_module_summaries": []
+  "completed_module_summaries": [
+    {
+      "wu_id": "WU-04",
+      "summary": "2164년, 만료 41일 전 도착한 고지서가 여백 1mm 오차로 각국 계획서 211건을 반려한다. 니콜은 반박문 대신 반려 사유표로 서식 규칙을 역추적하고, 신화 판본 차이를 중복 패리티로 읽어 PROTO-GEN-01·ENU-02·SUM-04를 해독한다. 노에시스와 두 인지 체계가 서명한 계획서가 만료 7시간 전 접수되어 SOL-001이 유예 10년(grace_period)에 든다. 지구 궤도 임대 구역 SOL-001-P30은 Tier 2, σ_d 0.52, 유지세 30. 복선: 원 임대인 공란, 건별 개별 심사와 기한 도과 시 잠정 유효 조항, 닻 1,000기 요구."
+    }
+  ]
 }
