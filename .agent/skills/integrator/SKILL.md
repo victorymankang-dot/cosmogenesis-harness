@@ -6,7 +6,7 @@ recommended_model: sonnet
 isolation: worktree
 allowed_write_paths:
 - manuscript/final/
-- contracts/release/
+- contracts/
 - ops/story_state.json
 - dist/
 ---

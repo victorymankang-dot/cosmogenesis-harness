@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://cosmogenesis-harness.local/contracts/v1.0.0-rc.1/world_delta.schema.json",
-  "$comment": "Contract schema v1.0.0-rc.1 (WU-03). Semantic rules that JSON Schema cannot express are listed in contracts/CONTRACT_SPEC.md section 4 (S-xx).",
+  "$id": "https://cosmogenesis-harness.local/contracts/v1.1.0/world_delta.schema.json",
+  "$comment": "Contract schema v1.1.0 (GATE-1 freeze; WU-03 origin). Semantic rules that JSON Schema cannot express are listed in contracts/CONTRACT_SPEC.md section 4 (S-xx).",
   "title": "Cosmogenesis World Delta Contract Schema",
   "description": "출판 하네스(각 모듈 말미 범은하 인과 등기소 공보)와 게이미피케이션 하네스 간 단일 진실 공급원 계약 스키마",
   "type": "object",
@@ -442,13 +442,26 @@
           }
         }
       ]
+    },
+    "myth_protocol": {
+      "type": "string",
+      "enum": [
+        "NONE",
+        "PROTO-GEN-01",
+        "PROTO-ENU-02",
+        "PROTO-ICH-03",
+        "PROTO-SUM-04",
+        "PROTO-NOR-05",
+        "PROTO-DAO-06",
+        "PROTO-VED-07"
+      ]
     }
   },
   "properties": {
     "schema_version": {
       "type": "string",
-      "const": "1.1.0-rc.1",
-      "description": "계약 스키마 고정 버전 (1.1.0-rc.1 = WU-03 1.0.0-rc.1 + 하네스 v2.2 테라포밍·양자장·워프 확장; GATE-1 통과 시 1.1.0으로 동결)"
+      "const": "1.1.0",
+      "description": "계약 스키마 고정 버전 (1.1.0 = GATE-1 동결판: 1.1.0-rc.1 + applied_myth_protocols·share_market, 2026-12-11)"
     },
     "source_metadata": {
       "type": "object",
@@ -570,17 +583,20 @@
             "description": "항성계 단위 주기당 엔트로피 유지세 = 해당 항성계에 등기된 모든 자산의 티어별 기본 L_ent(5/30/150/700/3200) 합. 상한 50000 (의미 규칙 S-02)."
           },
           "applied_myth_protocol": {
-            "type": "string",
-            "enum": [
-              "NONE",
-              "PROTO-GEN-01",
-              "PROTO-ENU-02",
-              "PROTO-ICH-03",
-              "PROTO-SUM-04",
-              "PROTO-NOR-05",
-              "PROTO-DAO-06",
-              "PROTO-VED-07"
-            ]
+            "$ref": "#/$defs/myth_protocol",
+            "description": "주 프로토콜. applied_myth_protocols가 있으면 그 첫 원소와 같아야 함 (S-10)"
+          },
+          "applied_myth_protocols": {
+            "type": "array",
+            "minItems": 2,
+            "uniqueItems": true,
+            "items": {
+              "$ref": "#/$defs/myth_protocol",
+              "not": {
+                "const": "NONE"
+              }
+            },
+            "description": "(선택, G1-038) 여러 신화 프로토콜을 결합한 성계의 프로토콜 목록. 첫 원소 = 주 프로토콜 (S-10)"
           },
           "r_obs_raw": {
             "type": "number",
@@ -767,7 +783,8 @@
               "debt_clawback_multiplier",
               "open_genesis_license",
               "warp_toll_rate",
-              "terraforming_subsidy"
+              "terraforming_subsidy",
+              "share_market"
             ]
           },
           "parameter_value": {

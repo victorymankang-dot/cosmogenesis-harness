@@ -273,6 +273,10 @@ def cmd_validate(a):
     for f in sorted((ROOT / "contracts").glob("*/*.y*ml")):
         doc = yaml.safe_load(f.read_text())
         errs += [f"{f.relative_to(ROOT)}: {e.message}" for e in v.iter_errors(doc)]
+        for s in (doc or {}).get("systems_delta") or []:  # S-10 (G1-038)
+            combo = s.get("applied_myth_protocols")
+            if combo and s.get("applied_myth_protocol") != combo[0]:
+                errs.append(f"{f.relative_to(ROOT)}: S-10 {s.get('system_id')} applied_myth_protocol != applied_myth_protocols[0]")
     b = board()
     roster = {r["name"] if isinstance(r, dict) else r for r in b.get("agent_roster", [])}
     agents = {p.stem for p in (ROOT / ".claude/agents").glob("*.md")}

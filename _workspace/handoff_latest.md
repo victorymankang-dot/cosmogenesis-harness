@@ -11,11 +11,11 @@
 - **next_entry_action:**
   1. `.venv/bin/python -I tools/harness.py validate` (Drift 1·2·4·5 자동 점검) → 3·6은 체크리스트로 확인
   2. **GATE-1 결정 완료(2026-12-11):** `tools/harness.py decisions --all`로 확정 내용 조회 (보류: G1-036)
-  3. 다음: lore-res가 결정을 정전에 반영, 스키마 `1.1.0-rc.1` → `1.1.0` 동결, PHASE-2A(WU-04~07, BR-02) 착수. 각 에이전트에는 `tools/harness.py pack <WU> <role>` 결과만 전달
+  3. **정전 반영·스키마 동결 완료(2026-12-11):** 바이블 v1.4(§1.6), 스키마 `1.1.0`, 문체 가이드 v1.1. 다음: PHASE-2A(WU-04~07, BR-02) 착수. 각 에이전트에는 `tools/harness.py pack <WU> <role>` 결과만 전달
 
 ## 2. 누적 상태 동기화 체크
 - **story_state_version:** `0.5.0` (`last_merged_wu: WU-03`; 12인 로스터 = `anchor_characters` 4 + `supporting_characters` 8)
-- **last_passed_gate:** `GATE-1` (2026-12-11 편집장 결정 53건 기본안 일괄 승인, G1-036 보류) — 정전 반영·스키마 동결 대기
+- **last_passed_gate:** `GATE-1` (2026-12-11 편집장 결정 53건 기본안 일괄 승인, G1-036 보류) — 정전 v1.4 반영·스키마 1.1.0 동결 완료
 - **open_blockers:** `[]`
 - **escalated_units:** `[]`
 

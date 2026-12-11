@@ -1,7 +1,7 @@
 # 출판-게임 계약 명세 (CONTRACT_SPEC)
 
-- 스키마: `contracts/world_delta.schema.json` — **v1.1.0-rc.1** (JSON Schema Draft 2020-12; 하네스 v2.2 확장 포함)
-- 상태: **릴리스 후보(RC)**. `[GATE-1 결정 필요]` 항목이 확정되면 `1.0.0`으로 동결한다.
+- 스키마: `contracts/world_delta.schema.json` — **v1.1.0** (JSON Schema Draft 2020-12; 하네스 v2.2 확장 포함, GATE-1 동결 2026-12-11)
+- 상태: **동결(1.1.0)**. GATE-1 결정(`ops/decisions.yaml`)을 반영했다. 이후 변경은 rev-canon 승인과 변경 이력(§7) 기록을 거친다. 미결은 D-7(G1-036, WU-24 전 확정) 하나다.
 - 작성: WU-03 `integrator` / 기준 정전: `lore/lore_bible.md`, `reviews/canon/WU-01_audit.md` 비차단 노트 #1·#3·#4·#9, `lore/briefs/part1_brief.md` Q1·Q3·Q6·Q8·Q12
 - 용어: 기술 용어 `decoherence`는 모든 계약 산출물에서 `결어긋남`으로 통일한다(필드 식별자 `decoherence_stability`, `terminology_decoherence_verified`는 영문 식별자이므로 예외).
 
@@ -19,7 +19,7 @@
 | 부별 릴리스 | `contracts/release/partN_events.yaml` | `integrator` (WU-24~28) | 해당 부 4개 모듈 초안을 모듈 번호 순으로 병합한 계약팩 (N=1~5) |
 
 - `WU-XX.events.yaml`은 **초안 전용**이며 게임 하네스는 읽지 않는다. 게임 하네스는 `contracts/release/partN_events.yaml`만 소비한다.
-- 병합 규칙(WU-24~28에서 구체화): `systems_delta`/`planets_delta`/`character_state_updates`는 모듈 순서대로 이어 붙이고 동일 키는 뒤 모듈이 덮어쓴다. 릴리스 파일의 형식은 후속 WU에서 `modules: [ <world delta>, ... ]` 래퍼 여부를 확정한다 `[GATE-1 결정 필요 D-7]`.
+- 병합 규칙(WU-24~28에서 구체화): `systems_delta`/`planets_delta`/`character_state_updates`는 모듈 순서대로 이어 붙이고 동일 키는 뒤 모듈이 덮어쓴다. 릴리스 파일의 형식은 후속 WU에서 `modules: [ <world delta>, ... ]` 래퍼 여부를 확정한다 (G1-036 보류: WU-24 착수 전 확정).
 - 예시 파일: `contracts/drafts/WU-04.events.yaml` (파일 머리 주석에 예시임을 명시. 공보 번호 일련번호 `0000`은 예시 전용으로 예약).
 
 ## 3. 정책
@@ -29,29 +29,29 @@
 - 형식: `^[A-Z]{3}-[0-9]{3}$` (접두 정확히 3자 대문자). **v1.0.0의 `{3,8}`에서 좁힘(파괴적 변경).** 4자 이상 접두(`SGRA`, `ARCH` 등)는 3자로 줄여 쓴다.
 - **번호 = 전역 등기 원장 순번.** 일련번호는 접두와 무관하게 인류(및 이후 연합)의 **단일 등기 원장**에서 등기한 순서이며, 한 번 쓴 번호는 재사용하지 않고 `dissolve` 후에도 결번으로 유지한다. 접두는 기억용 3자 약어일 뿐 유일성을 보장하지 않는다.
   - 예: `SOL-001`(원장 1번), `PRX-002`(2번), `ARK-014`(14번, 2부 시점). 따라서 `PRX-001`은 **발급된 적 없는 결번**이다. 알파 켄타우리 AB를 등기한다면 접두 `ACN`에 그 시점의 다음 원장 번호(예: `ACN-003`)를 받는다.
-  - 차기 우주(5부 말)는 원장이 새로 시작하므로 `KLP-001`처럼 번호가 1부터 다시 시작할 수 있다(우주 단위 원장). `[GATE-1 결정 필요 D-4]`
+  - 차기 우주(5부 말)는 원장이 새로 시작하므로 `KLP-001`처럼 번호가 1부터 다시 시작할 수 있다(우주 단위 원장). (G1-030 확정)
 - 행성/자산 ID: `^[A-Z]{3}-[0-9]{3}-P[0-9]{2}$`. **`P01~P29` = 자연 천체 그 자체**(항성에서 가까운 순), **`P30~P99` = 그 위에 얹힌 등기 자산 단위**(임대 구역, 소행성대, 인공 구조물 등). 같은 항성계 안에서 번호는 재사용하지 않는다.
 - 예약 위치 ID(항성계가 아님): `GAL-REG-HUB`, `RIM-UNASSIGNED`. 캐릭터 위치(`location_system_id`)에만 사용 가능(`location_ref`)이며 `systems_delta`에는 쓰지 않는다.
-- 소유자 ID(`owner_entity_id`): `^(CIV-[A-Z0-9-]+|UNOWNED)$`만 허용한다. 조약 ID(`TRT-*`)나 임의 문자열은 거부된다. `CIV-*` 어휘표 확정은 D-8.
+- 소유자 ID(`owner_entity_id`): `^(CIV-[A-Z0-9-]+|UNOWNED)$`만 허용한다. 조약 ID(`TRT-*`)나 임의 문자열은 거부된다. `CIV-*` 어휘는 8종 고정(G1-037, 정전 §4.3).
 
 ### 3.2 `time_dilation_factor` 방향과 범위 (Q1)
 
 - 정의: `f = Δt_표준 / Δτ_국소` — **국소 시계 대비 표준 시계의 비**. 국소 시계가 느릴수록 `f > 1`.
 - 범위: `0.01 ≤ f ≤ 10000.0` (v1.0.0 값 유지). `f < 1`은 국소 시계가 더 빠른 **시간 가속 영역**을 뜻한다.
-- 주의: 의뢰 시 "≥ 1"이 제안되었으나 정전 3절의 허용 범위가 2부 `0.8~2.5`, 4부 `0.05~50.0`, 5부 `0.01~10,000.0`으로 1 미만을 포함하므로 **하한 1.0을 적용하면 정전과 충돌**한다. 따라서 하한은 0.01로 유지하고 부별 범위(정전 3절)는 rev-canon 감사에서 검사한다. `[GATE-1 결정 필요 D-1]`
+- 주의: 의뢰 시 "≥ 1"이 제안되었으나 정전 3절의 허용 범위가 2부 `0.8~2.5`, 4부 `0.05~50.0`, 5부 `0.01~10,000.0`으로 1 미만을 포함하므로 **하한 1.0을 적용하면 정전과 충돌**한다. 따라서 하한은 0.01로 유지하고 부별 범위(정전 3절)는 rev-canon 감사에서 검사한다. (G1-031 확정)
 - 환산: 속도 `f = γ`, 중력 `r_s/r = 1 − 1/f²`.
 
 ### 3.3 Sol 천체의 티어 부여 규칙 (Q6)
 
 - `asset_tier`는 천체의 질량·크기가 아니라 **등기·임대된 경제 자산 단위**에 부여한다. 지구 같은 천체 전체에 단일 티어를 매기지 않는다.
 - `planets_delta` 한 항목 = 한 개의 자산 단위. `asset_tier = max(resources[].tier)` (S-01). 각 자원의 `tier`는 `yield_per_cycle`이 정전 1.4 구간에 드는 값.
-- 지구 본체는 자연 천체 `SOL-001-P03`이며 그 자체에는 티어를 매기지 않는다. **지구 궤도 임대는 `SOL-001-P30`**(`orbital_lease`)처럼 `P30~P99` 번호대의 자산 단위로 등기한다. 소행성대 광구·인공 구조물도 같은 번호대(`SOL-001-P31~`)를 쓴다. 천체 본체(`P01~P29`)를 `planets_delta`에 쓰는 경우는 그 천체 전체를 한 자산으로 개발·소유 등기할 때뿐이다. 1부에서는 Tier 1~2 자산으로 한정(brief 6.4). 자산이 `resources: []`(미결어긋남·미개발 상태)이면 `asset_tier`는 1로 둔다. `[GATE-1 결정 필요 D-3]`
+- 지구 본체는 자연 천체 `SOL-001-P03`이며 그 자체에는 티어를 매기지 않는다. **지구 궤도 임대는 `SOL-001-P30`**(`orbital_lease`)처럼 `P30~P99` 번호대의 자산 단위로 등기한다. 소행성대 광구·인공 구조물도 같은 번호대(`SOL-001-P31~`)를 쓴다. 천체 본체(`P01~P29`)를 `planets_delta`에 쓰는 경우는 그 천체 전체를 한 자산으로 개발·소유 등기할 때뿐이다. 1부에서는 Tier 1~2 자산으로 한정(brief 6.4). 자산이 `resources: []`(미결어긋남·미개발 상태)이면 `asset_tier`는 1로 둔다. (G1-033 확정)
 
 ### 3.4 공명 지수 (audit #3, Q3)
 
 - `R_obs = Π(1 + α_k·D_k)^β`, `D_k ∈ [0,1]`, `α_k ∈ [0,1]`, `β ∈ (0,2]`(기본 1, "공명 증폭 지수").
 - **`resonance_index = clamp(R_obs, 0, 10) = min(10, max(0, R_obs))`**. 원값은 선택 필드 `r_obs_raw`에 기록하며, 존재하면 `resonance_index = min(10, r_obs_raw)` (S-03).
-- 정전(`lore_bible.md`)에 이 한 줄과 `β`, `D_k` 범위를 추가해야 한다. 이 WU는 정전 수정 권한이 없다. `[GATE-1 결정 필요 D-2]`
+- 정전 `lore_bible.md` §1.2에 이 한 줄과 `β`, `D_k` 범위를 반영했다(G1-032, v1.4).
 
 ### 3.5 티어↔산출량 및 유지세 (audit #4)
 
@@ -78,6 +78,8 @@
 | S-05 | `source_metadata.wu_id`는 파일명 `WU-XX`와 일치, `part`/`module_code`는 board의 WU 항목과 일치 |
 | S-06 | `time_dilation_factor`와 `decoherence_stability`는 정전 3절 해당 부 범위 안 (`PROTO-GEN-01` 점화 직후 공보에는 부팅 후 값을 기록, audit #5) |
 | S-07 | 캐릭터 `status=not_introduced`는 `introduced_in_part`가 현재 `part`보다 클 때만 사용. 도입 시점 모듈에서 `active` 등으로 전이 |
+| S-09 | `story_state.registered_systems`에 아직 없는 항성계가 `systems_delta`에 나올 때 `action`은 `register` 또는 `collapse_warning`만 허용한다. 성계 `status` 어휘는 현행 7종으로 충분하며 추가하지 않는다(G1-041) |
+| S-10 | `applied_myth_protocols`가 있으면 `applied_myth_protocol == applied_myth_protocols[0]`(G1-038). `tools/harness.py validate`가 검사한다 |
 
 ## 5. 필드 참조표
 
@@ -99,7 +101,7 @@
 | `wu_id` | `^WU-(0[1-9]\|[12][0-9]\|30)$` |
 | `part` | 정수 1~5 |
 | `module_code` | `^[1-5]-[1-4]$` |
-| `timeline_year_earth` / `timeline_year_local` | number (기준 연도는 정전 미정, brief Q7) |
+| `timeline_year_earth` / `timeline_year_local` | number (1-1 = 2164년, 서기 연도는 `timeline_year_earth`에만, G1-011) |
 | `gazette_notice_id` | `^GAZ-P[1-5]-M0[1-4]-[0-9]{4}$` |
 | `gazette_satire_text` | 문자열, 최소 20자 |
 
@@ -115,7 +117,8 @@
 | `resonance_index` | O | 0.0~10.0, clamp(R_obs) |
 | `r_obs_raw` | - | ≥ 0, 클램프 전 원값 |
 | `entropy_levy_per_cycle` | O | 0~50000, 항성계 단위 |
-| `applied_myth_protocol` | O | `NONE, PROTO-GEN-01 … PROTO-VED-07` |
+| `applied_myth_protocol` | O | `NONE, PROTO-GEN-01 … PROTO-VED-07` (`$defs/myth_protocol`) |
+| `applied_myth_protocols` | - | 프로토콜 2개 이상, 중복·`NONE` 불가, 첫 원소 = 주 프로토콜(S-10) |
 
 ### 5.4 `planets_delta[]`
 | 필드 | 필수 | 제약 |
@@ -135,7 +138,7 @@
 `treaty_id` `^TRT-[A-Z0-9-]+$`, `parties` 문자열 ≥2개, `relation_state` (`hostile_dark_forest, asymmetric_truce, resonance_pact, chrono_tribute, poly_genesis_union`), `asymmetric_observation_bonus` 0~5, `protocol_code` 선택.
 
 ### 5.6 `market_rules_delta[]`
-`rule_id` `^RULE-[A-Z0-9-]+$`, `scope_system_id` 항성계 ID 또는 `GLOBAL`(신규), `rule_type` (`chrono_exchange_rate, entropy_tax_rate, debt_clawback_multiplier, open_genesis_license`), `parameter_value` number, `notes` 선택.
+`rule_id` `^RULE-[A-Z0-9-]+$`, `scope_system_id` 항성계 ID 또는 `GLOBAL`(신규), `rule_type` (`chrono_exchange_rate, entropy_tax_rate, debt_clawback_multiplier, open_genesis_license, warp_toll_rate, terraforming_subsidy, share_market`), `parameter_value` number, `notes` 선택.
 
 ### 5.7 `character_state_updates[]`
 | 필드 | 필수 | 제약 |
@@ -170,7 +173,7 @@
 | `world_delta.sigma_d_claims[]` `{system,value,ref}` | `systems_delta[].decoherence_stability` | `system` → `system_id`, `value` → σ_d. **모듈 종료 시점 값**을 기록하고 일시 저점은 공보 풍자문에만 서술(S-06) |
 | `world_delta.character_moves[]` `{id,from,to,ref}` (+ 선택 `status`, `proper_time_delta_years`) | `character_state_updates[]` `{character_id, location_system_id, status, proper_time_delta_years}` | `id` → `character_id`, **`to` → `location_system_id`**(`from`은 이력용이며 계약에 없음). `from`/`to`는 `location_ref` 어휘(`^[A-Z]{3}-[0-9]{3}$` 또는 `GAL-REG-HUB`/`RIM-UNASSIGNED`). `status` 생략 시 직전 상태 유지가 아니라 `active`로 기록 |
 | `world_delta.new_entities_requested[]` | (직접 대응 없음) | 새 `system_id`·`CHAR-*`·`CIV-*`·`RES-*` 요청. `rev-canon`이 승인하면 승인 기록을 `reviews/canon/WU-XX_audit.md`에 남기고, 승인 후에만 `events.yaml`에 사용한다. 승인 전 ID 사용은 Blocker |
-| `protocols` | `systems_delta[].applied_myth_protocol` | 한 시스템에 한 값만 가능(다종 신화 결합은 D-11) |
+| `protocols` | `systems_delta[].applied_myth_protocol` | 주 프로토콜 1개. 결합 성계는 `applied_myth_protocols`(G1-038, S-10) |
 | `seam.*` | (대응 없음) | 계약 범위 밖. 문학 측 이음매 |
 | `foreshadow_protocols`, `pov`, `characters`, `footnotes` 등 | (대응 없음) | 계약 범위 밖 |
 
@@ -222,23 +225,34 @@
 | :- | :- | :- | :- |
 | 28 | `civilization_relations[].coalition_governance_tier` 선택 필드 추가. 값: `terrestrial_bloc`, `system_charter`, `rim_federation`, `open_genesis_alliance`, `whole_spacetime_coalition` | 비파괴(선택 필드, 기존 계약 그대로 유효) | 확장 문서 §5, 결정 G1-060 |
 
-## 8. `[GATE-1 결정 필요]` 목록
+### 7D. GATE-1 동결 (`1.1.0-rc.1` → `1.1.0`, 2026-12-11)
 
-| ID | 결정 사항 | 제안 |
-| :-: | :--- | :--- |
-| D-1 | `time_dilation_factor` 하한: 정전 부별 범위(2·4·5부 < 1)를 인정하여 0.01 유지 vs 하한 1.0으로 정전 수정 | 0.01 유지, `f<1`을 시간 가속 영역으로 정의 |
-| D-2 | 정전(`lore_bible.md`)에 `β`·`D_k`·clamp 한 줄 추가 (audit #2·#3) | 3.4 문구 채택 (WU-01 owner 권한) |
-| D-3 | Sol 천체 티어 부여 방식: 자산 단위(P30~P99) / 자연 천체(P01~P29)는 티어 없음 | 3.3 채택 |
-| D-4 | 접두 3자 확정(`{3,8}` 폐기), 번호 = 전역 등기 원장 순번, `PRX-001` 결번, 알파 켄타우리는 `ACN-nnn`, 차기 우주 원장 재시작(`KLP-001`) | 3.1 채택 (WU-02 4.4와 정합) |
-| D-5 | 유지세 상한 50,000(항성계)·3,200(자산) 적정성 | 채택 후 5부 데이터로 재검토 |
-| D-6 | 산출량 하한 10(0 불허)·고갈 자원은 항목 삭제 | 채택 |
-| D-7 | `partN_events.yaml` 릴리스 포맷(단일 병합 델타 vs 모듈 배열 래퍼) 및 병합 충돌 규칙 | WU-24 착수 전 확정 |
-| D-8 | `ownership_layer`/`lease_status`/`CIV-HUMAN-UN` 정의를 정전에 추가 (audit #8) | 정전 한 줄씩 추가 |
-| D-9 | `timeline_year_earth`/`local` 기준 연도 (brief Q7) | 미정 |
-| D-10 | `PROTO-GEN-01` 부팅값 기록 시점(audit #5, Q10) | 부팅 후 값(0.30) 기록 |
-| D-11 | 다종 신화 결합 표현: `applied_myth_protocol`이 단일 enum이라 결합 성계를 한 값으로만 기록 (WU-02 우회안은 스키마상 유효하나 어색) | 배열 필드 `applied_myth_protocols` 신설 또는 주 프로토콜 1개 + `civilization_relations.protocol_code` 보조 |
-| D-12 | 행성 지분 시장용 `market_rules_delta.rule_type` 추가 (예: `share_market`) | 필요 시 enum 확장 |
-| D-13 | ~~비인간 앵커 `CHAR-05`/`CHAR-06` 등록~~ → **v2.3에서 해소:** 12인 로스터(`CHAR-01`~`CHAR-12`)를 `story_state.anchor_characters`(1~4)·`supporting_characters`(5~12)로 등록 | 해소 |
-| D-14 | 노에시스 분산 초점체 표현: `anchor_characters`가 `additionalProperties:false`라 `focal_instances` 불가. 현행은 `CHAR-02.location` = 니콜 동행 주 초점체 위치 | 필드 추가 여부 결정 |
-| D-15 | **쓰기 권한 비준:** WU-03이 `contracts/world_delta.schema.json`, `contracts/CONTRACT_SPEC.md`, `contracts/drafts/`를 작성했으나 이 경로는 어느 에이전트의 `allowed_write_paths`에도 속하지 않음(`integrator`: `contracts/release/`, `ops/story_state.json`). `integrator`/`writer-sci` 명세의 `allowed_write_paths` 개정 또는 WU-03 산출물 소유 승인 필요 | `integrator`에 `contracts/*.json`, `contracts/*.md` 추가, `writer-sci`는 `contracts/drafts/` 유지 |
-| D-16 | `systems_delta`/`story_state`의 성계 `status` 어휘 확장(WU-02가 enum 밖 값을 사용) 및 첫 등장 시스템의 `action` 허용값(`register`, `collapse_warning`) 명문화 | 필요 값만 enum에 추가 |
+| # | 변경 | 호환성 | 근거 |
+| :-: | :--- | :-: | :--- |
+| 29 | `schema_version` const `1.1.0-rc.1` → `1.1.0`, `$id` 경로 `v1.1.0` | **파괴적**(버전 표기, 기존 초안 1건 갱신) | GATE-1 |
+| 30 | `$defs/myth_protocol` 분리, `systems_delta[]`에 선택 필드 `applied_myth_protocols` 추가 | 호환(추가) | G1-038 |
+| 31 | `market_rules_delta[].rule_type`에 `share_market` 추가 | 호환(추가) | G1-039 |
+| 32 | 의미 규칙 S-09(첫 등장 action)·S-10(결합 프로토콜) 추가 | 문서(감사) | G1-041, G1-038 |
+
+## 8. GATE-1 결정 반영표 (2026-12-11)
+
+이전 `[GATE-1 결정 필요]` 항목 D-1~D-16의 처리 결과다. 결정 원문은 `ops/decisions.yaml`.
+
+| ID | 항목 | 결과 | 결정 |
+| :-: | :--- | :--- | :-: |
+| D-1 | `time_dilation_factor` 하한 | 0.01 유지, `f<1` = 시간 가속 구역(§3.2) | G1-031 |
+| D-2 | `β`·`D_k`·clamp 정전 반영 | 정전 §1.2 반영(§3.4) | G1-032 |
+| D-3 | Sol 천체 티어 | 지구 본체 티어 없음, 궤도 임대 Tier 2(§3.3) | G1-033 |
+| D-4 | 성계 번호 정책 | 접두 3자 + 전역 원장 순번, `PRX-001` 결번, 차기 우주 `KLP-001`(§3.1) | G1-030 |
+| D-5 | 유지세 상한 | 항성계 50,000·자산 3,200, 5부 데이터 후 재검토(§3.5) | G1-034 |
+| D-6 | 산출량 하한 | 10 미만 불허, 고갈 자원은 항목 삭제(§3.5) | G1-035 |
+| D-7 | 부별 릴리스 파일 형식 | **보류**: WU-24 착수 전 확정 | G1-036 |
+| D-8 | 소유 계층·문명 ID 어휘 | 정전 §4.3 계약 어휘 반영 | G1-037 |
+| D-9 | 기준 연도 | 1-1 = 2164년, `timeline_year_earth` 전용 | G1-011 |
+| D-10 | `PROTO-GEN-01` 부팅값 기록 시점 | 1.1.0-rc.1에서 해소(부팅 후 값, S-06) | — |
+| D-11 | 다종 신화 결합 표현 | `applied_myth_protocols` 배열 신설(§5.3, S-10) | G1-038 |
+| D-12 | 지분 시장 `rule_type` | `share_market` 추가(§5.6) | G1-039 |
+| D-13 | 비인간 앵커 등록 | v2.3 12인 로스터로 해소 | G1-005 |
+| D-14 | 노에시스 분산 초점체 필드 | 추가하지 않음, 주 초점체 위치만 기록 | G1-042 |
+| D-15 | `contracts/` 쓰기 권한 | WU-03 사후 승인, `integrator` 권한에 `contracts/` 추가 | G1-040 |
+| D-16 | 성계 상태 어휘·첫 등장 action | 어휘 추가 없음, 첫 등장 `register`·`collapse_warning`(S-09) | G1-041 |
