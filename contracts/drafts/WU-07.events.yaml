@@ -1,0 +1,111 @@
+# WU-07 world_delta (모듈 종료 시점 값만 기록). 1부 종료 상태. 근거: 트리트먼트 WU-07 [제안] + 원고 B1~B5.
+schema_version: "1.1.0"
+source_metadata:
+  wu_id: WU-07
+  part: 1
+  module_code: "1-4"
+  timeline_year_earth: 2172.0
+  timeline_year_local: 0.9
+  gazette_notice_id: GAZ-P1-M04-0001
+  gazette_satire_text: |-
+    ## 〈범은하 인과 등기소 공보〉
+
+    **공보 번호** GAZ-P1-M04-0001
+    **발행** 범은하 인과 등기소 제7 감사국 | **표준 주기** 유예 개시 후 7년 10개월
+    **수신** 태양계 임시 점유 주체(SOL-001), 독립 관측자 노에시스 및 프록시마 임시 등기 신청인
+    **제목** 조건부 갱신 승인 및 프록시마 켄타우리 임시 등기 통지
+
+    1. SOL-001의 독자 실적 요건 충족 확률 0.61(기준선 0.60)을 확인하여 조건부 갱신을 승인합니다. 접수 3,800건 중 기한 내 심사 완료는 약 1,300건이며 약 2,500건은 잠정 유효로 처리되었습니다. 심사 큐의 과부하는 본 공보의 항목이 아닙니다. 일괄 심사 서식 제7호-Ω(1쪽)을 신설하고 중복 닻 유지세율 0.9배를 적용합니다.
+    2. PRX-002 임시 등기를 완료합니다. 결어긋남 안정도 σ_d 0.34, 시간 배율 1.02(결어긋남 지연 계수), 공명 지수 1.6, 테라포밍 지수 0.03(0단계 착수 조사)입니다. 외곽 가장자리 1개 지점에서 미결어긋남 요동 미약 판독 1건이 있었으나 재현되지 않아 표준 진공 체제를 유지합니다.
+    3. 지구-달 구간의 방해 행위 3건은 행위자 불명으로 접수되었으며 접수 번호는 3건 모두 동일합니다. 회랑 블록 방위청 단독 명의의 PRX-002 신청은 사유 코드 2로 반려되었습니다.
+    4. 개척 주체 재분류에 따라 측량 표지 대여 수수료(선불)를 고지합니다. 서명란은 공란이며 수납 창구는 휴일을 제외하고 상시 운영합니다.
+
+    **송달** 1·3항은 태양계 수신처에, 2·4항은 프록시마 수신처에 발송하며 상대 수신처에는 표준 4.25년 뒤 도달합니다.
+    **첨부** 1. 서식 제7호-Ω 견본 1부(2,500줄). 끝.
+
+    감사관 42-델타 (인)
+systems_delta:
+  - system_id: SOL-001
+    name: "태양계 (Sol)"
+    action: update
+    time_dilation_factor: 1.0
+    decoherence_stability: 0.55
+    resonance_index: 1.9
+    r_obs_raw: 1.9
+    entropy_levy_per_cycle: 60
+    applied_myth_protocol: PROTO-ENU-02
+    quantum_field_regime: standard_vacuum
+    warp_corridor_status: uncharted
+  - system_id: PRX-002
+    name: "프록시마 켄타우리"
+    action: register
+    time_dilation_factor: 1.02
+    decoherence_stability: 0.34
+    resonance_index: 1.6
+    r_obs_raw: 1.6
+    entropy_levy_per_cycle: 10
+    applied_myth_protocol: PROTO-ENU-02
+    quantum_field_regime: standard_vacuum
+    warp_corridor_status: uncharted
+planets_delta:
+  - planet_id: SOL-001-P30
+    system_id: SOL-001
+    name: "지구 궤도 임대 구역"
+    asset_tier: 2
+    ownership_layer: orbital_lease
+    owner_entity_id: CIV-HUMAN-UN
+    lease_status: active
+    genesis_debt_balance: 4050
+    resources:
+      - {resource_code: RES-ORBITAL_SLOT, tier: 2, yield_per_cycle: 240}
+  - planet_id: SOL-001-P31
+    system_id: SOL-001
+    name: "소행성대 시드 공장 임대 단위"
+    asset_tier: 2
+    ownership_layer: orbital_lease
+    owner_entity_id: CIV-HUMAN-UN
+    lease_status: active
+    resources:
+      - {resource_code: RES-FOUNDRY_OUTPUT, tier: 2, yield_per_cycle: 420}
+  - planet_id: PRX-002-P01
+    system_id: PRX-002
+    name: "프록시마 b"
+    asset_tier: 1
+    ownership_layer: planetary_development
+    owner_entity_id: CIV-HUMAN-UN
+    lease_status: active
+    terraforming_index: 0.03
+    resources:
+      - {resource_code: RES-PRX_B_REGOLITH, tier: 1, yield_per_cycle: 20}
+  - planet_id: PRX-002-P30
+    system_id: PRX-002
+    name: "프록시마 외곽 암석 궤도"
+    asset_tier: 1
+    ownership_layer: orbital_lease
+    owner_entity_id: CIV-HUMAN-UN
+    lease_status: active
+    resources:
+      - {resource_code: RES-PRX_OUTER_ROCK, tier: 1, yield_per_cycle: 90}
+civilization_relations:
+  - treaty_id: TRT-SOL-REG-01
+    parties: [CIV-HUMAN-UN, CIV-NOESIS, CIV-REGISTRY]
+    relation_state: asymmetric_truce
+    asymmetric_observation_bonus: 0.8
+    protocol_code: PROTO-SUM-04
+market_rules_delta:
+  - rule_id: RULE-SOL-ENT-01
+    scope_system_id: SOL-001
+    rule_type: entropy_tax_rate
+    parameter_value: 0.9
+    notes: "중복 닻 메시에 대한 유지세 감면율(조건부 갱신 조건 2)"
+character_state_updates:
+  - {character_id: CHAR-01, location_system_id: PRX-002, status: active, proper_time_delta_years: 0.9}
+  - {character_id: CHAR-02, location_system_id: PRX-002, status: active, proper_time_delta_years: 0.9}
+  - {character_id: CHAR-03, location_system_id: GAL-REG-HUB, status: active}
+  - {character_id: CHAR-05, location_system_id: SOL-001, status: active}
+  - {character_id: CHAR-06, location_system_id: PRX-002, status: active, proper_time_delta_years: 0.9}
+  - {character_id: CHAR-10, location_system_id: SOL-001, status: active}
+invariants_check:
+  terminology_decoherence_verified: true
+  no_negative_balances: true
+  tier_bounds_respected: true

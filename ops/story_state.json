@@ -2,8 +2,8 @@
   "project": "코스모제네시스 프로토콜: 결어긋남의 영토",
   "schema_version": "0.5.0",
   "active_phase": "PHASE-1",
-  "current_part": 0,
-  "last_merged_wu": "WU-06",
+  "current_part": 1,
+  "last_merged_wu": "WU-07",
   "canonical_terminology": {
     "decoherence": "결어긋남",
     "myth_protocol_definition": "구전 오류 정정 부호(Oral ECC) 기반 우주 공학 부팅 페이로드"
@@ -93,7 +93,7 @@
       "role": "범은하 인과 등기소 중앙 원장 관리자",
       "faction": "CIV-REGISTRY",
       "status": "active",
-      "location": "GAL-REG-HUB"
+      "location": "SOL-001"
     },
     {
       "id": "CHAR-11",
@@ -118,21 +118,22 @@
     {
       "system_id": "SOL-001",
       "name": "태양계 (Sol)",
-      "status": "grace_period",
+      "status": "active",
       "time_dilation_factor": 1.0,
-      "resonance_index": 1.0,
+      "resonance_index": 1.9,
       "quantum_field_regime": "standard_vacuum",
       "warp_corridor_status": "uncharted",
-      "decoherence_stability": 0.48
+      "decoherence_stability": 0.55
     },
     {
       "system_id": "PRX-002",
       "name": "프록시마 켄타우리",
-      "status": "collapse_warning",
-      "time_dilation_factor": 1.0,
-      "decoherence_stability": 0.3,
-      "resonance_index": 1.2,
-      "quantum_field_regime": "standard_vacuum"
+      "status": "active",
+      "time_dilation_factor": 1.02,
+      "decoherence_stability": 0.34,
+      "resonance_index": 1.6,
+      "quantum_field_regime": "standard_vacuum",
+      "warp_corridor_status": "uncharted"
     }
   ],
   "completed_module_summaries": [
@@ -147,6 +148,10 @@
     {
       "wu_id": "WU-06",
       "summary": "2171년 지구 표준 기준 유예 개시 후 6년 10개월, 로고스 1호가 첫 앵커 도약으로 PRX-002에 닿는다. 노에시스는 선내와 태양계 두 초점체의 기록이 갈라졌음을 확인하고, 니콜과 승무원 7인이 다른 계기로 어긋난 자리를 찾아 점화한다. 닻 점화 약 2시간 뒤 안정도가 등기 하한 0.25 아래(저점 0.23)로 일시 하락했다가 하루 만에 회복한다. PRX-002는 collapse_warning, σ_d 0.30, R 1.2로 등기되고 유지세는 0이다. 니콜·노에시스·마르케스 박사 위치는 PRX-002, 고유시간은 각 0.01년 경과."
+    },
+    {
+      "wu_id": "WU-07",
+      "summary": "유예 7년 6개월째 L1 관제 홀. 발렌스 제독이 닻 메시 3,800기의 시연 뒤 설계도 일체를 요구하고, 노에시스는 두 블록 공동 등기부 서명을 조건으로 내걸어 볼라 대표의 첫 서명을 얻는다. 오메가-0 계산자가 현지 심사로 요건 충족 확률 0.61(기준선 0.60)을 산출해 SOL-001을 조건부 갱신(active, σ_d 0.55, R 1.9)하고, PRX-002는 active(f 1.02, σ_d 0.34, R 1.6)로 등기된다. 유지세 감면율 0.9, 일괄 심사 서식 7호-Ω이 조건이다. 1부 종료. 니콜·노에시스·마르케스 박사는 PRX-002, 고유시간 0.9년 경과."
     }
   ]
 }
